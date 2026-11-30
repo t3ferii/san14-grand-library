@@ -522,6 +522,10 @@ def select_export(cache, build=None):
     builds = read_json(ROOT / 'tools/builds.json')
     profile = builds['builds'][build or builds['default']]
     path = cache / 'builds' / profile['unpacked_sha256'][:16] / 'export'
+    if not (path / 'manifest.json').is_file() or not (path / 'index.sqlite').is_file():
+        raise ValueError(f'Original-code cache is not prepared ({path}). '
+                         'Run ".\\library.ps1 prepare" first (heavy, one time). '
+                         '"data ..." commands work without it.')
     validate_export(path, profile['unpacked_sha256'])
     return path
 
