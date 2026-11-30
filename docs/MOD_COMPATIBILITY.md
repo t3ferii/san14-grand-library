@@ -111,6 +111,6 @@
 
 [AI교정 모드의 호환 지침](https://github.com/t3ferii/san14ce-ai-mod/blob/main/docs/MODDER_COMPAT.md)을 해당 버전 소스와 함께 확인한다. 이 도서관은 그 모드의 최신 설치 상태나 모든 훅을 자동 추적하지 않는다. 현재 버전의 실제 선언을 확보하기 전에는 "호환 확인"으로 표시하지 않는다.
 
-기존 로더의 `dinput8.dll` 자리, 같은 훅·vtable 슬롯과 16바이트 블록, UI `ScreenLayout.rdb`와 모드용 bank를 확인한다. 기존 문서 기준 bank 24~31은 해당 모드가 쓰므로 조정 없이 사용하지 않는다. `SAN14_Layout.dll` API는 외부 모드용 안정 ABI 검증 사례가 아직 없다는 기존 문서의 한계를 유지한다.
+기존 로더의 `dinput8.dll` 자리, 같은 훅·vtable 슬롯과 16바이트 블록, UI `ScreenLayout.rdb`와 모드용 bank를 확인한다. 기존 문서 기준 bank 24~31은 해당 모드가 쓰므로 조정 없이 사용하지 않는다. 화면 자료 노드를 넣는 절차와 함께 쓸 규칙은 [UI 버튼 안내 5절](orig/ui_button_guide.md)과 `tools/screenlayout_patch.py`에 있다. `SAN14_Layout.dll` API는 외부 모드용 안정 ABI 검증 사례가 아직 없다는 기존 문서의 한계를 유지한다.
 
 우리 프로젝트 내부의 DLL 구성·단일 설정 파일·로깅·설치기 카탈로그 규칙은 그 프로젝트를 수정할 때 적용한다. 독립 모드에 같은 DLL 수나 같은 설정 파일을 강제하지 않는다.
