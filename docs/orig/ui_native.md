@@ -143,7 +143,7 @@ RVA는 옛 → 새(rva_remap.py map, 모두 `same`):
 
 * `CCmnFooter` vt+0x188 = `850A10`(→ 새 `852D90`), 레이아웃 이름 `"cmn_footer_re_cn"`. 버튼 텍스트 `85FEF0(bar,idx,text)` → 실제 생성 `85FCE0`(→ 새 `862010`). **허용 idx 검사**가 있다: 1..5, 0xE, 0x11, 0x12만. 빈 슬롯이 없으면 레이아웃 노드 추가가 필요.
 * 결정·뒤로 원형 footer: `object+188`의 원형 control 5 = 결정, 4 = 뒤로(원작 공통창의 footer). 생성 순서: config 설정 → 원작 `45B620` 생성 → 실제 object 확보 → on_created에서 footer 구성 → 원작 `45ED60` 모달 큐 등록. (UI_FAILURES_AND_RECIPES.md:36-55)
-* 클릭 경로: 하단 바 functor `146D8A0`(옛)의 호출 `8604B0`이 `bar+80 = id` 후 이벤트 0x578을, 화면 functor `13F52F0`(옛)의 호출 `7A8580`이 `state vt+0x70(state,bar)`로 넘긴다. 세력 선택은 `533570`이 `bar+80` switch를 가진다.
+* 클릭 경로: 하단 바 functor `146D8A0`(옛)의 호출 `8604B0`이 `bar+80 = id` 후 이벤트 0x578을, 화면 functor `13F52F0`(옛)의 호출 `7A8580`이 `state vt+0x70(state,bar)`로 넘긴다. 세력 선택은 `533570`이 `bar+80` switch를 가진다. 이 문단의 주소는 옛 빌드다. 현재 빌드는 글자 설정 `862220(bar,idx,text,flag)`(인자 4개, 실제 생성 `862010`), 세력 선택 분기 = 상태 vtable `13E80A8`의 `+0x70` 값 `535D90`이다([UI 버튼 안내 2.2](ui_button_guide.md)).
 
 ### 4.2 메뉴 (확정/추정 혼재, ui_atlas/README.md:52-59)
 
