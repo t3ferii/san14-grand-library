@@ -52,6 +52,7 @@ Steam 설치가 여러 개거나 자동 탐색에 실패한 경우에만 `prepar
 |---|---|
 | AI의 첫 읽기 순서 | [AGENTS.md](AGENTS.md) |
 | 원작 함수·구조체·게임 규칙 | [대도서관 목차](docs/orig/README.md) |
+| 원작 UI에 버튼·창 추가·삭제 | [UI 버튼 안내](docs/orig/ui_button_guide.md) |
 | 기존 조사 검색 | [검색 안내](docs/AI_WORKFLOW.md), [출처 색인](docs/orig/SOURCES.md) |
 | 문서 작성·정정 기준 | [대도서관 규칙](docs/LIBRARY_RULES.md) |
 | 조사 기여와 검토 | [CONTRIBUTING.md](CONTRIBUTING.md) |

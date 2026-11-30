@@ -2,7 +2,7 @@
 
 작성 2026-11-07 (M5). 범위: **원작 UI가 어떻게 생겼나**(화면 자료·컨트롤·화면 생성 패턴)만 요약한다. 모드 구현 세부(버튼 설치 절차, 훅, 설치기)는 제외하고 `AI_TacticsMod` 문서 경로만 적는다. 게임·Codex·REA 미사용, 문서만 읽었다.
 기준 빌드는 Steam 25953386, 해제본 `1a4a447d`다. 1.1·2.1·3.1·4절의 현재판 경로는 이 빌드의 원본 함수 또는 PE 포인터에서 확인했다. 옛 RVA는 옛→새 표로 표기하며, vtable 주소도 현재판 RTTI에서 다시 확인한다. 설치 자산에는 업데이트와 모드가 적용될 수 있다.
-**새 확정 사실은 이 문서의 해당 절에 추가한다.**
+**새 확정 사실은 이 문서의 해당 절에 추가한다.** 버튼·창을 실제로 추가하고 지우는 절차와 함정은 [UI 버튼 추가·삭제 안내](ui_button_guide.md)에 있다.
 
 ## 이 문서에서 찾는 법
 
@@ -26,7 +26,7 @@
 
 * 원작 UI는 화면 자료(`0002/ScreenLayout.rdb`의 LCSK 레이아웃)가 위치·크기를 정하고, 컨트롤 객체가 자기 스타일 부품으로 그린다. 화면 클래스는 `C…State`(RTTI)이며 생성 시 레이아웃 이름 문자열을 쓴다. (UI_ADD_GUIDE.md:9-23, 48-53)
 * 정적 UI 지도(2026-10-18, 옛 빌드 분석본 + 설치 ScreenLayout): 전체 RTTI 9,697개 중 UI 후보 3,531개, 설치 LCSK 레이아웃 1,085개, 부품 45,444개, ScreenLayout 인덱스 18,046항목, 한국어 메시지 22,525개. 후보 분류·슬롯·리소스 이름만으로 실제 클릭 경로·ABI가 입증되지는 않는다. (UI_ATLAS.md, research/ui_atlas/README.md:25-51)
-* 조회 도구: `python -X utf8 AI_TacticsMod/research/ui_atlas/atlas.py search|bundle|class|function|layout|message|coverage` (README.md:5-24). 전체 JSONL/SQLite를 통째로 읽지 않는다.
+* 조회 도구: 이 저장소에서는 `library.ps1 str|xref|callers|vtable|grep|func`와 `library.ps1 data layout <이름>`을 쓴다(순서는 [UI 버튼 안내 8절](ui_button_guide.md)). 위 정적 UI 지도의 원래 조회 도구 `atlas.py`는 AI_TacticsMod 연구 폴더에 있고 이 저장소에는 없다. 전체 JSONL/SQLite를 통째로 읽지 않는다.
 * 실제 화면에서 보고 눌렸다는 성공 사례만 정답으로 취급한다(반란 하단 바 2026-10-23, 숙련 설정2 소·중·대 2026-10-25). "생성됨·등록됨·클릭됨"은 화면 출력의 증거가 아니다. (UI_ADD_GUIDE.md:3-5, 46)
 
 ### 1.1 화면 상태와 컨트롤 객체의 수명
@@ -43,7 +43,7 @@
 | 등록 해제·자식 종료 | vt+0x40 `86BBD0` | `86B600`이 관리 목록에서 객체를 제거한다. `92E660`은 컨트롤 표 `+0x28`과 자식 목록 3개의 객체에 vt+0x40을 호출한다. |
 | 상태 종료·소멸 | 외교 상태 슬롯 2 `721110` | 창의 vt+0x40, vt+0x28, vtable 첫 소멸 슬롯 순으로 부르고 `state+0x480`을 지운다. |
 
-`uiclass`에서 화면 타입을 찾고 `uislot`으로 상태·레이아웃의 실제 슬롯을 읽는다. `callers`에서 안 보인다고 호출이 없는 것은 아니다. 하단 바 콜백 `862870`은 함수 추출본 대신 vtable `1470930`과 PE 명령에서 확인했다. 옛 UI atlas의 노드·문자열은 후보를 찾는 데 쓰고, 아래 현재판 주소는 RTTI·직접 CALL·PE로 확인했다.
+화면 타입은 `library.ps1 grep <클래스 이름>`으로, 상태·레이아웃의 실제 슬롯은 `library.ps1 vtable <vtable RVA>`로 읽는다(원래 조사는 AI_TacticsMod 도구 `uiclass`·`uislot`로 했다). `callers`에서 안 보인다고 호출이 없는 것은 아니다. 하단 바 콜백 `862870`은 함수 추출본 대신 vtable `1470930`과 PE 명령에서 확인했다. 옛 UI atlas의 노드·문자열은 후보를 찾는 데 쓰고, 아래 현재판 주소는 RTTI·직접 CALL·PE로 확인했다.
 
 ## 2. 화면 자료 (확정, UI_ADD_GUIDE.md:48-53, 65-87)
 
@@ -123,7 +123,7 @@ RVA는 옛 → 새(rva_remap.py map, 모두 `same`):
 | 클릭 등록 `1A3CB0(btn,0x7FFFFFFE,&local)` | `1A3CB0` | `1A4FB0` |
 
 * **kind**(인자4): 0/기타 = 일반 버튼, 1 = 라디오, 2 = `84B670`, 3 = `84B670` + vt `13E4400`. (예전 "1 = 아이콘" 설명은 틀렸다 — 9절.)
-* **style**(인자3) 스킨: 0 ft · 1 ft_cn · 2 hanyou · **3 hanyou_defo(표준 버튼)** · 4 hanyou_l · 5 hanyou_s · 6 hanyou_s_check · 7 icon · 8~13 tab 계열 · 14~15 yesno_pk · 16~17 pad_win 화살표 · 21~23 radio_s_l/c/r. 스킨별 원작 최소 너비: `python -B -X utf8 research/ui_atlas/button_styles.py <스킨>`(hanyou_defo 108, 라디오 96; 너비 48에서는 9분할 가장자리 46+46만 남아 뭉개짐).
+* **style**(인자3) 스킨: 0 ft · 1 ft_cn · 2 hanyou · **3 hanyou_defo(표준 버튼)** · 4 hanyou_l · 5 hanyou_s · 6 hanyou_s_check · 7 icon · 8~13 tab 계열 · 14~15 yesno_pk · 16~17 pad_win 화살표 · 21~23 radio_s_l/c/r. 스킨별 원작 최소 너비(AI_TacticsMod 도구 `button_styles.py`로 잰 값, 이 저장소에는 도구 없음): hanyou_defo 108, 라디오 96( 너비 48에서는 9분할 가장자리 46+46만 남아 뭉개짐).
 * 원작이 실제로 쓰는 (kind, style) 조합만 안전하다. 확인된 실패: kind 1 + style 3 또는 21~23은 숙련 숫자 행에서 안 보임, kind 0 + style 5는 클릭하면 튕김(주소 0x2 쓰기).
 * **상태 필드**: `btn+0x20/+0x24/+0x28/+0x2C` 위치·크기, `btn+0x40` bit0 = 표시(`8741D0`), bit2 = 활성(`141E0`), `btn+0x138[i]` 그림 부품 17개의 설명자 `+0x10C~+0x10D` 표시 바이트(정상 = 모두 `11`, 배경 1~14가 `00`이면 숨김 고착), 설명자 `+0xF0` 부품 크기(w,h), 클릭 값 `btn+0x80`(값), `+0x84=1`, `+0x88`(키), `+0x8C=1`. 만들자마자 숨겼다가 나중에 보이게 하면 배경 부품이 숨김으로 남고 글자만 보인다. 라디오 setter `85AD20`은 +0x198에 쓰므로 일반 버튼에 쓰면 객체 밖 메모리를 덮어쓴다.
 * 클릭 functor: `[0]=vtable, [8]=소유자, [0x38]=&local`을 `1A3CB0`이 복사 등록하고 스스로 소멸시킨다(직접 `867300`을 쓰면 vt+0x20 소멸을 직접 호출). std::function vtable `[0]복사 [1]이동 [2]호출 [4]소멸`.
