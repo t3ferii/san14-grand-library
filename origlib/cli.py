@@ -14,7 +14,7 @@ def main(argv=None):
     if not a:
         print(__doc__)
         print('commands: tables | table <key|ko name> [N] | unresolved <key> | scenarios | scenario <id> [block [N]] | msg <id> [table] | find <text> | '
-              'events [file [index]] | map [cell] | misc [file] | bt | dlc | rdb <name> | layout [name] | bin0005 <n>')
+              'events [file [index]] | map [cell] | misc [file] | bt | dlc | rdb <name> | layout [name | 0xKTID] [--nodes] | bin0005 <n>')
         return 0
     c, rest = a[0], a[1:]
     fx = fixdata._fix(True)
@@ -85,9 +85,30 @@ def main(argv=None):
         print(rdb.open(rest[0]))
     elif c == 'layout':
         from . import rdb
-        if len(rest) > 1 or (rest and not rest[0].isascii()):
-            print('사용법: layout [ASCII 논리 이름]', file=sys.stderr)
+        want_nodes = '--nodes' in rest
+        rest = [x for x in rest if x != '--nodes']
+        if len(rest) > 1 or (rest and not rest[0].isascii()) or (want_nodes and not rest):
+            print('사용법: layout [ASCII 논리 이름 | 0xKTID] [--nodes]', file=sys.stderr)
             return 2
+        if want_nodes:
+            arg = rest[0]
+            target = int(arg, 16) if arg.lower().startswith('0x') else arg
+            try:
+                ktid, head, nodes = rdb.layout_nodes(target)
+            except KeyError as ex:
+                print(ex.args[0], file=sys.stderr)
+                return 1
+            print(f'# LCSK {ktid:08X} {head["ver"]} 노드 {head["count"]}개 '
+                  f'부모표 {"일치" if head["tree_ok"] else "미확인"}')
+            print('# 번호(10진/16진)\t이름\t부모\t자식수\t기록크기\tx\ty\tw\th')
+            for x in nodes:
+                par = '-' if x['parent'] is None and head['tree_ok'] else (
+                    '?' if x['parent'] is None else str(x['parent']))
+                ch = '?' if x['children'] is None else str(x['children'])
+                geo = ('\t'.join((f'{x["x"]:g}', f'{x["y"]:g}', str(x['w']), str(x['h'])))
+                       if 'x' in x else '?\t?\t?\t?')
+                print(f'{x["id"]}/0x{x["id"]:X}\t{x["name"]}\t{par}\t{ch}\t0x{x["size"]:X}\t{geo}')
+            return 0
         rows = rdb.read_layout_registry()
         if rest:
             key = rdb.layout_name_hash(rest[0])

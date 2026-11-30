@@ -393,6 +393,105 @@ def parse_lcsk_head(b: bytes):
             'sections': secs}, [n.decode('latin1') for n in names]
 
 
+_LCSK_RECORD_SIZES = {False: (0x58, 0x90, 0xe0, 0xe4, 0x2e0), True: (0x44, 0x7c, 0xcc, 0x260)}
+
+
+def parse_lcsk_nodes(b: bytes):
+    """LCSK 노드 목록 → (머리 dict, [노드 dict]).
+
+    노드 번호 = 원작 `92F390(layout+0x130, 번호)`·`9309C0(…, 번호, …)`에 넘기는 번호(배열 순서).
+    노드 기록은 머리 `(i,i)` u16 두 개로 시작하고, 크기는 버전별 정해진 몇 가지 중 하나다.
+    이름 표는 노드 기록 뒤 `kind=1` 표(cp932 문자열).
+    LCSK3500~9500 공통 필드(구조 검사만, 실게임 대조는 일부):
+      +0x08/+0x0C float x,y · +0x20/+0x24 float 배율 · +0x2C/+0x2E u16 w,h ·
+      +0x32 u16 부모 번호(0xFFFF=뿌리) · +0x36 u16 자식 수.
+    부모·자식 수는 표 전체가 서로 맞을 때만 채우고(tree_ok), 아니면 None.
+    LCSK8400(옛 형식)은 번호·이름·기록 크기만 낸다.
+    """
+    if b[:4] != b'LCSK' or struct.unpack_from('<I', b, 8)[0] != len(b):
+        raise ValueError('LCSK 본문 아님')
+    legacy = b[:8] == b'LCSK8400'
+    lengths = _LCSK_RECORD_SIZES[legacy]
+    p = 0x4c
+    sec = None
+    while p < len(b):
+        kind, size = struct.unpack_from('<II', b, p)
+        if size < 8 or p + size > len(b):
+            raise ValueError('LCSK 섹션 경계 오류')
+        if kind == 1 and sec is None:
+            sec = (p, size)
+        p += size
+    if sec is None:
+        raise ValueError('LCSK 노드 섹션 없음')
+    p, ssize = sec
+    nsize, xsize = struct.unpack_from('<II', b, p + 8)
+    count = struct.unpack_from('<H', b, p + 0x12)[0]
+    hsize, nameoff = struct.unpack_from('<II', b, p + 0x14)
+    if hsize + nsize + xsize != ssize or nameoff != hsize + nsize:
+        raise ValueError('LCSK 노드 섹션 크기 불일치')
+    start, end = p + hsize, p + hsize + nsize
+    pos = [start]
+    for i in range(count):
+        cur = pos[-1]
+        if struct.unpack_from('<HH', b, cur) != (i, i):
+            raise ValueError(f'노드 {i} 머리 불일치')
+        if i == count - 1:
+            if end - cur not in lengths:
+                raise ValueError(f'마지막 노드 크기 {end - cur:#x}')
+            pos.append(end)
+            continue
+        marker = struct.pack('<HH', i + 1, i + 1) + (b'' if legacy else b'\x01\0')
+        hits = [cur + n for n in lengths if b[cur + n:cur + n + len(marker)] == marker]
+        if len(hits) != 1:
+            raise ValueError(f'노드 {i} 경계 모호 {hits}')
+        pos.append(hits[0])
+    kind, n, sz = struct.unpack_from('<III', b, end)
+    if kind != 1 or n != count:
+        raise ValueError('LCSK 이름 표 불일치')
+    offs = struct.unpack_from(f'<{n}I', b, end + 12)
+    base = end + 12 + 4 * n
+    names = []
+    for off in offs:
+        ln = struct.unpack_from('<I', b, base + off)[0]
+        names.append(b[base + off + 4:base + off + 4 + ln].rstrip(b'\0').decode('cp932'))
+    nodes = []
+    for i, (a, z) in enumerate(zip(pos, pos[1:])):
+        r = b[a:z]
+        row = {'id': i, 'name': names[i], 'size': z - a}
+        if not legacy:
+            row.update(x=struct.unpack_from('<f', r, 8)[0], y=struct.unpack_from('<f', r, 0xc)[0],
+                       w=struct.unpack_from('<H', r, 0x2c)[0], h=struct.unpack_from('<H', r, 0x2e)[0],
+                       parent_raw=struct.unpack_from('<H', r, 0x32)[0],
+                       children_raw=struct.unpack_from('<H', r, 0x36)[0])
+        nodes.append(row)
+    tree_ok = not legacy and all(x['parent_raw'] == 0xffff or x['parent_raw'] < count for x in nodes)
+    if tree_ok:
+        cnt = {}
+        for x in nodes:
+            cnt[x['parent_raw']] = cnt.get(x['parent_raw'], 0) + 1
+        tree_ok = all(x['children_raw'] == cnt.get(x['id'], 0) for x in nodes)
+    for x in nodes:
+        x['parent'] = (None if x['parent_raw'] == 0xffff else x['parent_raw']) if tree_ok else None
+        x['children'] = x['children_raw'] if tree_ok else None
+    return {'ver': b[:8].decode('latin1'), 'count': count, 'tree_ok': tree_ok}, nodes
+
+
+def layout_nodes(name_or_ktid, root: Path | None = None):
+    """논리 이름(예 '00_03_00_list_re') 또는 LCSK KTID(int) → (KTID, 머리, 노드 목록)."""
+    if isinstance(name_or_ktid, str):
+        rows = read_layout_registry(root)
+        key = layout_name_hash(name_or_ktid)
+        if key not in rows:
+            raise KeyError(f'등록된 레이아웃 이름 없음: {name_or_ktid} ({key:08X})')
+        ktid = rows[key].layout
+    else:
+        ktid = name_or_ktid
+    with open('ScreenLayout', root) as archive:
+        body = archive.read(ktid)
+    head, nodes = parse_lcsk_nodes(body)
+    return ktid, head, nodes
+
+
 _FULL_READ = (0x20a6a0bb, 0xf20de437, 0x5599aa51, 0xf13845ef, 0xbe144b78, 0xbd05b27, 0x56d8deda)
 
 
