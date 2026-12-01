@@ -207,6 +207,8 @@ def cmd_build(a):
         raise SystemExit(f'묶음 {a.bank}은 san14-ai-mod가 쓰는 번호(24~31)다. 다른 번호를 고르거나 --allow-bank')
     if a.bank <= 23:
         raise SystemExit('묶음 0~23은 원작 번호다. 24 이상을 고른다')
+    if a.bank > 0xFFE:
+        raise SystemExit('묶음 번호는 4094(0xFFE)까지다. 원작이 12비트로 저장하고 4095는 「번호 없음」이다')
     patch = load_patch(out)
     bank = bytearray((out / 'bank.bin').read_bytes()) if patch else bytearray()
     if patch and patch['bank'] != a.bank:
