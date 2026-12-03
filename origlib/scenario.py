@@ -21,12 +21,12 @@ STRIDES_CE = {1: 23, 2: 20, 3: 329, 4: 4, 5: 0, 6: 8, 7: 6, 8: 0, 9: 0, 10: 316,
 
 TABLES = {
     1: dict(key='city', ko='도시', stride=23, fields=[
-        F(0, 'u16', 'governor', '태수 무장번호', 'SBM;SCF', C), F(2, 'u8', 'force', '세력(런타임 번호)', 'SBM;SCF', C),
+        F(0, 'u16', 'governor', '태수 무장번호', 'SBM;SCF', C), F(2, 'u8', 'force', '군단 슬롯(표 4; 세력 = corps[값].force = world+0xDF30 칸 번호). 전 시나리오 도시·무장 값이 모두 살아 있는 군단을 가리킴(2026-12-03)', 'SBM;SCF;MEAS', C),
         F(3, 'u32', 'gold', '', 'SCF;EXT', C), F(7, 'u32', 'food', '', 'SCF;EXT', C), F(11, 'u32', 'troops', '', 'SCF;EXT', C),
         F(15, 'u8', 'morale', '', 'SCF', C), F(16, 'u16', 'durability', '내구 상한', 'SCF;EXT', C), F(18, 'u8', 'tactic', '거점 전법', 'SCF', C),
         F(20, 'u8', 'size', '규모 1/2/3 = 런타임 도시 +0xB8 (덤프 1940601 51/51 일치; 시나리오 03 은 내구 2000/3000/4000 과 1:1 이나 마제 시나리오는 수춘·강릉이 규모 2 / 내구 2000). 플레이 중 개발도로 자람(rules_domestic 5절 27B4B0 규칙)', 'MEAS;DUMP', C), F(21, 'u8', 'price', '시세(전 도시 50, 추정)', 'MEAS', '추정')]),
     2: dict(key='gate', ko='관문', stride=20, fields=[
-        F(0, 'u16', 'governor', '', 'SBM', C), F(2, 'u8', 'force', '', 'SBM', C), F(3, 'u32', 'gold', '전부 0 (덤프 일치)', 'MEAS;DUMP', C),
+        F(0, 'u16', 'governor', '', 'SBM', C), F(2, 'u8', 'force', '군단 슬롯(도시와 같음)', 'SBM', C), F(3, 'u32', 'gold', '전부 0 (덤프 일치)', 'MEAS;DUMP', C),
         F(7, 'u32', 'food', '전부 0 (덤프 일치)', 'MEAS;DUMP', C), F(11, 'u32', 'troops', '1000~12000 병사 (덤프 1940601 관문 52..61 병사·금 0·군량 0 와 일치, L1)', 'MEAS;DUMP', C),
         F(15, 'u8', 'morale', '', 'SCF', C), F(16, 'u16', 'durability', '5000/6000/8000', 'SCF', C), F(18, 'u8', 'tactic', '', 'SCF', C)]),
     3: dict(key='force', ko='세력', stride=329, fields=[
@@ -45,7 +45,7 @@ TABLES = {
     10: dict(key='general', ko='무장', stride=316, fields=[
         F(0x00, 'w14', 'family_name', '성', 'SGM', C), F(0x0E, 'w14', 'given_name', '명', 'SGM', C), F(0x1C, 'w6', 'courtesy', '자', 'SGM', C),
         F(0x22, 'w14', 'name', '표시명', 'SGM;EXT', C), F(0x94, 'u16', 'face', '모습', 'SGM', C), F(0x96, 'u16', 'id', '무장번호(슬롯 1~1000 = 번호)', 'SGM;EXT', C),
-        F(0x98, 'u16', 'spouse', '', 'SGM;EXT', C), F(0x9A, 'u16', 'sworn', '의형(그룹 대표)', 'SGM;EXT', C), F(0x9C, 'u8', 'force', '', 'SGM;EXT', C),
+        F(0x98, 'u16', 'spouse', '', 'SGM;EXT', C), F(0x9A, 'u16', 'sworn', '의형(그룹 대표)', 'SGM;EXT', C), F(0x9C, 'u8', 'force', '군단 슬롯(표 4; 세력 = corps[값].force = world+0xDF30 칸 번호). 전 시나리오 도시·무장 값이 모두 살아 있는 군단을 가리킴(2026-12-03)', 'SGM;EXT;MEAS', C),
         F(0x9D, 'u8', 'base', '소속 도시', 'SGM;EXT', C), F(0x9F, 'u8', 'location', '소재 통합 ID(0~51 도시/52~61 관문/62~ 부대)', 'SGM;EXT', C),
         F(0xA1, 'u8', 'status', '신분 1군주 3태수 4일반 7재야', 'SGM;EXT', C), F(0xA2, 'u8', 'office', '관직', 'SGM;EXT', C), F(0xA3, 'u8', 'loyalty', '충성', 'SGM;EXT', C),
         F(0xA6, 'u8x5', 'stats', '통솔·무력·지력·정치·매력', 'SGM;EXT', C), F(0xAB, 'u8x5', 'growth_room', '= 100 - 능력', 'SGM', C),

@@ -17,6 +17,7 @@
 |---|---|
 | 출처와 이관 | [SOURCES.md](SOURCES.md), [파일별 출처](../PROVENANCE.json) |
 | 데이터 형식 | [게임 규칙 파일](data_formats_game.md), [아카이브·자원](data_formats_archives.md), [게임의 자료 읽기 경로](data_loaders.md) |
+| 프로세스 시작·전역 객체 | [시작 순서·CRT 전역 생성자·세계 객체·관전](startup.md) |
 | 함수 | [functions.md](functions.md), [functions.json](functions.json) |
 | 구조체·필드 | [structs.md](structs.md), [structs.json](structs.json) |
 | 빌드 간 주소 | [build_addresses.md](build_addresses.md) |
