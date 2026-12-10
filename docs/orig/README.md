@@ -29,6 +29,7 @@
 | 외교·이민족 | [외교](rules_diplomacy.md), [이민족·도적](rules_tribes.md) |
 | 원작 AI | [통합 해석](ai_behavior.md), [AI 자료 위치](ai/data_locations.md), [조건](ai/conditions.md), [노드](ai/node_kinds.md), [역할](ai/roles.md), [룰베이스](ai/rulebase.md), [일정](ai/schedule.md), [수식](ai/formulas.md), [변경 조사](ai/diff_bt_exce.md), [미해결](ai/unresolved.md) |
 | 원작 UI | [구조·생명주기](ui_native.md), [레이아웃 색인](ui_layouts.json), [버튼·창 추가·삭제 안내](ui_button_guide.md) |
+| 모드 만들기 진입 안내(엔진 함정·시행착오) | [modder/README.md](modder/README.md) — 처음 모드를 만드는 AI·사람이 먼저 읽는 색인. 훅·원작 함수 호출·UI·진단·개발 실무 교훈(2026-12-11 고정판) |
 
 ## 초기 이관 자료의 한계
 

@@ -52,6 +52,7 @@ Steam 설치가 여러 개거나 자동 탐색에 실패한 경우에만 `prepar
 |---|---|
 | AI의 첫 읽기 순서 | [AGENTS.md](AGENTS.md) |
 | 원작 함수·구조체·게임 규칙 | [대도서관 목차](docs/orig/README.md) |
+| 모드를 처음 만들 때 먼저 읽을 엔진 함정·시행착오 | [모더 진입 안내](docs/orig/modder/README.md) |
 | 원작 UI에 버튼·창 추가·삭제 | [UI 버튼 안내](docs/orig/ui_button_guide.md) |
 | 화면 자료(ScreenLayout)에 버튼 노드 넣기 | `tools/screenlayout_patch.py`, 사용법과 다른 모드와 함께 쓸 규칙 [UI 버튼 안내 5절](docs/orig/ui_button_guide.md#5-화면-자료에-노드-넣기-screenlayout) |
 | 기존 조사 검색 | [검색 안내](docs/AI_WORKFLOW.md), [출처 색인](docs/orig/SOURCES.md) |
