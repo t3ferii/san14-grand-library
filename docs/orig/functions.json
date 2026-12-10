@@ -1,18 +1,18 @@
 {
  "meta": {
-  "generated": "2026-11-27",
+  "generated": "2026-12-09",
   "scope": "FUNC",
   "baseline_build": "1a4a447d14e68c40 (Steam buildid 25953386)",
   "old_build": "1fbe6be7466a6646",
   "note": "키는 새 RVA(hex). old=옛 RVA. conf: 확정/코드/추정/미해결. curated=false 항목은 자동 색인(ctx만)",
   "counts": {
-   "curated": 418,
+   "curated": 423,
    "auto": 601,
-   "total": 1019,
+   "total": 1024,
    "by_class": {
     "AI 판단": 106,
     "시설·건설": 19,
-    "UI": 32,
+    "UI": 37,
     "이동·경로": 26,
     "인사": 34,
     "전투·피해": 45,
@@ -5652,15 +5652,14 @@
    "old": "18E640",
    "status": "same",
    "curated": true,
-   "name": "교전 쌍·시설 효과 일일 처리(case 0xE)",
+   "name": "시설 효과 처리 관리(class 2) — 주소 정정 12-03: 옛 표의 `192AF0` 은 아래 「시설 효과 1 피해」다. `192110` 을 시설마다 부르는 함수는 호출 색인상 `18F9D0`·`18FB90`",
    "cls": "시설·건설",
-   "role": "190BC0 초기화 → 190E10이 완성 class 2 수집 → 192110",
+   "role": "완성된 class 2 시설을 모아 시설마다 192110: 2AD8F0이 대상 목록, 거리 범위 [+0x2B, +0x2C] — 옛 191760",
    "io": "-",
    "src": [
-    "lane_L3.md",
-    "lane_L4.md"
+    "lane_L3.md"
    ],
-   "conf": "확정",
+   "conf": "확정(구조)/미해결(효과 의미)",
    "note": "",
    "docs_n": 0,
    "ctx": null,
@@ -14279,11 +14278,12 @@
    "curated": true,
    "name": "불 피해(case 0x17)",
    "cls": "전투·피해",
-   "role": "B 칸(s∈{5,11})에 타일 불이 있는 칸 위 부대 피해. 지역 황폐·치안 판정에 176E70을 두 번 사용(2026-11-25)",
+   "role": "B 칸(s∈{5,11})에 타일 불이 있는 칸 위 부대·거점 피해. 표준 `3EBFF0==1`('화공 피해 대') 병력 ×150/100·내구 ×130/100, 숙련 `3EC920(…,0xB)`%; **거점만 `병력-1`/`내구-1` 하한, 야전 부대는 `179DE0(0x1B,id,dmg,0xFF)`로 0명 전멸 가능**. 지역 황폐·치안 판정에 `176E70` 두 번 사용 — `2026-12-07` 정정·보완",
    "io": "-",
    "src": [
     "command_audit.md §15",
-    "lane_L4.md"
+    "lane_L4.md",
+    "`43E660` 디컴파일"
    ],
    "conf": "확정",
    "note": "",
@@ -17365,6 +17365,94 @@
     "반복자 vtable `PTR_1413A9428`과의 연결은 가설. 무효 편입 갈래 하위: `243030(H,0)`은 소유 세력 vt+0x60이 46..50이 아니면 `H+0x44`(byte)를 0(상한 `26A600`이 음수면 그 상한값)으로 쓰고, `2429E0(H,v)`는 `H+0x4E`<3001이면 `world+0x6DA98[ID]` 시설(아니면 슬롯 0 시설)이 유효할 때 v를 `[0, H.vt+0x60()]`으로 제한해 `1F5680(시설,v)`로 시설 `+0x14`(u16 내구)를 씀(상한 보통 9999, 특정 시설·도시 조건이면 `DAT_141A4CCB4`) — 이 경로에서 vt+0x60은 거점 시설 최대 내구로 읽힘, `2AC8A0(H)`은 `ceilf(float(22E110(H))/float(H.vt+0x60())×DAT_141345C4C)`로 내구 단계 `+0x66`을 계산(분모 0 처리 없음, 단계 경계 `DAT_141A4D63C/648/654` 값 미확인)"
    ],
    "conf": "(A, B, flag)"
+  },
+  {
+   "new": "6C1040",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "note": null,
+   "docs_n": 0,
+   "ctx": null,
+   "name": "무장 목록 창 종료 값 쓰고 닫기 (vt+0x190)",
+   "cls": "UI",
+   "role": "`+0x178`에 종료 값, `+0x2D0` 확인 뒤 `858B30` 또는 `8637F0`. 뒤로·우클릭·결정의 길",
+   "io": "창, 종료 값",
+   "src": [
+    "ui_native.md §4.3"
+   ],
+   "conf": "코드"
+  },
+  {
+   "new": "8637F0",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "note": null,
+   "docs_n": 0,
+   "ctx": null,
+   "name": "목록 창 닫기 시작 (vt+0x198, 13AF608·145C708·13F41A0 공용)",
+   "cls": "UI",
+   "role": "맨 먼저 `+0x40` bit 0x20을 지우고 vt+0x40·`86CCF0(+0x70,100)`. 실게임: bit 0x20이 꺼진 프레임에 목록이 사라짐",
+   "io": "창",
+   "src": [
+    "ui_native.md §4.3"
+   ],
+   "conf": "확정"
+  },
+  {
+   "new": "5FEF00",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "note": null,
+   "docs_n": 0,
+   "ctx": null,
+   "name": "무장 선택 열기 상태 종료 (13F4B60 슬롯 2)",
+   "cls": "UI",
+   "role": "창 `+0x178` → 상태 `+0x08`, 관리자에 있으면 창 vt+0x198, 완료 functor",
+   "io": "상태",
+   "src": [
+    "ui_native.md §4.3"
+   ],
+   "conf": "코드"
+  },
+  {
+   "new": "870B90",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "note": null,
+   "docs_n": 0,
+   "ctx": null,
+   "name": "UI 관리자 등록 여부",
+   "cls": "UI",
+   "role": "창 층(`+0x14`)의 세 묶음 목록(+7·+0·+0xE)에서 창을 찾음. `870ED0` = `870B90(010F20(), 창)`",
+   "io": "관리자, 창 → 항목",
+   "src": [
+    "ui_native.md §4.3"
+   ],
+   "conf": "코드",
+   "also": [
+    "870ED0"
+   ]
+  },
+  {
+   "new": "86BB70",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "note": null,
+   "docs_n": 0,
+   "ctx": null,
+   "name": "기본 UI 창 vt+0x198",
+   "cls": "UI",
+   "role": "등록돼 있으면 `86B600` 제거, `+0x180`·`+0x1A8` 자식 vt+0x40",
+   "io": "창",
+   "src": [
+    "ui_native.md §4.3"
+   ],
+   "conf": "코드"
   }
  ],
  "globals": [
