@@ -18,6 +18,11 @@ def _find_game():
     if e: return Path(e)
     for q in Path(__file__).resolve().parents:
         if (q / '0010_KO').is_dir(): return q
+        # 2026-12-11 layout-sep: the dev root (C:\SAN14Dev) is outside the game; game_root.txt there names the game folder
+        f = q / 'game_root.txt'
+        if f.is_file():
+            for line in f.read_text(encoding='utf-8-sig').splitlines():
+                if line.strip() and (Path(line.strip()) / '0010_KO').is_dir(): return Path(line.strip())
     return Path(__file__).resolve().parents[2]
 
 
