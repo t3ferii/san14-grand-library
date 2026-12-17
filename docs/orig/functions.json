@@ -4,17 +4,17 @@
   "scope": "FUNC",
   "baseline_build": "1a4a447d14e68c40 (Steam buildid 25953386)",
   "old_build": "1fbe6be7466a6646",
-  "note": "키는 새 RVA(hex). old=옛 RVA. conf: 확정/코드/추정/미해결. curated=false 항목은 자동 색인(ctx만). 2026-12-16 추가 382개는 old·status 가 null(옛 빌드 대응 미조사)이고 evidence 칸에 판독 근거를 둔다. 2026-12-17 거점 번호·칸 번호 처리 함수 16개 추가·승격",
+  "note": "키는 새 RVA(hex). old=옛 RVA. conf: 확정/코드/추정/미해결. curated=false 항목은 자동 색인(ctx만). 2026-12-16 추가 382개는 old·status 가 null(옛 빌드 대응 미조사)이고 evidence 칸에 판독 근거를 둔다. 2026-12-17 거점 번호·칸 번호 처리 함수 16개 추가·승격, 지도 그리기·경로 11개 추가",
   "counts": {
-   "curated": 821,
+   "curated": 832,
    "auto": 591,
-   "total": 1412,
+   "total": 1423,
    "by_class": {
-    "AI 판단": 110,
+    "AI 판단": 111,
     "시설·건설": 19,
-    "UI": 156,
-    "기반": 153,
-    "이동·경로": 31,
+    "UI": 160,
+    "기반": 154,
+    "이동·경로": 36,
     "인사": 34,
     "전투·피해": 45,
     "전법": 30,
@@ -24465,6 +24465,196 @@
    ],
    "conf": "코드(뜻 미판독)",
    "note": "호출자 2곳",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "2E7740",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "지도 파일(MapExCe.bin) 칸 읽기",
+   "cls": "기반",
+   "role": "자원 이름표 칸 0xC 를 열어 머리 4바이트를 읽고 버린 뒤, 세계+0xE270..+0x6CAF0 칸 표 범위(48,400칸)만큼 16바이트씩 읽어 칸 +0x10 = 지형(상한 0x1E), +0x12 = 지역(상한 500) 을 쓴다.",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-17 (ghidra 1a4a447d, functions.md 「거점 번호·칸 번호 처리 함수 판독 (2026-12-17)」 지도 그리기 표)"
+   ],
+   "conf": "확정(코드)",
+   "note": "머리의 칸 수는 쓰지 않는다. 칸 수는 세계 안 칸 표 크기로 정해진다",
+   "docs_n": 1,
+   "ctx": null,
+   "evidence": "루프 끝 = (세계+0x6CAF0 − 세계+0xE270)/8; 비교 0x1E·500"
+  },
+  {
+   "new": "187A80",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "지도·경로 싱글턴 만들기",
+   "cls": "이동·경로",
+   "role": "3F90E0(0x31330) 으로 할당해 183EF0 으로 초기화하고 DAT_141BB6D50 에 둔다.",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-17 (ghidra 1a4a447d, functions.md 「거점 번호·칸 번호 처리 함수 판독 (2026-12-17)」 지도 그리기 표)"
+   ],
+   "conf": "확정(코드)",
+   "note": "객체 크기 0x31330 = 48,400 × 4 + 0x1EF0",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "183EF0",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "지도·경로 싱글턴 생성자",
+   "cls": "이동·경로",
+   "role": "+0x2F488 부터 칸 번호 0xBD10(없음) 기본값과 +0x2F4C0 이후 vtable·float 설정값을 채운다.",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-17 (ghidra 1a4a447d, functions.md 「거점 번호·칸 번호 처리 함수 판독 (2026-12-17)」 지도 그리기 표)"
+   ],
+   "conf": "코드",
+   "note": "멤버가 48,400칸 배열 뒤 +0x2F480~+0x31320 에 고정",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "189A90",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "칸 번호 → 지도 평면 좌표(x, z)",
+   "cls": "이동·경로",
+   "role": "x = (id % 220) × DAT_1413989C8 + DAT_141A23578, z = (id / 220) × 상수 + 홀수 열 반 칸 + _DAT_142144AD0.",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-17 (ghidra 1a4a447d, functions.md 「거점 번호·칸 번호 처리 함수 판독 (2026-12-17)」 지도 그리기 표)"
+   ],
+   "conf": "확정(코드)",
+   "note": "호출 함수 18개(3D 성 1C3780·1C9740 등, UI·연출 67D6C0·72B800·755440·84F900 등)",
+   "docs_n": 1,
+   "ctx": null,
+   "evidence": "% 0xDC, / 0xDC"
+  },
+  {
+   "new": "189B60",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "칸 높이(캐시)",
+   "cls": "이동·경로",
+   "role": "싱글턴 +0x40 의 float[48,400] 에서 칸 높이를 읽고, 0 이하이면 지형 높이 질의(BAAF50)로 구해 넣는다.",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-17 (ghidra 1a4a447d, functions.md 「거점 번호·칸 번호 처리 함수 판독 (2026-12-17)」 지도 그리기 표)"
+   ],
+   "conf": "확정(코드)",
+   "note": null,
+   "docs_n": 1,
+   "ctx": null,
+   "evidence": "id < 0xBD10, +0x40 + id*4"
+  },
+  {
+   "new": "189A40",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "칸 번호 → 3D 위치",
+   "cls": "이동·경로",
+   "role": "189A90 평면 좌표에 189B60 높이를 더해 (x, 높이, z, 1) 을 돌려준다.",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-17 (ghidra 1a4a447d, functions.md 「거점 번호·칸 번호 처리 함수 판독 (2026-12-17)」 지도 그리기 표)"
+   ],
+   "conf": "확정(코드)",
+   "note": "호출 함수 46개",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "F4C0",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "칸 → 화면 좌표",
+   "cls": "UI",
+   "role": "189A40 으로 3D 위치를 구해 카메라 행렬로 화면 좌표를 계산한다.",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-17 (ghidra 1a4a447d, functions.md 「거점 번호·칸 번호 처리 함수 판독 (2026-12-17)」 지도 그리기 표)"
+   ],
+   "conf": "코드",
+   "note": "호출 함수 10개(4A2CC0 칸 위 표식 등)",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "18A7A0",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "지도 칸 덧칠 층 만들기",
+   "cls": "UI",
+   "role": "48,400 × 7 바이트(0x52B70) 버퍼를 엔진 객체에 올리고 층 7개, 격자 220 × 220(CE9970(…, 0xDC, 0xDC, 간격)), 원점을 설정한다. 싱글턴 +0x2F8A0 에 둔다.",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-17 (ghidra 1a4a447d, functions.md 「거점 번호·칸 번호 처리 함수 판독 (2026-12-17)」 지도 그리기 표)"
+   ],
+   "conf": "코드",
+   "note": "세력 색·범위 표시 같은 칸 단위 덧칠로 추정",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "18EB00",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "지도 칸 덧칠 층 갱신",
+   "cls": "UI",
+   "role": "싱글턴 +0x2F8A0 의 버퍼를 열어 층마다 0xBD10 칸씩 다시 채운다.",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-17 (ghidra 1a4a447d, functions.md 「거점 번호·칸 번호 처리 함수 판독 (2026-12-17)」 지도 그리기 표)"
+   ],
+   "conf": "코드",
+   "note": "층 채우기 콜백 181910·1819A0·181F20·181FD0·1821E0·1822B0·182440·182BD0(직접 호출 없음, 가상)",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "181910",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "덧칠 층 채우기: 한 지역 칸 표시",
+   "cls": "UI",
+   "role": "칸 0..0xBD0F 를 돌며 칸 +0x12(지역) 가 지정 지역이면 값을, 아니면 0 을 바이트 버퍼에 쓴다.",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-17 (ghidra 1a4a447d, functions.md 「거점 번호·칸 번호 처리 함수 판독 (2026-12-17)」 지도 그리기 표)"
+   ],
+   "conf": "코드",
+   "note": "직접 호출 없음(가상)",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "B7D0",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "AI 칸별 비용표 채우기",
+   "cls": "AI 판단",
+   "role": "객체 +4 의 int[48,400] 를 0xFF 로 채우고(0x2F440 바이트) 부대 기동력(2B2550)·ZOC(2B7BC0)로 칸 비용을 쓴다. 객체 멤버는 [0xBD14]·[0xBD32]·[0xBD36] 에 있다.",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-17 (ghidra 1a4a447d, functions.md 「거점 번호·칸 번호 처리 함수 판독 (2026-12-17)」 지도 그리기 표)"
+   ],
+   "conf": "코드",
+   "note": "같은 객체를 쓰는 함수 9930·9F50·BED0·C760·DD80·B5F0",
    "docs_n": 1,
    "ctx": null
   }
