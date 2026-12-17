@@ -4,24 +4,24 @@
   "scope": "FUNC",
   "baseline_build": "1a4a447d14e68c40 (Steam buildid 25953386)",
   "old_build": "1fbe6be7466a6646",
-  "note": "키는 새 RVA(hex). old=옛 RVA. conf: 확정/코드/추정/미해결. curated=false 항목은 자동 색인(ctx만). 2026-12-16 추가 382개는 old·status 가 null(옛 빌드 대응 미조사)이고 evidence 칸에 판독 근거를 둔다",
+  "note": "키는 새 RVA(hex). old=옛 RVA. conf: 확정/코드/추정/미해결. curated=false 항목은 자동 색인(ctx만). 2026-12-16 추가 382개는 old·status 가 null(옛 빌드 대응 미조사)이고 evidence 칸에 판독 근거를 둔다. 2026-12-17 거점 번호·칸 번호 처리 함수 16개 추가·승격",
   "counts": {
-   "curated": 805,
-   "auto": 596,
-   "total": 1401,
+   "curated": 821,
+   "auto": 591,
+   "total": 1412,
    "by_class": {
-    "AI 판단": 106,
+    "AI 판단": 110,
     "시설·건설": 19,
     "UI": 156,
     "기반": 153,
-    "이동·경로": 26,
+    "이동·경로": 31,
     "인사": 34,
     "전투·피해": 45,
     "전법": 30,
     "전법 계열": 1,
     "점령·칸소유": 17,
     "계략": 8,
-    "데이터 접근": 50,
+    "데이터 접근": 56,
     "내정·경제": 18,
     "개성·정책 효과": 20,
     "능력치": 3,
@@ -31,11 +31,11 @@
     "시간·상태기계": 5,
     "난이도·설정": 5,
     "난수": 4,
-    "게임 상태": 80
+    "게임 상태": 81
    },
    "conflicts": 9
   },
-  "updated": "2026-12-16"
+  "updated": "2026-12-17"
  },
  "functions": [
   {
@@ -715,17 +715,20 @@
    "new": "32D90",
    "old": "32230",
    "status": "same",
-   "curated": false,
-   "name": null,
-   "cls": null,
-   "role": null,
+   "curated": true,
+   "name": "AI 판단: 세력×거점 방문 표(62칸 폭)",
+   "cls": "AI 판단",
+   "role": "전역 작업 표 DAT_141B98DD0(int, 한 줄 0x3E = 62칸, 줄 = 세력)를 비우고 거점마다 방문 표시를 한다.",
    "io": null,
-   "src": [],
-   "conf": null,
-   "note": null,
+   "src": [
+    "정적 판독 2026-12-17 (ghidra 1a4a447d, functions.md 「거점 번호·칸 번호 처리 함수 판독 (2026-12-17)」)"
+   ],
+   "conf": "코드",
+   "note": "직접 호출 없음. 거점 62칸 폭이 코드에 고정",
    "docs_n": 0,
    "ctx": "엔진/문서 인용: uint64_t rules_hash(){const char* p=\"san14sim-rules-r9-v2;difficulty=std-mode-3e9e60-default4-player-forces-none;difficulty-terms=",
-   "remap_status": "same"
+   "remap_status": "same",
+   "evidence": "FUN_14101e2b0(&DAT_141b98dd0,0) 뒤 [i*0x3e+n] 읽기·쓰기"
   },
   {
    "new": "35A70",
@@ -4201,14 +4204,16 @@
    "new": "C2C60",
    "old": "C1BD0",
    "status": "same",
-   "curated": false,
-   "name": null,
-   "cls": null,
-   "role": null,
+   "curated": true,
+   "name": "AI 판단: 도시 12↔25 짝과 도시 11·13·16·35 주인 검사",
+   "cls": "AI 판단",
+   "role": "도시 12·25 짝을 다루고 도시 11·13·16·35 의 주인 세력을 검사한다.",
    "io": null,
-   "src": [],
-   "conf": null,
-   "note": null,
+   "src": [
+    "정적 판독 2026-12-17 (ghidra 1a4a447d, functions.md 「거점 번호·칸 번호 처리 함수 판독 (2026-12-17)」)"
+   ],
+   "conf": "코드(뜻 미판독)",
+   "note": "호출자 2FE10(CCommandFootholdAttack)",
    "docs_n": 4,
    "ctx": "문서 문맥: BUILD_25953386_REMAP.md: F10→8EF60, 8F0C0→90110, C2610→C36A0, C2F70→C4000, C2F73→C4003, D1A20→D2AB0, 169CBC→16AC6C, 169F44→16AEF4, 169F8B→16AF3B, 1F46"
   },
@@ -7610,17 +7615,20 @@
    "new": "22EF50",
    "old": "22D500",
    "status": "same",
-   "curated": false,
-   "name": null,
-   "cls": null,
-   "role": null,
+   "curated": true,
+   "name": "거점 중심 칸 객체",
+   "cls": "이동·경로",
+   "role": "거점 +0x4E 로 건물 표(세계+0x6DA98)를 찾아 건물 +0x10(중심 칸)의 칸 객체 세계+0xE270[칸] 을 돌려준다.",
    "io": null,
-   "src": [],
-   "conf": null,
+   "src": [
+    "정적 판독 2026-12-17 (ghidra 1a4a447d, functions.md 「거점 번호·칸 번호 처리 함수 판독 (2026-12-17)」)"
+   ],
+   "conf": "확정(코드)",
    "note": null,
    "docs_n": 4,
    "ctx": "엔진/문서 인용: - 점령 시 소유 이전은 `2DF720(anchor, 새 세력, 반경 N, …)`에서 일어난다. 호출: (a) `26D590` 0x22E행: `anchor = 22D500(site)`(= `world+0x6DA98[site+0x4E]",
-   "remap_status": "same"
+   "remap_status": "same",
+   "evidence": "+0x4E < 0xBB9, 칸 < 0xBD10 검사"
   },
   {
    "new": "22F7A0",
@@ -12115,16 +12123,19 @@
    "new": "2CF820",
    "old": "2CD470",
    "status": "same",
-   "curated": false,
-   "name": null,
-   "cls": null,
-   "role": null,
+   "curated": true,
+   "name": "거점 거리 표 채우기(61×61)",
+   "cls": "이동·경로",
+   "role": "DAT_142147F38 이 비어 있으면 3F90E0 으로 할당하고 상수로 채운다.",
    "io": null,
-   "src": [],
-   "conf": null,
-   "note": null,
+   "src": [
+    "정적 판독 2026-12-17 (ghidra 1a4a447d, functions.md 「거점 번호·칸 번호 처리 함수 판독 (2026-12-17)」)"
+   ],
+   "conf": "추정(중간)",
+   "note": "호출자 2곳. 값 뜻(칸 수인지)은 미대조",
    "docs_n": 0,
-   "ctx": "엔진 주석: // S10 / bandit appearance, original 25C460 (event selector) -> 25CE30 (spawn at a base) -> 2D3040 (unit creation). Code-confirmed: gate = e"
+   "ctx": "엔진 주석: // S10 / bandit appearance, original 25C460 (event selector) -> 25CE30 (spawn at a base) -> 2D3040 (unit creation). Code-confirmed: gate = e",
+   "evidence": "첫 줄 DAT_142147f38 == 0 이면 할당 후 상수 대입 수천 줄"
   },
   {
    "new": "2D4C80",
@@ -13260,17 +13271,20 @@
    "new": "32E3B0",
    "old": "32C130",
    "status": "same",
-   "curated": false,
-   "name": null,
-   "cls": null,
-   "role": null,
+   "curated": true,
+   "name": "거점 번호 → 거점 객체",
+   "cls": "데이터 접근",
+   "role": "0이면 세계+0xDD38 첫 칸, 1~61이면 거점 목록(세계+0x80)에서 +0x4E == 번호인 객체. 못 찾거나 번호가 62 이상이면 목록의 첫 객체를 돌려준다(널 아님).",
    "io": null,
-   "src": [],
-   "conf": null,
-   "note": null,
+   "src": [
+    "정적 판독 2026-12-17 (ghidra 1a4a447d, functions.md 「거점 번호·칸 번호 처리 함수 판독 (2026-12-17)」)"
+   ],
+   "conf": "확정(코드)",
+   "note": "호출 함수 약 380개. 범위 밖 번호도 오류 없이 다른 거점을 돌려준다",
    "docs_n": 6,
    "ctx": "엔진/문서 인용: * `178900`은 대상 종류가 부대(0x1B)이면 대상 부대 배열 `+0x7E838`(0x1F5=501개)에서, 거점 종류 5/6이면 `32C130`으로 객체를 얻는다(종류 6은 ID+0x33). 효과 두 칸 중 종류 1 또는 1",
-   "remap_status": "same"
+   "remap_status": "same",
+   "evidence": "분기 param_2==0 / <0x3E / 그 밖; +0x4E 비교 루프"
   },
   {
    "new": "330B50",
@@ -24257,6 +24271,202 @@
    "docs_n": 2,
    "ctx": null,
    "evidence": "switch 점프표 A3ECA4(modder/hooks.md 29행 'A3E840(바이트코드 해석기)'); 호출 사슬 A3D190(thunk) ← A4C610 ← B4E5F0 ← B4E210 ← B70B40('mud::from_kidshost::UpdateBehaviorAd')·B8E130('mud::from_kidshost::UpdateTimelineList')·D88CD0('mud::from_kidshost::ApplyMotionWithScript'); cycle/capture_turn_1.md 630~646행 하위 처리 함수 설명"
+  },
+  {
+   "new": "233600",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "무장 위치(+0xE4) → 종류·번호",
+   "cls": "데이터 접근",
+   "role": "u16 +0xE4: 1~0x33 도시, 0x34~0x3D 관문, 0x3E~0x231 부대 1~500, 0x232~0x425 지역 1~500 으로 나눠 종류와 번호를 돌려준다.",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-17 (ghidra 1a4a447d, functions.md 「거점 번호·칸 번호 처리 함수 판독 (2026-12-17)」)"
+   ],
+   "conf": "코드",
+   "note": "호출 함수 38개(2E9980 포로 해방·귀환, 2801C0 포박 확률, 235F60 등)",
+   "docs_n": 1,
+   "ctx": null,
+   "evidence": "경계 상수 0x34·0x3E·0x232·0x426"
+  },
+  {
+   "new": "233700",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "무장 위치 → 자리 객체",
+   "cls": "데이터 접근",
+   "role": "+0xE4 를 풀어 지역이면 지역 표 +0x10, 부대면 세계+0x7E838 에서 2305E0, 관문·도시면 +0x12 에서 객체를 얻는다.",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-17 (ghidra 1a4a447d, functions.md 「거점 번호·칸 번호 처리 함수 판독 (2026-12-17)」)"
+   ],
+   "conf": "코드",
+   "note": null,
+   "docs_n": 1,
+   "ctx": null,
+   "evidence": "세계+0x6CAF0·+0x7E838·+0xDED8·+0xDD38 읽기"
+  },
+  {
+   "new": "2ABBB0",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "무장 위치 → 소속 도시",
+   "cls": "데이터 접근",
+   "role": "도시는 그대로, 관문은 22C1F0(거점 지불자), 지역은 지역 +0x35(소속 거점), 부대는 331780 생존 검사 뒤 22BFE0 → 22C1F0.",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-17 (ghidra 1a4a447d, functions.md 「거점 번호·칸 번호 처리 함수 판독 (2026-12-17)」)"
+   ],
+   "conf": "코드",
+   "note": "호출자 2A1530(포로 월 탈출 판정) 등 6곳",
+   "docs_n": 1,
+   "ctx": null,
+   "evidence": "22C1F0·331780 호출, 지역 +0x35 읽기"
+  },
+  {
+   "new": "2437C0",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "무장 위치(+0xE4) 쓰기",
+   "cls": "데이터 접근",
+   "role": "무장 +0xE4 에 위치 값을 쓴다. 상한 0x425.",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-17 (ghidra 1a4a447d, functions.md 「거점 번호·칸 번호 처리 함수 판독 (2026-12-17)」)"
+   ],
+   "conf": "코드",
+   "note": "호출 함수 30개(266780 무장 거점 복귀, 2D53F0 부대 생성 등)",
+   "docs_n": 1,
+   "ctx": null,
+   "evidence": "비교 0x425, +0xE4 쓰기"
+  },
+  {
+   "new": "22BF70",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "무장 소속 거점(+0xE2) → 종류·번호",
+   "cls": "데이터 접근",
+   "role": "+0xE2 가 1~0x33 이면 (5, 값), 0x34~0x3D 이면 (6, 값−0x33), 그 밖은 (5, 0).",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-17 (ghidra 1a4a447d, functions.md 「거점 번호·칸 번호 처리 함수 판독 (2026-12-17)」)"
+   ],
+   "conf": "확정(코드)",
+   "note": "호출 함수 13개",
+   "docs_n": 1,
+   "ctx": null,
+   "evidence": "짧은 함수, 분기 두 개"
+  },
+  {
+   "new": "226DB0",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "무장 vtable +0x38(새 게임 상태 정리)",
+   "cls": "게임 상태",
+   "role": "무장 표를 돌며 신분 +0xE6 1..4 이면 상태에 따라 +0xE6 = 5, +0xE4 = +0xE2 등으로 고친다(data_loaders.md 7절 3271F0).",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-17 (ghidra 1a4a447d, functions.md 「거점 번호·칸 번호 처리 함수 판독 (2026-12-17)」)"
+   ],
+   "conf": "코드",
+   "note": "직접 호출 없음(가상 함수). 위치 +0xE4 를 거점 번호로 채우는 곳",
+   "docs_n": 1,
+   "ctx": null,
+   "evidence": "3271F0 이 모든 객체의 vtable +0x38 을 부름"
+  },
+  {
+   "new": "2AEC00",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "거점 사이 거리",
+   "cls": "이동·경로",
+   "role": "전역 표 DAT_142147F38 이 있으면 u16 [(a+0x4E)*0x3D + (b+0x4E) − 0x3E] = [(a−1)*61+(b−1)], 범위 검사 없음. 없으면 두 거점 중심 칸(22EF50) 사이 2B0CB0 경로 칸 수 −1(목록 없으면 0x14000).",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-17 (ghidra 1a4a447d, functions.md 「거점 번호·칸 번호 처리 함수 판독 (2026-12-17)」)"
+   ],
+   "conf": "코드",
+   "note": "61×61 고정 표. 거점 번호 62 이상이면 표 밖을 읽는다",
+   "docs_n": 1,
+   "ctx": null,
+   "evidence": "DAT_142147F38 null 분기, 곱 0x3D"
+  },
+  {
+   "new": "2B11B0",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "칸 번호 → x, y",
+   "cls": "이동·경로",
+   "role": "x = id % 0xDC, y = id / 0xDC.",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-17 (ghidra 1a4a447d, functions.md 「거점 번호·칸 번호 처리 함수 판독 (2026-12-17)」)"
+   ],
+   "conf": "확정(코드)",
+   "note": "호출 10곳(184D60 A* 구간 탐색 등)",
+   "docs_n": 1,
+   "ctx": null,
+   "evidence": "나눗셈 0xDC"
+  },
+  {
+   "new": "2A98E0",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "이웃 칸 객체",
+   "cls": "이동·경로",
+   "role": "2A9910 으로 이웃 칸 번호를 구해 0xBD0F 보다 크면 0, 아니면 세계+0xE270[번호].",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-17 (ghidra 1a4a447d, functions.md 「거점 번호·칸 번호 처리 함수 판독 (2026-12-17)」)"
+   ],
+   "conf": "확정(코드)",
+   "note": "호출 9곳(2DB9A0 부대 한 걸음, 173DD0 부대 AI 전법 선택 등)",
+   "docs_n": 1,
+   "ctx": null,
+   "evidence": "비교 0xBD0F"
+  },
+  {
+   "new": "C2640",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "AI 판단: 특정 도시 번호 고정 조건(1)",
+   "cls": "AI 판단",
+   "role": "도시 6·7·8·11·14·25·32·34~37 번호를 직접 비교하고 도시 13 칸과 여러 지역 번호를 고정으로 읽는다.",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-17 (ghidra 1a4a447d, functions.md 「거점 번호·칸 번호 처리 함수 판독 (2026-12-17)」)"
+   ],
+   "conf": "코드(뜻 미판독)",
+   "note": "도시 번호가 바뀌면 다른 도시에 적용된다",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "C2AB0",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "AI 판단: 특정 도시 번호 ↔ 지역 번호 짝",
+   "cls": "AI 판단",
+   "role": "도시 39·37·43·45·9·31·46·36 과 지역 0x13B·0x137·0xE5·0x11E·0x35·0xD3 등을 짝지어 지역 +0x34 를 검사한다.",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-17 (ghidra 1a4a447d, functions.md 「거점 번호·칸 번호 처리 함수 판독 (2026-12-17)」)"
+   ],
+   "conf": "코드(뜻 미판독)",
+   "note": "호출자 2곳",
+   "docs_n": 1,
+   "ctx": null
   }
  ],
  "globals": [
