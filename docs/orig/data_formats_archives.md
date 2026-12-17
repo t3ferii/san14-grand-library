@@ -136,3 +136,21 @@ rdb·0005에는 언어별 폴더가 없고, 언어 표지는 **이름 안의 접
 7. `head_extra`(형식 매개 해시 열) 항목별 의미.
 8. 색인이 가리키지 않는 뱅크 파일(위 1.2)이 무엇인지(두 건만 동일 확인).
 K2 인계: 규칙·AI·지도 칸 데이터는 이 아카이브에 없음. 전장 지형 관련은 FieldEditor4 `_MHK0100`(ktid `6b6aded5` 외 1개, 위치 `54c0000@b90d37#…`)이 유일한 후보이며 규칙 근거는 아님.
+
+## 9. `_MHK0100` 높이 지도 형식(2026-12-17 판독, 위 미해결 6의 일부)
+엔진 쪽 판독 함수 `A0A350`(메모리 버퍼 검사·복사)과 `A09510`(스트림에서 0x20바이트 머리 읽고 본문 읽기)이 같은 검사를 한다.
+
+| 위치 | 형식 | 뜻 | 근거 |
+|---|---|---|---|
+| +0x00 | u32 `0x4B484D5F` | `_MHK` | A0A350·A09510 비교 |
+| +0x04 | u32 `0x30303130` | `0100` | 같음 |
+| +0x0C | u32 | 파일 전체 크기 = (u16@+0x12 + 1) × (u16@+0x10 + 1) × 4 + 0x20. 다르면 거부 | 같음 |
+| +0x10 / +0x12 | u16 ×2 | 가로·세로 격자 수 − 1 | A0D100이 각각에 +0x14를 곱해 세계 폭·높이로 씀 |
+| +0x14 | float | 격자 한 칸의 세계 길이 | A0D100, 높이 질의 `A0BBE0`이 좌표를 이 값으로 나눔 |
+| +0x18 / +0x1C | float ×2 | 높이 최저·최고(차이를 따로 보관) | A0D100 |
+| +0x20 | u32 × (w+1)(h+1) | 높이 표본 | 크기식 |
+
+- 로더는 파일을 0x38바이트 객체 머리 뒤에 그대로 복사하고(`A0A350`, 할당 크기 = 파일 크기 + 0x38) `A0D100`이 파생값(높이 범위, 세계 폭·높이)을 채운다. 크기는 머리의 두 u16에서만 나오므로 형식 자체는 2049² 외 크기도 담는다. 엔진의 다른 곳(쿼드트리·제어 텍스처·셰이더)이 다른 크기를 받는지는 미확인.
+- FieldEditor4의 `_MHK0100` 2개 16.7MB는 이 식에서 2049×2049(머리 2048·2048)와 크기가 맞는다(추정: 같은 형식).
+- 지형 자원 속성 이름(엔진 문자열, 의미는 이름에서 추정): `BAD080` `QuadtreeFileResourceHash`·`SheetTexturesRenderStateObjectHash`·`KTGLHeightMapFileResourceHash`·`ExAlbedo`·`ExNormal`, `BAD1C0` `HeightRenderTarget`·`ControlRenderTarget`·`HeightMapEditorG1S`·`ControlMapEditorG1S`·`HeightMapCopyG1S`·`ControlMapCopyG1S`·`ShadowMap`, `BAC5F0` `FE4Land*G1SFileResourceHash`·`GrassResourceObjectHash`, 식생 `BAD610` `FieldSize`·`FieldOffset`·`NumCells`·`DensityMap`·`ScaleMap`, `BAC3B0` `BlendMap`·`BasalPlaneUnderTerrain`, `BD0770` `StaticTerrainObjectNameHash`·`LandscapeObjectNameHash`·`NavMap`·`PathFinder`. 높이 지도·제어 지도·쿼드트리·식생 지도는 따로 된 자원이다.
+- 지도 칸 → 세계 좌표 `189A90`: x = (칸 % 220) × 상수 + 원점, z = (칸 / 220) × 상수 + 홀짝 보정 + 원점(상수는 전역 값, 이 판독에서 값 미확인).
