@@ -4,17 +4,17 @@
   "scope": "FUNC",
   "baseline_build": "1a4a447d14e68c40 (Steam buildid 25953386)",
   "old_build": "1fbe6be7466a6646",
-  "note": "키는 새 RVA(hex). old=옛 RVA. conf: 확정/코드/추정/미해결. curated=false 항목은 자동 색인(ctx만). 2026-12-16 추가 382개는 old·status 가 null(옛 빌드 대응 미조사)이고 evidence 칸에 판독 근거를 둔다. 2026-12-17 거점 번호·칸 번호 처리 함수 16개 추가·승격, 지도 그리기·경로 11개 추가",
+  "note": "키는 새 RVA(hex). old=옛 RVA. conf: 확정/코드/추정/미해결. curated=false 항목은 자동 색인(ctx만). 2026-12-16 추가 382개는 old·status 가 null(옛 빌드 대응 미조사)이고 evidence 칸에 판독 근거를 둔다. 2026-12-17 거점 번호·칸 번호 처리 함수 16개 추가·승격, 지도 그리기·경로 11개 추가, 칸 표 할당·직렬화 6개 추가·승격",
   "counts": {
-   "curated": 832,
-   "auto": 591,
-   "total": 1423,
+   "curated": 838,
+   "auto": 590,
+   "total": 1428,
    "by_class": {
     "AI 판단": 111,
     "시설·건설": 19,
     "UI": 160,
-    "기반": 154,
-    "이동·경로": 36,
+    "기반": 159,
+    "이동·경로": 37,
     "인사": 34,
     "전투·피해": 45,
     "전법": 30,
@@ -10405,14 +10405,16 @@
    "new": "2A9910",
    "old": "2A7720",
    "status": "changed",
-   "curated": false,
-   "name": null,
-   "cls": null,
-   "role": null,
+   "curated": true,
+   "name": "이웃 칸 번호",
+   "cls": "이동·경로",
+   "role": "칸 번호와 방향(0 = 자기, 1~6)을 받아 이웃 칸 번호를 돌려준다. 폭 220 을 코드에 박아 두었다(id / 0xDC, id % 0xDC, ±1·±0xDB·±0xDC·±0xDD, 열 0xDA 초과·행 0xDB 이상 검사). 지도 밖이면 0xBD10.",
    "io": null,
-   "src": [],
-   "conf": null,
-   "note": null,
+   "src": [
+    "정적 판독 2026-12-17 (ghidra 1a4a447d, functions.md 「거점 번호·칸 번호 처리 함수 판독 (2026-12-17)」 칸 표 할당·직렬화 표)"
+   ],
+   "conf": "확정(코드)",
+   "note": "2A98E0(이웃 칸 객체)이 부른다",
    "docs_n": 0,
    "ctx": "엔진 주석: // S1 (army +0x36 facing 1..6 in the 2A9910 direction numbering, painting footprint 18A190), S4 (build = facility type of the current build "
   },
@@ -24655,6 +24657,92 @@
    ],
    "conf": "코드",
    "note": "같은 객체를 쓰는 함수 9930·9F50·BED0·C760·DD80·B5F0",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "335910",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "세계 객체 만들기",
+   "cls": "기반",
+   "role": "DAT_142780F60 이 비어 있으면 3F90E0(0x87288) 으로 할당해 31C800 으로 만든다.",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-17 (ghidra 1a4a447d, functions.md 「거점 번호·칸 번호 처리 함수 판독 (2026-12-17)」 칸 표 할당·직렬화 표)"
+   ],
+   "conf": "확정(코드)",
+   "note": "세계 객체 크기 0x87288",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "31C800",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "세계 객체 생성자",
+   "cls": "기반",
+   "role": "vtable·뮤텍스·멤버 목록 객체를 채우고 끝에 328390(표 할당)을 부른다.",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-17 (ghidra 1a4a447d, functions.md 「거점 번호·칸 번호 처리 함수 판독 (2026-12-17)」 칸 표 할당·직렬화 표)"
+   ],
+   "conf": "코드",
+   "note": null,
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "328390",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "세계 표 할당(칸·지역 등)",
+   "cls": "기반",
+   "role": "표 객체를 할당해 세계 표 칸에 포인터를 넣는다. 칸은 한 번에 0x17A240 바이트(개수 8바이트 + 48,400 × 0x20)를 할당해 222C60 으로 만들고 세계+0xE270 에 차례로 넣는다. 지역은 0x1F5(501) × 0x98.",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-17 (ghidra 1a4a447d, functions.md 「거점 번호·칸 번호 처리 함수 판독 (2026-12-17)」 칸 표 할당·직렬화 표)"
+   ],
+   "conf": "코드",
+   "note": "칸 객체가 한 덩어리라서 22F830(객체 − 표[0]) >> 5 가 칸 번호가 된다. 이 함수의 다른 표 부분은 판독하지 않았다",
+   "docs_n": 1,
+   "ctx": null,
+   "evidence": "0x17a240, _eh_vector_constructor_iterator_(…, 0x20, 0xbd10, 222C60, 2239F0)"
+  },
+  {
+   "new": "222C60",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "CHexData 생성자",
+   "cls": "기반",
+   "role": "칸 객체(0x20 바이트)의 vtable 과 +0x10·+0x12·+0x14·+0x16·+0x1E 를 0 으로 둔다.",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-17 (ghidra 1a4a447d, functions.md 「거점 번호·칸 번호 처리 함수 판독 (2026-12-17)」 칸 표 할당·직렬화 표)"
+   ],
+   "conf": "코드",
+   "note": "소멸자 2239F0",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "316EE0",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "칸 표 직렬화(공용 자료·세이브)",
+   "cls": "기반",
+   "role": "쓸 때 개수 0xBD10 을 u32 로 쓰고, 읽을 때는 파일의 개수를 그대로 써서 그 수만큼 칸 객체 vtable +0x30 을 부른다. 표 크기와 비교하지 않는다.",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-17 (ghidra 1a4a447d, functions.md 「거점 번호·칸 번호 처리 함수 판독 (2026-12-17)」 칸 표 할당·직렬화 표)"
+   ],
+   "conf": "확정(코드)",
+   "note": "호출자 3221E0 표 5. 개수가 48,400 보다 큰 파일을 읽으면 칸 표 뒤(지역 표)로 넘어간다",
    "docs_n": 1,
    "ctx": null
   }
