@@ -4,15 +4,15 @@
   "scope": "FUNC",
   "baseline_build": "1a4a447d14e68c40 (Steam buildid 25953386)",
   "old_build": "1fbe6be7466a6646",
-  "note": "키는 새 RVA(hex). old=옛 RVA. conf: 확정/코드/추정/미해결. curated=false 항목은 자동 색인(ctx만). 2026-12-16 추가 382개는 old·status 가 null(옛 빌드 대응 미조사)이고 evidence 칸에 판독 근거를 둔다. 2026-12-17 거점 번호·칸 번호 처리 함수 16개 추가·승격, 지도 그리기·경로 11개 추가, 칸 표 할당·직렬화 6개 추가·승격",
+  "note": "키는 새 RVA(hex). old=옛 RVA. conf: 확정/코드/추정/미해결. curated=false 항목은 자동 색인(ctx만). 2026-12-16 추가 382개는 old·status 가 null(옛 빌드 대응 미조사)이고 evidence 칸에 판독 근거를 둔다. 2026-12-17 거점 번호·칸 번호 처리 함수 16개 추가·승격, 지도 그리기·경로 11개 추가, 칸 표 할당·직렬화 6개 추가·승격. 2026-12-18 화면 스택·게임 시작부터 전략맵까지·상단 바·시스템 메뉴·지도 클릭 37개 추가(ui_native.md §4.15)",
   "counts": {
-   "curated": 838,
+   "curated": 875,
    "auto": 590,
-   "total": 1428,
+   "total": 1465,
    "by_class": {
     "AI 판단": 111,
     "시설·건설": 19,
-    "UI": 160,
+    "UI": 192,
     "기반": 159,
     "이동·경로": 37,
     "인사": 34,
@@ -28,14 +28,14 @@
     "보급·병참": 11,
     "이민족·도적": 5,
     "외교": 9,
-    "시간·상태기계": 5,
+    "시간·상태기계": 10,
     "난이도·설정": 5,
     "난수": 4,
     "게임 상태": 81
    },
    "conflicts": 9
   },
-  "updated": "2026-12-17"
+  "updated": "2026-12-18"
  },
  "functions": [
   {
@@ -24743,6 +24743,635 @@
    ],
    "conf": "확정(코드)",
    "note": "호출자 3221E0 표 5. 개수가 48,400 보다 큰 파일을 읽으면 칸 표 뒤(지역 표)로 넘어간다",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "573040",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "상태 관리자 큐 처리",
+   "cls": "시간·상태기계",
+   "role": "대기 큐 {작업, 상태}를 처리한다. 0 열기(맨 위 vt+0x60, 메인 레이아웃 생성, vt+0x08·vt+0x18, 새 맨 위 vt+0x58), 1 닫기(vt+0x20·vt+0x10, 레이아웃 해제, 새 맨 위 vt+0x18·vt+0x58), 2 바꾸기, 3 이름까지 닫기, 4 전부 닫고 열기",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.15 화면 스택)"
+   ],
+   "conf": "확정(코드)",
+   "note": "프레임마다 14C5E0에서 불림",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "572EF0",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "상태 이름 복사(열기 도우미 공통)",
+   "cls": "시간·상태기계",
+   "role": "열기 도우미가 새 상태의 이름 문자열을 state+0x70에 넣을 때 부른다",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.15 화면 스택)"
+   ],
+   "conf": "코드",
+   "note": "호출자 270개",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "572E40",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "종료 콜백 저장",
+   "cls": "시간·상태기계",
+   "role": "std::function 종료 콜백을 state+0x10..+0x48에 저장한다",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.15 화면 스택)"
+   ],
+   "conf": "코드",
+   "note": null,
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "4F9930",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "상태 기본 퇴장(vt+0x10)",
+   "cls": "UI",
+   "role": "창 +0x178을 state+0x08(결과)로 복사하고 창 vt+0x28, state+0x470 삭제, +0x48 종료 콜백 호출",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.15 화면 스택)"
+   ],
+   "conf": "확정(코드)",
+   "note": "선택 화면 결과값 전달 경로",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "124A0",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "상태 닫기 요청",
+   "cls": "시간·상태기계",
+   "role": "관리자 큐에 작업 1(닫기)을 넣는다",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.15 화면 스택)"
+   ],
+   "conf": "코드",
+   "note": null,
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "572490",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "이름으로 상태 찾기",
+   "cls": "시간·상태기계",
+   "role": "스택에서 state+0x70 이름이 같은 상태 포인터, 없으면 0",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.15 화면 스택)"
+   ],
+   "conf": "확정(코드)",
+   "note": "functions.md 상태 스택 행과 같은 함수",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "5727C0",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "상태 기본 바쁨 여부(vt+0x30)",
+   "cls": "UI",
+   "role": "UI(state+0x60)가 애니메이션 중이거나 단계 +0x6C가 1·4면 1",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.15 화면 스택)"
+   ],
+   "conf": "확정(코드)",
+   "note": null,
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "572050",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "CRootState 생성",
+   "cls": "UI",
+   "role": "E5D30이 부른다. vtable 1400A90",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.15 화면 스택)"
+   ],
+   "conf": "코드",
+   "note": null,
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "572B70",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "CRootState 갱신",
+   "cls": "UI",
+   "role": "맨 위면 571CF0으로 CMotorGameState를 연다",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.15 화면 스택)"
+   ],
+   "conf": "확정(코드)",
+   "note": null,
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "571CF0",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "CMotorGameState 열기 도우미",
+   "cls": "UI",
+   "role": "작업 0",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.15 화면 스택)"
+   ],
+   "conf": "코드",
+   "note": null,
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "572950",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "CMotorGameState 진입",
+   "cls": "UI",
+   "role": "571EA0으로 CTitleState를 열고 지도 자원 MAP_HEX_03_04_WINTER를 준비한다",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.15 화면 스택)"
+   ],
+   "conf": "확정(코드)",
+   "note": null,
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "572B00",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "CMotorGameState 갱신",
+   "cls": "UI",
+   "role": "맨 위이고 3F6150이면 자신을 닫는다(124A0)",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.15 화면 스택)"
+   ],
+   "conf": "코드",
+   "note": null,
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "571EA0",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "CTitleState 열기 도우미",
+   "cls": "UI",
+   "role": "할당·생성(47CA30), 이름, 종료 콜백(572E40), 작업 0",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.15 화면 스택)"
+   ],
+   "conf": "확정(코드)",
+   "note": "열기 도우미 형태의 대표 예",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "50DEC0",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "CTitleState 갱신(단계 +0x470)",
+   "cls": "UI",
+   "role": "로고 영상, 키 입력 화면(60초 무입력이면 반복), CLoadState·CGameStartInitState, 메뉴 대기, 0xF·0x10 작업, 0x11 CGameState 열기",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.15 화면 스택)"
+   ],
+   "conf": "확정(코드)",
+   "note": "단계 표는 ui_native.md §4.15",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "52A030",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "CTitleState 초기화(단계 0)",
+   "cls": "UI",
+   "role": "타이틀 단계 0에서 부른다",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.15 화면 스택)"
+   ],
+   "conf": "코드",
+   "note": null,
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "49AAD0",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "타이틀 메뉴 입력",
+   "cls": "UI",
+   "role": "단계 0x13에서 행 클릭을 처리한다",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.15 화면 스택)"
+   ],
+   "conf": "추정",
+   "note": null,
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "4A6140",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "타이틀 새로시작",
+   "cls": "UI",
+   "role": "3ED910·3ED900·3ED8F0 검사(실패 시 메시지 0x2735·0x2737·0x2736) 후 50FD60으로 시나리오 선택, 단계 0x15, CWaitState",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.15 화면 스택)"
+   ],
+   "conf": "확정(코드)",
+   "note": "ui_native.md §4.6 행 처리 함수",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "50FD60",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "시나리오 선택 화면 열기",
+   "cls": "UI",
+   "role": "467A80으로 CScenarioSelectState를 연다",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.15 화면 스택)"
+   ],
+   "conf": "코드",
+   "note": null,
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "534360",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "시나리오 선택 종료 콜백",
+   "cls": "UI",
+   "role": "결과 4 → 50FF60, 0x7FFFFFFD → CConfirmSetUpState, 0x7FFFFFFE → CPersonSelectState, 0x7FFFFFFF → 타이틀 메뉴(5178A0)",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.15 화면 스택)"
+   ],
+   "conf": "확정(코드)",
+   "note": "534430도 같은 분기",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "533D80",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "군주·설정 선택 종료 콜백",
+   "cls": "UI",
+   "role": "0x7FFFFFFE → 시나리오 선택, 0x7FFFFFFF → 타이틀, 그 밖은 설정 후 533B70",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.15 화면 스택)"
+   ],
+   "conf": "확정(코드)",
+   "note": null,
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "522AE0",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "타이틀을 게임 시작 단계(0xF)로",
+   "cls": "UI",
+   "role": "시작 경로 5303E0·530600·530C80·564E80·534B30이 부른다",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.15 화면 스택)"
+   ],
+   "conf": "코드",
+   "note": null,
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "5417B0",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "타이틀 단계 0x11: 게임 화면 열기",
+   "cls": "UI",
+   "role": "오프닝 영상이 있으면 CCmnOPMovieState, 없으면 468520으로 CGameState(작업 2, 타이틀을 바꿈)",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.15 화면 스택)"
+   ],
+   "conf": "확정(코드)",
+   "note": null,
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "468520",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "CGameState 열기 도우미",
+   "cls": "UI",
+   "role": "작업 2(바꾸기)로 CGameState를 넣는다",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.15 화면 스택)"
+   ],
+   "conf": "확정(코드)",
+   "note": "그래서 전략맵 스택에 CTitleState가 없음",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "438790",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "CTitleState로 바꾸기 도우미",
+   "cls": "UI",
+   "role": "작업 2로 CTitleState를 넣는다(타이틀 복귀)",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.15 화면 스택)"
+   ],
+   "conf": "확정(코드)",
+   "note": null,
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "433BC0",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "CGameState까지 닫기",
+   "cls": "UI",
+   "role": "작업 3(이름까지 닫기) \"CGameState\"",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.15 화면 스택)"
+   ],
+   "conf": "확정(코드)",
+   "note": "타이틀 복귀에서 438790 앞에 쓰임",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "44B640",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "CGameState 진입",
+   "cls": "UI",
+   "role": "CGameLayout(13D90E0)을 +0x480에, 전기제패면 CC 객체(43A310)를 +0x488에 만든다",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.15 화면 스택)"
+   ],
+   "conf": "확정(코드)",
+   "note": null,
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "44D210",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "CGameState 갱신",
+   "cls": "UI",
+   "role": "맨 위일 때 +0x470: 0 44CBE0 → 1 CStrategyState → 2 CProgressState → 3 CTurnState → 1. +0x474가 1이면 타이틀 복귀, 3·4면 CCCScoreDetailState. 매 프레임 44FAD0",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.15 화면 스택)"
+   ],
+   "conf": "확정(코드)",
+   "note": null,
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "44FAD0",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "상단 바 요청 처리",
+   "cls": "UI",
+   "role": "CGameLayout+0x1C0: 2 수도로 카메라, 3 카메라 동작, 4 CHelpCommandState, 5 CInfoMenuState, 6 CConfigDlgState, 7 CMerchantState. 처리 후 0",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.15 화면 스택)"
+   ],
+   "conf": "확정(코드)",
+   "note": "1은 처리하지 않음(44ED30이 읽음)",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "44F590",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "CGameLayout 입력(슬롯 1)",
+   "cls": "UI",
+   "role": "상단 큰 버튼·키 0xC → 1, 버튼 그룹 0..5 → 2..7, 키 0xB → 6을 +0x1C0에 적는다",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.15 화면 스택)"
+   ],
+   "conf": "확정(코드)",
+   "note": null,
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "4452B0",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "CGameLayout 초기화(슬롯 49)",
+   "cls": "UI",
+   "role": "+0x178 CMainTopLayoutBase, +0x180 CMainTopBtnGroupLayout, +0x188 CMainJumpLayout, +0x190 CMainLogLayout, +0x1E0 CMainAdviceLayout",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.15 화면 스택)"
+   ],
+   "conf": "확정(코드)",
+   "note": null,
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "887300",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "CMainTopBtnGroupLayout 초기화",
+   "cls": "UI",
+   "role": "반복문 하나로 버튼 6개를 만들고 노드에 연결한다. 문자열 번호는 PE 141479FC0",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.15 화면 스택)"
+   ],
+   "conf": "확정(코드)",
+   "note": "버튼 이름 미확인",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "44C790",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "CUserStrategyState 맨 위가 됨(vt+0x58)",
+   "cls": "UI",
+   "role": "HUD를 다시 보인다(450E40)",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.15 화면 스택)"
+   ],
+   "conf": "확정(코드)",
+   "note": null,
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "44CAF0",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "CUserStrategyState 가려짐(vt+0x60)",
+   "cls": "UI",
+   "role": "HUD를 숨기고(450B30) 891B90을 부른다",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.15 화면 스택)"
+   ],
+   "conf": "확정(코드)",
+   "note": null,
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "88DB50",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "CConfigDlgState 갱신",
+   "cls": "UI",
+   "role": "키 0xB면 닫기. 선택값 1·2 CSaveLoadState, 3 CEnvironmentState, 4 CEditInGameMenuState, 6 시나리오 설정 보기, 7 버전, 8 라이선스, 5·10·11 확인창 후 처리",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.15 화면 스택)"
+   ],
+   "conf": "확정(코드)",
+   "note": "5·9·10·11 화면 이름 미확인",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "459100",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "지도 클릭 콜백",
+   "cls": "UI",
+   "role": "마우스 떼기이고 상태 큐가 비었으면 459D30",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.15 화면 스택)"
+   ],
+   "conf": "확정(코드)",
+   "note": "등록 위치 미확인",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "459D30",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "지도 칸 클릭 분기",
+   "cls": "UI",
+   "role": "CC 결과 중이거나 확대 단계가 3을 넘으면 무시, 아니면 지역·경치·도시·관문·부대 칸 상태를 연다",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.15 화면 스택)"
+   ],
+   "conf": "확정(코드)",
+   "note": "ui_native.md §4.7",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "43D8B0",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "상단 바 요청 1 토글",
+   "cls": "UI",
+   "role": "CGameState+0x480+0x1C0이 1이면 자기 +0x474를 뒤집고 453960 후 0으로 되돌린다",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.15 화면 스택)"
+   ],
+   "conf": "코드",
+   "note": "소유 상태 미확인(호출자 44DE60)",
    "docs_n": 1,
    "ctx": null
   }
