@@ -4,19 +4,19 @@
   "scope": "FUNC",
   "baseline_build": "1a4a447d14e68c40 (Steam buildid 25953386)",
   "old_build": "1fbe6be7466a6646",
-  "note": "키는 새 RVA(hex). old=옛 RVA. conf: 확정/코드/추정/미해결. curated=false 항목은 자동 색인(ctx만). 2026-12-16 추가 382개는 old·status 가 null(옛 빌드 대응 미조사)이고 evidence 칸에 판독 근거를 둔다. 2026-12-17 거점 번호·칸 번호 처리 함수 16개 추가·승격, 지도 그리기·경로 11개 추가, 칸 표 할당·직렬화 6개 추가·승격. 2026-12-18 화면 스택·게임 시작부터 전략맵까지·상단 바·시스템 메뉴·지도 클릭 37개 추가(ui_native.md §4.15)",
+  "note": "키는 새 RVA(hex). old=옛 RVA. conf: 확정/코드/추정/미해결. curated=false 항목은 자동 색인(ctx만). 2026-12-16 추가 382개는 old·status 가 null(옛 빌드 대응 미조사)이고 evidence 칸에 판독 근거를 둔다. 2026-12-17 거점 번호·칸 번호 처리 함수 16개 추가·승격, 지도 그리기·경로 11개 추가, 칸 표 할당·직렬화 6개 추가·승격. 2026-12-18 화면 스택·게임 시작부터 전략맵까지·상단 바·시스템 메뉴·지도 클릭 37개 추가(ui_native.md §4.15). 2026-12-18 지도 효과(파티클) 관리자·칸 불 효과 25개 추가, 2F0100 승격(ui_native.md §4.16)",
   "counts": {
-   "curated": 875,
-   "auto": 590,
-   "total": 1465,
+   "curated": 901,
+   "auto": 589,
+   "total": 1490,
    "by_class": {
     "AI 판단": 111,
     "시설·건설": 19,
     "UI": 192,
-    "기반": 159,
+    "기반": 182,
     "이동·경로": 37,
     "인사": 34,
-    "전투·피해": 45,
+    "전투·피해": 48,
     "전법": 30,
     "전법 계열": 1,
     "점령·칸소유": 17,
@@ -12765,15 +12765,17 @@
    "new": "2F0100",
    "old": "2EDD40",
    "status": "same",
-   "curated": false,
-   "name": null,
-   "cls": null,
-   "role": null,
+   "curated": true,
+   "name": "칸 불 세기 쓰기",
+   "cls": "전투·피해",
+   "role": "칸 +0x16 불 세기를 쓰고 효과 18C080/18D600을 부른다",
    "io": null,
-   "src": [],
-   "conf": null,
-   "note": null,
-   "docs_n": 0,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.16 지도 효과 관리자)"
+   ],
+   "conf": "코드",
+   "note": "점화 2E5DA0·수상 불 이동 2DC600이 부른다",
+   "docs_n": 1,
    "ctx": "엔진 주석: // ===== S18: tile fire and poison swamp (1a4a447d). Fire state = hex +0x16 (u16 0..720). RVAs: ignite 2E5DA0 (-> 2F0100 sets min(amount, 0x"
   },
   {
@@ -25372,6 +25374,431 @@
    ],
    "conf": "코드",
    "note": "소유 상태 미확인(호출자 44DE60)",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "EE20",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "지도 효과 관리자 얻기",
+   "cls": "기반",
+   "role": "싱글턴 141B5FB90(템플릿 137개, 풀 A 0x820·풀 B 0x200)을 돌려준다",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.16 지도 효과 관리자)"
+   ],
+   "conf": "확정(코드)",
+   "note": "",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "37E0C0",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "지도 효과 관리자 생성자",
+   "cls": "기반",
+   "role": "관리자 구조(+0x10 템플릿, +0x458 풀 A, +0x4558 풀 B)를 초기화",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.16 지도 효과 관리자)"
+   ],
+   "conf": "코드",
+   "note": "",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "37E5C0",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "효과 템플릿 이름 표",
+   "cls": "기반",
+   "role": "id 0..0x81 = map_unit_effect_*, 0x82..0x85 = map_season_effect_001..004 이름 표를 만든다",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.16 지도 효과 관리자)"
+   ],
+   "conf": "확정(코드)",
+   "note": "0x56 화계, 0x0F 칸 불, 0x5D 먼 칸 불, 0x4E 역병, 0x4D 메뚜기",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "37F520",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "효과 띄우기(행렬)",
+   "cls": "기반",
+   "role": "(관리자, id, 행렬[16], 주인, 붙임) → 인스턴스 0xA0. id < 0x89",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.16 지도 효과 관리자)"
+   ],
+   "conf": "확정(코드)",
+   "note": "",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "37F720",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "효과 띄우기(위치·방향·크기)",
+   "cls": "기반",
+   "role": "(관리자, id, &위치, &방향, 크기, 주인, 붙임). 37F8E0으로 행렬을 만든다",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.16 지도 효과 관리자)"
+   ],
+   "conf": "확정(코드)",
+   "note": "",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "37F8E0",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "방향 벡터로 효과 행렬 만들기",
+   "cls": "기반",
+   "role": "방향 길이로 정규화해 위치와 함께 행렬을 만든다(길이 0이면 기본 행렬)",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.16 지도 효과 관리자)"
+   ],
+   "conf": "코드",
+   "note": "",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "37FA30",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "효과 띄우기(위치·크기)",
+   "cls": "기반",
+   "role": "(관리자, id, &위치, 크기, 주인, 붙임). 칸 불 18C080, 역병 2E2E30, 191B50이 쓴다",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.16 지도 효과 관리자)"
+   ],
+   "conf": "확정(코드)",
+   "note": "모드가 원작 효과를 칸 위에 띄우는 가장 간단한 입구",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "37FA70",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "효과 띄우기(위치)",
+   "cls": "기반",
+   "role": "(관리자, id, &위치, 주인, 붙임), 크기 1. 화계 2E62E0이 0x56으로 쓴다",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.16 지도 효과 관리자)"
+   ],
+   "conf": "확정(코드)",
+   "note": "",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "37FAA0",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "효과 인스턴스 초기화",
+   "cls": "기반",
+   "role": "런타임 객체가 없고 행렬 크기가 0이 아니면 id·행렬을 쓰고 flag 1, 붙임 0이면 flag 4",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.16 지도 효과 관리자)"
+   ],
+   "conf": "확정(코드)",
+   "note": "",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "37FB30",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "효과 인스턴스 제거",
+   "cls": "기반",
+   "role": "런타임 객체가 없으면 바로 비우고, 있으면 flag 0x10",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.16 지도 효과 관리자)"
+   ],
+   "conf": "확정(코드)",
+   "note": "",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "37F440",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "효과 인스턴스 파괴",
+   "cls": "기반",
+   "role": "인스턴스를 풀에서 지운다. 381F30이 칸 불 0x0F→0x5D 교체에 쓴다",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.16 지도 효과 관리자)"
+   ],
+   "conf": "코드",
+   "note": "",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "380D10",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "효과 위치 쓰기",
+   "cls": "기반",
+   "role": "인스턴스 행렬의 위치 칸을 쓴다",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.16 지도 효과 관리자)"
+   ],
+   "conf": "코드",
+   "note": "",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "380D20",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "효과 속도 쓰기",
+   "cls": "기반",
+   "role": "주인이 +0x28과 같고 값이 0이 아니면 +0x78에 쓴다",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.16 지도 효과 관리자)"
+   ],
+   "conf": "확정(코드)",
+   "note": "",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "380890",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "효과 색 쓰기",
+   "cls": "기반",
+   "role": "주인이 같고 값이 바뀌면 +0x7C(RGBA)를 쓰고 런타임 객체에 넘긴다",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.16 지도 효과 관리자)"
+   ],
+   "conf": "확정(코드)",
+   "note": "",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "380620",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "효과 행렬 쓰기",
+   "cls": "기반",
+   "role": "인스턴스 +0x30 행렬을 쓴다",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.16 지도 효과 관리자)"
+   ],
+   "conf": "코드",
+   "note": "",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "3806D0",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "효과 행렬 쓰기(변형)",
+   "cls": "기반",
+   "role": "인스턴스 행렬을 쓴다(380620과 짝)",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.16 지도 효과 관리자)"
+   ],
+   "conf": "코드",
+   "note": "",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "380D30",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "효과 멈추기·지우기",
+   "cls": "기반",
+   "role": "즉시면 37FB30, 아니면 380D80. 런타임 객체가 없어졌으면 37E290으로 비운다",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.16 지도 효과 관리자)"
+   ],
+   "conf": "확정(코드)",
+   "note": "",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "380E50",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "지도 효과 매 프레임 갱신",
+   "cls": "기반",
+   "role": "비용 합 142786DC0·가까운 칸 불 수 142786DC4를 0으로 하고, 비용 합 < 0x19C9(6,601)인 동안만 거르기·생성·갱신, 넘으면 flag 2 없는 인스턴스의 런타임 객체를 놓는다",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.16 지도 효과 관리자)"
+   ],
+   "conf": "확정(코드)",
+   "note": "프레임 비용 한도",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "381F30",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "효과 거르기",
+   "cls": "기반",
+   "role": "가까운 칸 불이 20개를 넘거나 거리 밖이면 0x0F를 0x5D로 바꾼다. 붐빌 때 0x0B..0x0D는 20프레임에 한 번",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.16 지도 효과 관리자)"
+   ],
+   "conf": "확정(코드)",
+   "note": "거리 기준값 미확인",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "381A60",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "효과 인스턴스 갱신과 비용 더하기",
+   "cls": "기반",
+   "role": "층 제출·뼈 붙임·행렬·색조·시간 진행 뒤 비용 +250(0x0F)/+25(0x5D)/그 밖 A59CE0",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.16 지도 효과 관리자)"
+   ],
+   "conf": "확정(코드)",
+   "note": "",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "37FD30",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "효과 층 그리기",
+   "cls": "기반",
+   "role": "두 풀에서 층이 같고 준비된 인스턴스마다 방문자 vt+8",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.16 지도 효과 관리자)"
+   ],
+   "conf": "확정(코드)",
+   "note": "",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "A59CE0",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "효과 비용(파티클 수 합)",
+   "cls": "기반",
+   "role": "방출기(+0xA0 개수, 0xF0 B 항목)마다 A68EF0을 더한다",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.16 지도 효과 관리자)"
+   ],
+   "conf": "추정",
+   "note": "살아 있는 파티클 수로 읽음",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "A68EF0",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "방출기 파티클 수",
+   "cls": "기반",
+   "role": "조각 목록 +0x168의 u16 +0xE를 하위 효과까지 더한다",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.16 지도 효과 관리자)"
+   ],
+   "conf": "추정",
+   "note": "",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "18C080",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "칸 불 효과 띄우기",
+   "cls": "전투·피해",
+   "role": "189A40 칸 위치로 37FA30(관리자, 0x0F, …, 칸, 0)을 띄우고 목록 1427D4130에 둔다",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.16 지도 효과 관리자)"
+   ],
+   "conf": "확정(코드)",
+   "note": "2F0100에서 불림",
+   "docs_n": 1,
+   "ctx": null
+  },
+  {
+   "new": "18D600",
+   "old": null,
+   "status": null,
+   "curated": true,
+   "name": "칸 불 효과 지우기",
+   "cls": "전투·피해",
+   "role": "주인이 그 칸인 인스턴스를 찾아 37FB30",
+   "io": null,
+   "src": [
+    "정적 판독 2026-12-18 (ghidra 1a4a447d, ui_native.md §4.16 지도 효과 관리자)"
+   ],
+   "conf": "확정(코드)",
+   "note": "",
    "docs_n": 1,
    "ctx": null
   }
