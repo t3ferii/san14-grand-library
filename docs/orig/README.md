@@ -16,6 +16,7 @@
 | 분야 | 문서 |
 |---|---|
 | 출처와 이관 | [SOURCES.md](SOURCES.md), [파일별 출처](../PROVENANCE.json) |
+| 외부 재구현 대조 | [San14-remake 판독 대조](xref_san14_remake.md) — 치료량·단기접전·계승·개성 조건·연계 등, 외부 판독(미검증) |
 | 데이터 형식 | [게임 규칙 파일](data_formats_game.md), [아카이브·자원](data_formats_archives.md), [게임의 자료 읽기 경로](data_loaders.md) |
 | 프로세스 시작·전역 객체 | [시작 순서·CRT 전역 생성자·세계 객체·관전](startup.md) |
 | 함수 | [functions.md](functions.md), [functions.json](functions.json) |
