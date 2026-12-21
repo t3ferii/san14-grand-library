@@ -1001,7 +1001,7 @@ API: `origlib.load_scenario(id)` -> `Scenario`(name/year/month/category/chain, `
 | +0x02 | u16(2B) | population | - | SBM;EXT | 확정 |
 | +0x04 | u8(1B) | security | - | SBM;EXT | 확정 |
 | +0x05 | u8(1B) | initial_force | 초기 영유 세력(마스터 ID) | SCF;EXT | 확정 |
-| +0x06 | u8(1B) | flags | bit7 탐색 후보 지역, bit6 북방 변경 속성 | SCF;MISC 1.3 | 확정 |
+| +0x06 | u8(1B) | flags | bit7 탐색 후보 지역, bit6 포위점령 예외(실행 중 지역 `+0x38` bit 0x40; 읽는 곳은 `42C0F0`·`42D1D0`뿐, rules_movement.md 10.1). 옛 이름 「북방 변경 속성」은 틀림(2026-12-19) | SCF;MISC 1.3 | 확정 |
 | +0x07 | u8(1B) | u7 | 0 또는 30의 배수 | SCF | 추정 |
 
 ### 4.7 표 7 `slot_cells` — (칸 슬롯 3001x6B) (6B x 3001)
