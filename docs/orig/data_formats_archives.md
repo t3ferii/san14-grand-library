@@ -162,3 +162,11 @@ K2 인계: 규칙·AI·지도 칸 데이터는 이 아카이브에 없음. 전�
 - FieldEditor4의 `_MHK0100` 2개 16.7MB는 이 식에서 2049×2049(머리 2048·2048)와 크기가 맞는다(추정: 같은 형식).
 - 지형 자원 속성 이름(엔진 문자열, 의미는 이름에서 추정): `BAD080` `QuadtreeFileResourceHash`·`SheetTexturesRenderStateObjectHash`·`KTGLHeightMapFileResourceHash`·`ExAlbedo`·`ExNormal`, `BAD1C0` `HeightRenderTarget`·`ControlRenderTarget`·`HeightMapEditorG1S`·`ControlMapEditorG1S`·`HeightMapCopyG1S`·`ControlMapCopyG1S`·`ShadowMap`, `BAC5F0` `FE4Land*G1SFileResourceHash`·`GrassResourceObjectHash`, 식생 `BAD610` `FieldSize`·`FieldOffset`·`NumCells`·`DensityMap`·`ScaleMap`, `BAC3B0` `BlendMap`·`BasalPlaneUnderTerrain`, `BD0770` `StaticTerrainObjectNameHash`·`LandscapeObjectNameHash`·`NavMap`·`PathFinder`. 높이 지도·제어 지도·쿼드트리·식생 지도는 따로 된 자원이다.
 - 지도 칸 → 세계 좌표 `189A90`: x = (칸 % 220) × 상수 + 원점, z = (칸 / 220) × 상수 + 홀짝 보정 + 원점(상수는 전역 값, 이 판독에서 값 미확인).
+
+## 장강 급한 물(격류)의 어두운 띠 그림 (2026-12-22, 기준판 1a4a447d)
+
+- 그림은 `0002/RRPreview.rdb`의 텍스처 `de92a1a0`이다(뱅크 `bin22`, 2048×2048 BC1, 한 점 = 월드 좌표 100). 확정(파일 해독).
+- 내용은 원작 격류(지형 24) 칸의 표시를 약 4점 폭으로 흐리게 한 것과 맞는다(칸 분포와 밝기의 상관으로 고름).
+- 이 그림은 지형 그림 네 겹이 아니라 방향광이 땅에 비추는 틀이다. 객체 `73ece15e`가 `de92a1a0`을 가리키고, 환경 설정 class `e01606f4`의 속성 `b1205167`이 그 객체를 쓴다. 이 연결은 자료 항목의 참조로 읽었고, 게임 실행 중 값은 대조하지 않았다.
+- 환경 설정 DOK: `30b94ebe`, `402b9db3`, `938a57cc`, `ce74f252`. 옛 판은 `78a1802d`.
+- 그래서 칸 지형·높이·색 그림을 바꿔도 띠는 남는다.
