@@ -87,7 +87,7 @@
 
 ## 4. 불변/변경 판정 요약 (규칙 함수 인용분 build_remap.md §2)
 
-- 규칙 공식 함수 중 **본문 불변** 다수(명령어열·상수 동일). 단 **호출 사슬 변경** 표시가 붙은 것은 하위 호출이 바뀐 것: 대표 4종 ① `22FCE0→231770` 능력 getter에 bit14/item 7B 검사 추가(무해) ② `2B07C0→2B2A90` 인접 모드 게이트 ③ `2B21A0/2B2440/2A9E50/2AA2E0/2B0290` 정책 효과 0x30 지형 항(현 표 e=0이라 휴면) ④ `185B30→186E60` 소유 변경에 알림 호출 +1(이벤트만).
+- 규칙 공식 함수 중 **본문 불변** 다수(명령어열·상수 동일). 단 **호출 사슬 변경** 표시가 붙은 것은 하위 호출이 바뀐 것: 대표 4종 ① `22FCE0→231770` 능력 getter에 bit14/item 7B 검사 추가(무해) ② `2B07C0→2B2A90` 인접 모드 게이트 ③ `2B21A0/2B2440/2A9E50/2AA2E0/2B0290` 방책 0x30 「지세활용」 지형 항(+5%) ④ `185B30→186E60` 소유 변경에 알림 호출 +1(이벤트만).
 - 상수: 규칙 함수·호출 사슬에서 값이 바뀐 **.data 상수는 `266C50`(새 268600)의 3개(300→360)뿐**. 인용 .data/.rdata 상수 173개는 짝지은 새 주소에서 같은 값.
 - `same` 641 / `data_pair` 166 / `not_rva` 33 / `changed_aligned` 28 / `manual:same-asm` 16 / `manual:same-hook` 13 / `data_eq` 12 / `same-asm(mid)` 11 / `data_ref` 11 / `changed_unaligned` 7 / `data_diff` 4 / `unmatched` 1 / `data_assumed` 1 (build_remap.json 944 항목 집계).
 
@@ -106,7 +106,7 @@
 | `2B21A0` | `2B4460` | unit attacker A: NEW last factor (100 + e)/100, e = policy effect 0x30 (22DB30) of the force, only if e > 0 and terrain byte +0x42 of the tile object in {2,4} and param_5 != 0 (unit participants only); constants identical. e = 0 in every table -> inert. |
 | `2B2440` | `2B4750` | siege attack input of a unit: same NEW (100 + e)/100 term as 2B4460; constants identical; inert. |
 
-규칙 영향 요약: 새 빌드 규칙 변경 = ①지역 개발 증가 300→360(`268600`) ②정책 효과 0x30 지형 항 4함수(휴면) ③부대 군량 `26AF80`에서 효과 0x40 감소 항 삭제 ④인접효과 `2B2A90` 숙련 모드 적용 범위 확대 ⑤`2A0CF0`(옛 29EDE0) 입성 후속 블록 조건 변경. 그 외 규칙은 본문 불변(build_remap.md §2).
+규칙 영향 요약: 새 빌드 규칙 변경 = ①지역 개발 증가 300→360(`268600`) ②방책 0x30 「지세활용」 지형 항 5함수(+5%) ③부대 군량 `26AF80`에서 효과 0x40 감소 항 삭제 ④인접효과 `2B2A90` 숙련 모드 적용 범위 확대 ⑤`2A0CF0`(옛 29EDE0) 입성 후속 블록 조건 변경. 그 외 규칙은 본문 불변(build_remap.md §2).
 
 ## 6. 데이터·전역 주소 (새 / 옛)
 
