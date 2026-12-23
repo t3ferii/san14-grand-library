@@ -5,6 +5,7 @@ import io
 import json
 import os
 from pathlib import Path
+import re
 import sys
 import tempfile
 import unittest
@@ -223,6 +224,88 @@ class CompatTests(unittest.TestCase):
         for value in ('../elsewhere.dll', 'C:/absolute.dll', 'SAN14CE_KO.exe', 'Save/a.dat'):
             m = manifest('a.mod'); m['files']=[value]
             with self.assertRaises(ValueError): compat.validate(m)
+
+
+def manifest2(mid, *hooks, **more):
+    return {'schema': 2, 'id': mid, 'name': mid, 'version': '1', 'game': {'exe': 'SAN14CE_KO.exe', 'steam_build': '25953386'},
+            'complete': True, 'files': [], 'hooks': list(hooks)} | more
+
+
+def hook2(rva='0x2000', length=5, kind='code', policy='yield', **more):
+    return {'feature': 'f', 'kind': kind, 'rva': rva, 'length': length, 'policy': policy} | more
+
+
+class Manifest2Tests(unittest.TestCase):
+    ROOT = Path(__file__).resolve().parents[1]
+
+    def found(self, a, b):
+        compat.validate(a); compat.validate(b)
+        return {(x['level'], x['kind']) for x in compat.compare([a, b])}
+
+    def refused(self, m, text):
+        with self.assertRaisesRegex(ValueError, text): compat.validate(m)
+
+    def test_policies_decide_the_result_at_the_same_place(self):
+        for p, q, want in (('chain', 'chain', ('warning', 'hook_chain')), ('yield', 'chain', ('warning', 'hook_yield')),
+                           ('yield', 'yield', ('warning', 'hook_yield')), ('exclusive', 'chain', ('error', 'hook_overlap')),
+                           ('exclusive', 'yield', ('error', 'hook_overlap'))):
+            for x, y in ((p, q), (q, p)):
+                self.assertEqual(self.found(manifest2('a.x', hook2(policy=x)), manifest2('b.x', hook2(policy=y))), {want})
+        self.assertEqual(self.found(manifest2('a.x', hook2(policy='chain')), manifest2('b.x', hook2('0x2002', policy='chain'))), {('error', 'hook_overlap')})
+        self.assertEqual(self.found(manifest2('a.x', hook2()), manifest2('b.x', hook2('0x2008'))), {('warning', 'hook_16byte_block')})
+        self.assertEqual(self.found(manifest2('a.x', hook2()), manifest2('b.x', hook2('0x2010'))), set())
+
+    def test_a_mistake_is_never_no_conflict(self):
+        m = manifest2('a.x', hook2()); m['hook'] = m.pop('hooks'); self.refused(m, 'hook ')
+        m = manifest2('a.x'); del m['hooks']; self.refused(m, 'hooks')
+        m = manifest2('a.x'); del m['complete']; self.refused(m, 'complete')
+        for bad, text in ((hook2(size=5), 'size'), (hook2('0x140002000'), '0x2000'), (hook2('2000'), 'rva'), (hook2(8192), 'rva'),
+                          (hook2(length=0), 'length'), (hook2(kind='vtable'), 'vtable'), (hook2(policy=''), 'policy'),
+                          (hook2(kind='data', policy='chain'), 'data'), (hook2(kind='runtime'), 'where'), (hook2(feature=' '), 'feature')):
+            self.refused(manifest2('a.x', bad), text)
+        self.refused(manifest2('nodot'), 'id'); self.refused(manifest2('a.x', files=['../x.dll']), 'Unsafe')
+        self.refused([], '객체')
+        compat.validate(manifest2('a.x', hook2(**{'x-mine': 1}), **{'x-own': 1}))
+
+    def test_unwritten_parts_are_said(self):
+        self.assertEqual(self.found(manifest2('a.x', complete=False), manifest2('b.x')), {('unknown', 'incomplete')})
+        r = lambda where, policy='chain': {'feature': 'f', 'kind': 'runtime', 'where': where, 'policy': policy}
+        got = self.found(manifest2('a.x', r('com:IDXGISwapChain#8')), manifest2('b.x', r('COM:IDXGISwapChain#8')))
+        self.assertEqual(got, {('warning', 'hook_chain'), ('info', 'runtime_hooks')})
+
+    def test_builds_and_schema_1(self):
+        other = manifest2('b.x', hook2()); other['game']['steam_build'] = '11111111'
+        self.assertEqual(self.found(manifest2('a.x', hook2()), other), {('error', 'different_game_build')})
+        old = manifest('b.mod'); old['hooks'] = [hook('2000')]
+        old['game']['unpacked_sha256'] = json.loads((self.ROOT / 'tools/builds.json').read_text(encoding='utf-8'))['builds']['25953386']['unpacked_sha256']
+        self.assertEqual(self.found(manifest2('a.x', hook2(policy='chain')), old), {('error', 'hook_overlap')})
+
+    def test_exit_codes(self):
+        with tempfile.TemporaryDirectory() as t:
+            def run(*ms):
+                paths = []
+                for i, m in enumerate(ms):
+                    paths.append(str(Path(t) / f'{i}.json')); Path(paths[-1]).write_text(json.dumps(m), encoding='utf-8')
+                old, sys.argv = sys.argv, ['mod_compat.py', *paths]
+                try:
+                    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()): return compat.main()
+                finally: sys.argv = old
+            a, b = manifest2('a.x', hook2()), manifest2('b.x')
+            self.assertEqual([run(a), run(a, b), run(a, manifest2('b.x', hook2(policy='exclusive'))), run({}), run(a, dict(b, complete=False))], [0, 0, 1, 2, 3])
+
+    def test_form_schema_and_guide_agree(self):
+        read = lambda p: json.loads((self.ROOT / p).read_text(encoding='utf-8'))
+        schema = read('schemas/mod-manifest.v2.schema.json'); hooks = schema['properties']['hooks']['items']
+        for have, code in ((schema, compat.TOP2), (schema['properties']['game'], compat.GAME2), (hooks, compat.HOOK2)):
+            self.assertEqual(set(have['properties']), set(code))
+            self.assertEqual(set(have['required']), {k for k, v in code.items() if v})
+        self.assertEqual(hooks['properties']['kind']['enum'], list(compat.KINDS)); self.assertEqual(hooks['properties']['policy']['enum'], list(compat.POLICIES))
+        with self.assertRaises(ValueError): compat.validate(read('examples/mod-manifest.template.json'))
+        guide = (self.ROOT / 'docs/MOD_MANIFEST.md').read_text(encoding='utf-8')
+        blocks = re.findall(r'```json\n(.*?)```', guide, re.S); self.assertTrue(blocks)
+        for text in blocks: compat.validate(json.loads(text))
+        for name in (*compat.TOP2, *compat.GAME2, *compat.HOOK2, *compat.KINDS, *compat.POLICIES):
+            if name != '$schema': self.assertIn(f'`{name}`', guide.replace('game.', ''))
 
 
 if __name__ == '__main__':

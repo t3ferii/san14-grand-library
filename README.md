@@ -58,7 +58,8 @@ Steam 설치가 여러 개거나 자동 탐색에 실패한 경우에만 `prepar
 | 기존 조사 검색 | [검색 안내](docs/AI_WORKFLOW.md), [출처 색인](docs/orig/SOURCES.md) |
 | 문서 작성·정정 기준 | [대도서관 규칙](docs/LIBRARY_RULES.md) |
 | 조사 기여와 검토 | [CONTRIBUTING.md](CONTRIBUTING.md) |
-| 모드 간 충돌 방지 | [호환 규약](docs/MOD_COMPATIBILITY.md), [매니페스트 예제](examples/example-mod.json) |
+| **내 모드가 고치는 자리 선언하기**(함께 쓰기 위한 약속) | [모드 선언 파일](docs/MOD_MANIFEST.md), [빈 양식](examples/mod-manifest.template.json) |
+| 같은 자리를 함께 쓸 때의 자세한 규약 | [호환 규약](docs/MOD_COMPATIBILITY.md) |
 | 로컬 생성물과 공개 범위 | [자료 범위](docs/DISTRIBUTION.md), [출처·라이선스](LICENSE.md) |
 | 이번 도구의 실제 검증 | [검증 기록](docs/VALIDATION.md) |
 

@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/t3ferii/san14-grand-library/main/schemas/mod-manifest.v2.schema.json",
+  "title": "삼국지14 모드 선언 파일 schema 2 (docs/MOD_MANIFEST.md)",
+  "type": "object",
+  "required": [
+    "schema",
+    "id",
+    "name",
+    "version",
+    "game",
+    "complete",
+    "files",
+    "hooks"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema": {
+      "const": 2
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*([.][a-z0-9-]+)+$",
+      "description": "제작자.모드이름"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "homepage": {
+      "type": "string"
+    },
+    "game": {
+      "type": "object",
+      "required": [
+        "exe",
+        "steam_build"
+      ],
+      "properties": {
+        "exe": {
+          "type": "string",
+          "pattern": "[.][eE][xX][eE]$"
+        },
+        "steam_build": {
+          "type": "string",
+          "pattern": "^[0-9]{6,}$"
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false
+    },
+    "complete": {
+      "type": "boolean",
+      "description": "true = 훅과 파일을 모두 적음, false = 일부만 적음"
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "depends": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "provides": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "uses": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "ui": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "settings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "file",
+          "section",
+          "key"
+        ],
+        "properties": {
+          "file": {
+            "type": "string",
+            "minLength": 1
+          },
+          "section": {
+            "type": "string",
+            "minLength": 1
+          },
+          "key": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "hooks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "policy",
+          "feature"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "code",
+              "call",
+              "vtable",
+              "data",
+              "runtime"
+            ]
+          },
+          "policy": {
+            "enum": [
+              "chain",
+              "yield",
+              "exclusive"
+            ]
+          },
+          "feature": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rva": {
+            "type": "string",
+            "pattern": "^0x[0-9A-Fa-f]{1,16}$"
+          },
+          "length": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4096
+          },
+          "where": {
+            "type": "string",
+            "minLength": 1
+          },
+          "guard": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "patternProperties": {
+          "^x-": {}
+        },
+        "additionalProperties": false,
+        "if": {
+          "properties": {
+            "kind": {
+              "const": "runtime"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "where"
+          ]
+        },
+        "else": {
+          "required": [
+            "rva",
+            "length"
+          ]
+        }
+      }
+    },
+    "off_behavior": {
+      "type": "string"
+    },
+    "uninstall": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "patternProperties": {
+    "^x-": {}
+  },
+  "additionalProperties": false
+}

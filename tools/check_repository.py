@@ -50,6 +50,7 @@ def check(root=ROOT):
                     errors.append(f'Link escapes repository: {rel} -> {target}')
                 elif not resolved.exists(): errors.append(f'Broken link: {rel} -> {target}')
     for path in (root / 'examples').glob('*.json'):
+        if path.name.endswith('.template.json'): continue      # blank form: tests check that it is refused until it is filled in
         try: validate(json.loads(path.read_text(encoding='utf-8')))
         except (ValueError, KeyError, TypeError) as e: errors.append(f'Manifest {path.name}: {e}')
     return files, errors

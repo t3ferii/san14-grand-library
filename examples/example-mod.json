@@ -1,21 +1,52 @@
 {
-  "schema": 1,
+  "$schema": "https://raw.githubusercontent.com/t3ferii/san14-grand-library/main/schemas/mod-manifest.v2.schema.json",
+  "schema": 2,
   "id": "example.first-mod",
+  "name": "보기 모드 하나",
   "version": "0.1.0",
   "game": {
     "exe": "SAN14CE_KO.exe",
-    "unpacked_sha256": "1a4a447d14e68c40ad2a5107c29c7341c10eee8fc297a7b35032900c341dbcaa"
+    "steam_build": "25953386"
   },
+  "complete": true,
+  "files": [
+    "ExampleFirstMod.dll",
+    "ExampleFirstMod/settings.ini"
+  ],
+  "hooks": [
+    {
+      "feature": "보기 기능 가",
+      "kind": "vtable",
+      "rva": "0x3001000",
+      "length": 8,
+      "policy": "chain",
+      "note": "지어낸 주소다"
+    },
+    {
+      "feature": "보기 기능 나",
+      "kind": "code",
+      "rva": "0x3002000",
+      "length": 5,
+      "policy": "yield",
+      "note": "지어낸 주소다"
+    },
+    {
+      "feature": "보기 화면",
+      "kind": "runtime",
+      "where": "com:IDXGISwapChain#8",
+      "policy": "chain"
+    }
+  ],
+  "settings": [
+    {
+      "file": "ExampleFirstMod/settings.ini",
+      "section": "features",
+      "key": "enabled"
+    }
+  ],
+  "resources": [],
   "depends": [],
   "conflicts": [],
-  "hooks": [],
-  "files": ["ExampleFirstMod.dll", "ExampleFirstMod/settings.ini"],
-  "settings": [{"file": "ExampleFirstMod/settings.ini", "section": "features", "key": "enabled"}],
-  "ui": ["example.first-mod:main-button"],
-  "resources": [],
-  "provides": [],
-  "uses": [],
-  "off_behavior": "OFF or module absence restores the preceding behavior and removes owned UI.",
-  "uninstall": "Remove only tracked owned files after checking their hashes; preserve user settings/backups.",
-  "notes": "Declaration example only. Not a working mod. No real hook or ABI is claimed."
+  "off_behavior": "설정을 끄거나 DLL을 지우면 원작 동작으로 돌아간다.",
+  "notes": "형식을 보이는 파일이다. 실제 모드가 아니다."
 }

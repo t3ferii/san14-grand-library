@@ -1,0 +1,30 @@
+{
+  "$schema": "https://raw.githubusercontent.com/t3ferii/san14-grand-library/main/schemas/mod-manifest.v2.schema.json",
+  "schema": 2,
+  "id": "",
+  "name": "",
+  "version": "",
+  "homepage": "",
+  "game": {
+    "exe": "SAN14CE_KO.exe",
+    "steam_build": ""
+  },
+  "complete": null,
+  "files": [
+    ""
+  ],
+  "hooks": [
+    {
+      "feature": "",
+      "kind": "",
+      "rva": "",
+      "length": 0,
+      "policy": ""
+    }
+  ],
+  "settings": [],
+  "resources": [],
+  "depends": [],
+  "conflicts": [],
+  "notes": ""
+}

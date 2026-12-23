@@ -1,21 +1,30 @@
 {
-  "schema": 1,
+  "$schema": "https://raw.githubusercontent.com/t3ferii/san14-grand-library/main/schemas/mod-manifest.v2.schema.json",
+  "schema": 2,
   "id": "example.second-mod",
+  "name": "보기 모드 둘",
   "version": "0.1.0",
   "game": {
     "exe": "SAN14CE_KO.exe",
-    "unpacked_sha256": "1a4a447d14e68c40ad2a5107c29c7341c10eee8fc297a7b35032900c341dbcaa"
+    "steam_build": "25953386"
   },
+  "complete": true,
+  "files": [
+    "ExampleSecondMod.dll"
+  ],
+  "hooks": [
+    {
+      "feature": "보기 기능 다",
+      "kind": "vtable",
+      "rva": "0x3001000",
+      "length": 8,
+      "policy": "chain",
+      "note": "첫째 모드와 같은 칸, 둘 다 이어 부름"
+    }
+  ],
+  "settings": [],
+  "resources": [],
   "depends": [],
   "conflicts": [],
-  "hooks": [],
-  "files": ["ExampleSecondMod.dll"],
-  "settings": [],
-  "ui": ["example.second-mod:main-button"],
-  "resources": [],
-  "provides": [],
-  "uses": [],
-  "off_behavior": "OFF restores preceding behavior.",
-  "uninstall": "Remove only tracked owned files.",
-  "notes": "Synthetic manifest, not a working game modification."
+  "notes": "형식을 보이는 파일이다. 실제 모드가 아니다."
 }
