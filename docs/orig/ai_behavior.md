@@ -98,6 +98,7 @@
 | ai/diff_bt_exce.md | 옛 판단표 대비 변경 구간·N번호 변환표 | 7 KB |
 | ai/formulas.md | param_s.bin 수식 100개와 판단표 사용처 | 3 KB |
 | ai/node_kinds.md | 노드 종류 232종 전수표(클래스·현재/옛 RVA·트리별 개수) | 20 KB |
+| [ai/info_items.md](ai/info_items.md) | 정보 조회 노드의 항목 번호별 값 전체표 | 11 KB |
 | ai/pseudo_군단_00_공통준비.txt | 군단 N0~N720 | 81 KB |
 | ai/pseudo_군단_01_행동설정0.txt | 군단 N722~N4512 | 513 KB |
 | ai/pseudo_군단_02_행동설정1.txt | 군단 N4513~N8014 | 467 KB |
