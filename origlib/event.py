@@ -11,7 +11,7 @@ Argument layouts are per opcode. Speech opcode 95 is confirmed by text lookup:
   action list  (variable): k x 44-byte records of 11 x i32 = [event_index, 0, op_code, a1..a8]
   op 95 = speech line: a1 = speaker general id, a2 = message id (section*10000 + index in msggame / msggame_exce), a4 = listener
   text table: files with 'PKCE' in the name use 0001_KO/msggame_exce.bin, the others use msggame.bin
-EventSample{Ko,..}.s14: separate editor-sample catalog (u32 1 + UTF-16 titles/descriptions + binary), not event scripts (language files other than Ko ignored).
+EventSample{Ko,..}.s14: event-editor samples, same layout as editeventexceKO.s14, not event scripts; read with sample_events() (Ko layout).
 """
 import struct
 from functools import lru_cache
@@ -102,3 +102,46 @@ def opcode_stats(f):
             cols.append((len(set(vals)), min(vals), max(vals)))
         out[k] = (len(rows), len(set(i for i, _ in rows)), cols)
     return out
+
+
+def sample_events(raw=None):
+    """EventSampleKo.s14 (also editeventexceKO.s14 bytes) -> (events, messages).
+
+    Four blocks: 100 x 253 B events, u32 used + 512000 B bodies, 1000 x 10 B message index, u32 used + 128000 B UTF-16 text.
+    events: dicts with number, title, description, conditions, commands (raw 44 B records) and lines (raw 0x108 B records).
+    messages: {number: text}.
+    """
+    b = raw if raw is not None else (GAME / '0004' / 'EventSampleKo.s14').read_bytes()
+    body, index, text = 100 * 253 + 4, 100 * 253 + 4 + 512000, 100 * 253 + 4 + 512000 + 10000 + 4
+    if len(b) != text + 128000:
+        raise ValueError('event sample size')
+
+    def utf16(x):
+        return x.decode('utf-16le').split('\0')[0]
+    out = []
+    for i in range(100):
+        o = 253 * i
+        pos, _, n_cond, _, _, _, n_line, n_cmd = struct.unpack_from('<5iH2i', b, o + 214)
+        if pos < 0:
+            continue
+        p = body + pos
+        conds = [b[k:k + 44] for k in range(p, p + n_cond, 44)]
+        p += n_cond
+        lines = [b[k:k + 0x108] for k in range(p, p + n_line, 0x108)]
+        p += n_line
+        cmds, end = [], p + n_cmd
+        while p < end:
+            n = struct.unpack_from('<I', b, p)[0]
+            p += 4
+            cmds.append([b[p + 44 * k:p + 44 * k + 44] for k in range(n)])
+            p += 44 * n
+        if p != end:
+            raise ValueError('event sample commands')
+        out.append({'number': struct.unpack_from('<H', b, o + 2)[0], 'title': utf16(b[o + 4:o + 30]),
+                    'description': utf16(b[o + 32:o + 214]), 'conditions': conds, 'lines': lines, 'commands': cmds})
+    msgs = {}
+    for i in range(1000):
+        num, pos, n = struct.unpack_from('<HiI', b, index + 10 * i)
+        if pos >= 0:
+            msgs[num] = utf16(b[text + pos:text + pos + 2 * n])
+    return out, msgs

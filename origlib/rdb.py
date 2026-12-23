@@ -37,14 +37,14 @@ _LOC = re.compile(r'([0-9a-f]+)@([0-9a-f]+)(?:#([0-9a-f]+))?(?:&([0-9a-f]+))?$')
 @dataclass
 class Entry:
     index: int               # 색인 안 순번
-    ktid: int                # 0x24 u32 (이름/경로 해시로 추정, 해시 함수 미해결)
+    ktid: int                # 0x24 u32 (파일 이름의 해시: layout_name_hash와 같은 함수)
     typeinfo: int            # 0x28 u32 (자료 종류 해시)
     kind16: int              # 0x2e u16 (0x12=위치 문자열 있음, 0x11/0x01=위치 없음 참조 항목)
     aux: int                 # 0x20 u32
     dsize: int               # 0x18 u64 (압축 해제 크기, 위치 없는 항목은 별도 의미)
     index_offset: int
     index_size: int
-    head_extra: bytes        # 0x2c 이후 위치 문자열 앞까지(형식 매개 해시 열)
+    head_extra: bytes        # 0x2c 이후 위치 문자열 앞까지(속성 열: entry_properties)
     locator: str             # 위치 문자열(없으면 '')
     offset: int | None = None
     entry_size: int | None = None
@@ -204,13 +204,13 @@ TYPE_TABLE = {
     0x5599aa51: ('LCSK_layout', 'ui', '확정', 'LCSK 화면 레이아웃 (AI_TacticsMod/research/ui_atlas/build_layouts.py가 부품까지 해독)'),
     0xf13845ef: ('ui_param_array', 'ui', '추정', 'ScreenLayout 8개. u32 개수 + 0x0f + 0 채움 + 값들(532B). 용도 미해독'),
     0x20a6a0bb: ('KIDS_DOK', 'engine_data', '확정(구조)/추정(속성)', '_DOK0000 객체 DB: IDOK0000 객체 열(크기·객체ID·클래스해시·속성). 스크립트·엔진 설정 객체, 게임 규칙 아님'),
-    0xbf6b52c7: ('external_stub', 'ref', '확정(구조)/미해결(대상)', '위치 문자열 없는 항목(kind16=0x11). dsize=외부 자원 크기, 대상 미확인. rdb마다 마지막 1개는 rdb 자체(ktid=헤더 해시)'),
-    0x7bcd279f: ('S2G_resource', 'shader', '추정', '_S2G3000 system.rdb 22589개(약 30KB). 셰이더/효과 묶음으로 추정'),
+    0xbf6b52c7: ('external_stub', 'ref', '확정', '위치 문자열 없는 항목(kind16=0x11). <자료 이름>.name 파일의 자리(설치본에 없음), dsize=그 크기로 보임. rdb마다 마지막 1개는 rdb 자체(ktid=헤더 해시)'),
+    0x7bcd279f: ('S2G_resource', 'shader', '확정', '_S2G3000 셰이더(G1SFile, DXBC 포함) system.rdb 22589개'),
     0x563bdef1: ('M1G_model', 'model', '확정(형식)', '_M1G73xx 3D 모델'),
     0xbe144b78: ('text_texture_index', 'graphics', '확정', 'UTF-8 BOM 텍스트 "texture index,filename" 목록'),
     0xbd05b27: ('text_shader_list', 'shader', '확정', 'UTF-8 텍스트 "; Sha..." 셰이더 목록'),
-    0xb1630f51: ('RGK_resource', 'shader', '추정', '_RGK0000 (INGK 조각). 렌더 그래프/키 자원 추정'),
-    0x1fdcaa40: ('TGK_resource', 'shader', '추정', '_TGK0000 (INGK 조각)'),
+    0xb1630f51: ('RGK_resource', 'engine_data', '확정', '_RGK0000 (INGK 조각). 그리기 차례표(RenderGraphFile)'),
+    0x1fdcaa40: ('TGK_resource', 'engine_data', '확정', '_TGK0000 (INGK 조각). 일감 차례표(TaskGraphFile)'),
     0x56d8deda: ('CE1Resource_text', 'shader', '확정', 'ShaderID/CE1Resource 텍스트 표'),
     0xd7f47fb1: ('raw_buffer', 'model', '추정', '정점/인덱스/_DVS1000/_MHK0100 등 원시 버퍼'),
     0x8e39aa37: ('model_aux_a', 'model', '추정', '모델별 32~96B 보조 배열'),
@@ -218,17 +218,51 @@ TYPE_TABLE = {
     0xb340861a: ('model_aux_c', 'model', '추정', '모델별 u32 개수 2개 + 배열'),
     0x56efe45c: ('model_aux_d', 'model', '추정', '모델별 32B 보조'),
     0x5c3e543c: ('SWGQ_param', 'model', '추정', 'SWGQ 매개(396B)'),
-    0xed410290: ('GSTK_material', 'model', '확정(형식)', 'GSTK 재질'),
-    0x54738c76: ('OC1G_occlusion', 'model', '추정', 'OC1G 형식'),
-    0x82945a44: ('field_param', 'model', '미해결', 'FieldEditor4 2개(43700B)'),
+    0xed410290: ('GSTK_material', 'model', '확정(형식)', 'GSTK 텍스처 단계 표(TexStageTableBinaryFile)'),
+    0x54738c76: ('G1CO_collision', 'model', '확정(이름)', 'OC1G 형식(G1COFile). 충돌 꼴로 보임'),
+    0x82945a44: ('landscape_quadtree', 'model', '확정', 'FieldEditor4 2개(43700B). 땅 조각 나무(LandscapeQuadtree), 구조는 data_formats_archives.md 9절'),
     0x6fa91671: ('A1G_A2G_anim', 'model', '확정(형식)', '_A1G/_A2G 애니메이션'),
-    0xb097d41f: ('XF1G_skeleton', 'model', '추정', 'XF1G 형식'),
+    0xb097d41f: ('XF1G_effect', 'model', '확정(이름)', 'XF1G 이펙트(EffectData)'),
     0xbbd39f2d: ('ASRS_sound', 'audio', '확정(형식)', 'ASRS/KTSR 소리 묶음(제외, 목록만)'),
     0x786dcd84: ('N1G_resource', 'model', '추정', '_N1G0000'),
     0x4d0102ac: ('ME1G_resource', 'model', '추정', 'ME1G1000'),
     0xb0a14534: ('CGRS_resource', 'model', '추정', 'CGRS'),
     0xd34474d: ('external_data_file', 'audio', '확정', '0002/data/<ktid>.file 참조 스텁. 파일 내용 TSRS/KTSR(소리)'),
     0xa027e46b: ('external_data_file_empty', 'ref', '확정', '0002/data/<ktid>.file 참조 스텁(내용 0바이트)'),
+}
+
+# typeinfo → 엔진에 등록된 원래 이름. typeinfo == layout_name_hash('TypeInfo::' + 이름)
+TYPE_NAMES = {
+    0x7bcd279f: 'Resource::KTGL::G1SFile',
+    0xafbec60c: 'Resource::KTGL::TexContext',
+    0xf20de437: 'Resource::KTGL::StaticScreenLayoutTexInfoFile',
+    0x5599aa51: 'Resource::KTGL::KSCLFile',
+    0xbf6b52c7: 'Resource::System::NameDatabaseFile',
+    0x20a6a0bb: 'Resource::System::ObjectDatabaseFile',
+    0x8e39aa37: 'Resource::KTGL::TextureBindTableBinaryFile',
+    0xbe144b78: 'Resource::KTGL::TextureBindTableCSVFile',
+    0xed410290: 'Resource::KTGL::TexStageTableBinaryFile',
+    0x563bdef1: 'Resource::KTGL::ModelData',
+    0x1ab40ae8: 'Resource::KTGL::OIDBindTableBinaryFile',
+    0xb340861a: 'Resource::KTGL::MaterialGroupBindTableBinaryFile',
+    0x56efe45c: 'Resource::KTGL::PartsModelGroupBindTableBinaryFile',
+    0x6fa91671: 'Resource::KTGL::G1AFile',
+    0xb097d41f: 'Resource::KTGL::EffectData',
+    0x4d0102ac: 'Resource::KTGL::EffectMeshData',
+    0xd7f47fb1: 'Resource::General::BinaryFile',
+    0x5c3e543c: 'Resource::KTGL::SwingData',
+    0x54738c76: 'Resource::KTGL::G1COFile',
+    0x786dcd84: 'Resource::KTGL::G1NFile',
+    0xbbd39f2d: 'Resource::KTGL::Sound2::AssetData',
+    0xd34474d: 'Resource::KTGL::Sound2::StreamAssetData',
+    0xb0a14534: 'Resource::KTGL::Sound2::GlobalConfiguration',
+    0xa027e46b: 'Resource::KTGL::VideoStreamset',
+    0xb1630f51: 'Resource::System::RenderGraphFile',
+    0x1fdcaa40: 'Resource::System::TaskGraphFile',
+    0xf13845ef: 'Resource::KTGL::ScreenLayoutShapeInfoFile',
+    0x56d8deda: 'Resource::KTGL::ShaderBindTableCSVFile',
+    0x82945a44: 'Resource::KTGL::LandscapeQuadtree',
+    0xbd05b27: 'Resource::KTGL::GBufferMaterialIDTableCSVFile',
 }
 
 # 본문 앞 4바이트 → 형식 이름
@@ -285,7 +319,7 @@ def parse_g1t_head(b: bytes):
 
 
 def parse_dok(b: bytes):
-    """_DOK0000 → (헤더, [(offset,size,objid,classhash)]). 속성 해독은 미완(속성=12바이트 3열 추정)."""
+    """_DOK0000 → (헤더, [(offset,size,objid,classhash)]). 속성은 dok_properties로 읽는다."""
     if b[:8] != b'_DOK0000':
         raise ValueError('_DOK0000 아님')
     hs, ver, n, hh, total = struct.unpack_from('<IIIII', b, 8)
@@ -293,11 +327,43 @@ def parse_dok(b: bytes):
     p = hs
     while p < len(b):
         if b[p:p + 8] != b'IDOK0000':
-            break   # 객체 없는 작은 DOK(28~140바이트)는 머리 뒤에 다른 꼬리가 있다
+            break   # RDOK0000(다른 자료의 객체를 가리키는 참조)은 trailer로 남긴다
         size, oid, cls = struct.unpack_from('<III', b, p + 8)
         objs.append((p, size, oid, cls))
         p += (size + 3) & ~3   # 객체는 4바이트 정렬
     return {'header_size': hs, 'version': ver, 'count': n, 'hash': hh, 'total': total, 'trailer': len(b) - p}, objs
+
+
+_DOK_SIZE = {0: 1, 1: 1, 2: 2, 3: 2, 4: 4, 5: 4, 8: 4, 10: 16, 11: 8, 12: 12, 13: 16}
+
+
+def entry_properties(entry) -> list:
+    """rdb 항목 머리의 속성(head_extra) → [(이름 해시, 형식, 원소 수, 값 바이트)]. 꼴은 DOK 물체의 속성과 같다."""
+    b = entry.head_extra
+    zero, n = struct.unpack_from('<II', b)
+    p = 8 + 12 * n
+    out = []
+    for i in range(n):
+        kind, count, key = struct.unpack_from('<III', b, 8 + 12 * i)
+        size = _DOK_SIZE[kind] * count
+        out.append((key, kind, count, bytes(b[p:p + size])))
+        p += size
+    if zero or p != len(b):
+        raise ValueError('rdb 항목 속성 꼴이 다름')
+    return out
+
+
+def dok_properties(b: bytes, offset: int):
+    """DOK 객체 하나의 속성 → [(이름 해시, 형식, 원소 수, 값 바이트)]. offset = parse_dok이 준 객체 위치."""
+    n = struct.unpack_from('<I', b, offset + 0x14)[0]
+    p = offset + 0x18 + 12 * n
+    out = []
+    for i in range(n):
+        kind, count, key = struct.unpack_from('<III', b, offset + 0x18 + 12 * i)
+        size = _DOK_SIZE[kind] * count
+        out.append((key, kind, count, b[p:p + size]))
+        p += size
+    return out
 
 
 @dataclass(frozen=True)

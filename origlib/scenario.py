@@ -1,7 +1,7 @@
 """0010_KO/sceda*.s14 (base game, v51) and scedaexce*.s14 (CE, v102) scenarios.
 
 Plain header (754 B CE / 480 B base): +0x04 'SN14SCEXVER0001', +0x14 intro text (UTF-16LE), +0x1A6 name, +0x1C8 u16 year,
-+0x1CA u8 category (1 normal, 2 tutorial, 4 new-ruler), +0x1CB u8 tier version (51/92/102), +0x1CD u8 month, +0x1CE u8 scenario number.
++0x1CA u8 category (1 normal, 2 tutorial, 4 전기제패), +0x1CB u8 tier version (51/92/102), +0x1CD u8 month, +0x1CE u8 scenario number.
 Body = LWC payload: [u32 ver][u32 N=1852][u16 general ids x N] then the table chain starting at body 0xE9A (CE).
 Same chain convention as fixdata (<u32 id><u32 count> + count*stride).  Table ids match fixdata ids
 (1 city, 2 gate, 3 force, 4 corps, 6 region, 10 general, 13 treasure, 22 trait copy, 19/31/36/38/43 scenario state).
@@ -35,10 +35,9 @@ TABLES = {
         F(0x104, 'u8x60', 'tactic_books', '전법서 보유(60B, 추정)', 'SBM 6', '추정')]),
     4: dict(key='corps', ko='군단', stride=4, fields=[
         F(0, 'u8', 'force', '0=빈 슬롯', 'SBM', C), F(1, 'u8', 'ordinal', '세력 안 순번', 'SBM', C), F(2, 'u16', 'governor', '도독 무장번호', 'SBM', C)]),
-    6: dict(key='region', ko='지역', stride=8, skew=-2, fields=[
-        F(0, 'u16', 'u0', '항상 0 (레코드는 청크 base-2에서 시작: SCENARIO_BODY_MAP의 지역1 = 0x57FC와 일치, MEAS 343/343)', 'SBM;MEAS', '추정'),
-        F(2, 'u16', 'population', '', 'SBM;EXT', C), F(4, 'u8', 'security', '', 'SBM;EXT', C), F(5, 'u8', 'initial_force', '초기 영유 세력(마스터 ID)', 'SCF;EXT', C),
-        F(6, 'u8', 'flags', 'bit7 탐색 후보 지역, bit6 포위점령 예외(실행 중 지역 +0x38 bit 0x40)', 'SCF;MISC 1.3', C), F(7, 'u8', 'u7', '0 또는 30의 배수', 'SCF', '추정')]),
+    6: dict(key='region', ko='지역', stride=8, fields=[
+        F(0, 'u16', 'population', '', 'SBM;EXT', C), F(2, 'u8', 'security', '', 'SBM;EXT', C), F(3, 'u8', 'initial_force', '초기 영유 세력(마스터 ID)', 'SCF;EXT', C),
+        F(4, 'u8', 'flags', 'bit7 탐색 후보 지역, bit6 포위점령 예외(실행 중 지역 +0x38 bit 0x40)', 'SCF;MISC 1.3', C), F(5, 'u16', 'gate_direction', '관문 지역의 벽 방향(도), 실행 중 지역 +0x70', '자료 50개', C), F(7, 'u8', 'u74', '0 또는 1, 실행 중 지역 +0x74', '자료 50개', C)]),
     7: dict(key='slot_cells', ko='(칸 슬롯 3001x6B)', stride=6, fields=[
         F(0, 'u16', 'cell', '지도 칸 번호(슬롯0=0xFFFF)', 'MEAS', '추정'), F(2, 'u8', 'facility', '0 없음 / 1 도시(51) / 2 관문(10)', 'MEAS', '추정'),
         F(3, 'u8', 'owner', '세력', 'MEAS', '추정'), F(4, 'u16', 'durability', '도시 2000/3000 (도시 표 내구와 일치)', 'MEAS', '추정')]),
@@ -112,7 +111,7 @@ class Scenario:
         self.general_ids = [u16(self.body, 8 + 2 * i) for i in range(n)]
 
     def raw_records(self, tid):
-        """Raw records; a spec may carry 'skew' (record i starts at chunk.base + skew + i*stride, see region)."""
+        """Raw records; a spec may carry 'skew' (record i starts at chunk.base + skew + i*stride; no table uses it now)."""
         ch = self.chunks[tid]
         sk = TABLES.get(tid, {}).get('skew', 0)
         return [self.body[ch.base + sk + i * ch.stride: ch.base + sk + (i + 1) * ch.stride] for i in range(ch.count)]

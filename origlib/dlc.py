@@ -6,7 +6,7 @@ DLC/0010_KO/sceda*.s14, scedaex*.s14, scedaexce10/11/32/33.s14 are wrapped in an
     initial state = DLC id + scenario number (transform is its own inverse)
 The initial states below were recovered by brute force search over 0..6e7 (known plaintext: tier version u32 + 'SN14SCEXVER0001', MEAS);
 the base-game files (sceda) share the state of the scedaex file with the same number (same keystream, verified by LWC magic after decoding).
-DLC/DLCInfo*.s14 (45 files, 7..1100 B) and DLC/0011/gd_*.s14 (846 B each) use a different/unknown cipher (entropy ~8 bits) -> 미해결, listed only.
+DLC/DLCInfo*.s14 and DLC/0011/gd_*.s14 use the same stream with initial state = number + app id (docs/orig/data_formats_archives.md 1.4); not parsed here.
 DLC/0003/*.wmv (movies) and DLC/0005/*.bin (archives, K4 scope) are not parsed here.
 """
 import re

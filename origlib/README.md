@@ -42,5 +42,5 @@ origlib.bin0005.portrait_identity(1, 15)          # (6100, 10)
 
 ## 알아둘 것
 - stride 는 파일에 없어 DFS 로 찾는다(힌트 표 내장). 새 패치로 표가 늘면 `STRIDES_CE` 힌트 없이도 동작한다.
-- 지역(scenario 표 6)은 청크 base-2 에서 레코드가 시작한다(스펙의 skew).
+- 지역(scenario 표 6)도 청크 base에서 레코드가 시작한다(2026-12-23 정정. 전에는 base-2로 잘못 끊었다).
 - 대용량 산출물은 `origlib_out/` (git 무시).
