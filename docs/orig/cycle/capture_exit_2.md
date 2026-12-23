@@ -22,7 +22,7 @@
 | `88C900` | 1471 |  | 1092일 | 0 | 573040 | UI·화면 | 클래스 CConfigDlgState |
 | `88D9B0` | 155 | *예/아니오 상태 아닐 때 메뉴 처리* — 14 싱글턴(11310) +0xC>1이고 상태가 "CCmnYesNoState"가 아닐 때, param_2==1이면 "CEditInGameMenuState"면 닫고 vtable+0x48을 부르며 param_2가 0 또는 2이면 vtable+0x38을 부른다. (코드, B-작업자:w19_b19) | 1092일 | 0 | 573040 | 미분류 |  |
 | `88DA50` | 118 | *예/아니오 상태 아닐 때 입력 처리* — 11310 싱글턴 +0xC>1이고 상태가 "CCmnYesNoState"가 아닐 때 param_2==0이면 vtable+0x50(0)을, 1~3이면 vtable+0x40을 부른다. (코드, B-작업자:w19_b19) | 1092일 | 0 | 573040 | 미분류 |  |
-| `88DB50` | 914 |  | 1092일 | 0 | 5747F0 | UI·화면 | 클래스 CConfigDlgState |
+| `88DB50` | 914 | CConfigDlgState 갱신 — 키 0xB면 닫기. 선택값 1·2 CSaveLoadState, 3 CEnvironmentState, 4 CEditInGameMenuState, 6 시나리오 설정 보기, 7 버전, 8 라이선스, 5·10·11 확인창 후 처리 | 1092일 | 0 | 5747F0 | UI·화면 | 클래스 CConfigDlgState |
 | `8957E0` | 175 | *군 개입 명령 버튼 정리* — +0x220 객체를 vtable+0x28로 정리·삭제, +0x218 삭제, +0x200 정리·삭제 후 85FF30을 부른다. CArmyInterveneCmdButton 슬롯5. (코드, B-작업자:w19_b09) | 1092일 | 0 | 933BA0 | UI·화면 | 클래스 CArmyInterveneCmdButton |
 | `895890` | 117 | *군 개입 명령 레이아웃 정리* — 571630 전역이 있고 값이 0이 아니면 571610 전역으로 51BCB0(0x25), 같은 방식으로 51BCB0(0x27)을 부른 뒤 87A690을 부른다. CArmyInterveneCmdLayout 슬롯5. (추정, B-작업자:w19_b09) | 1092일 | 0 | 895C60 | UI·화면 | 클래스 CArmyInterveneCmdLayout |
 | `895910` | 157 | *속도 변경 레이아웃 정리* — +0x1A0 삭제, +0x198 정리·삭제, +0x178 삭제 후 87A690을 부른다. CChangeSpeedLayout 슬롯5. (코드, B-작업자:w19_b09) | 1092일 | 0 | 933BA0 | UI·화면 | 클래스 CChangeSpeedLayout |
