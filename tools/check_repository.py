@@ -21,13 +21,15 @@ def check(root=ROOT):
     files = [p for p in root.rglob('*') if p.is_file() and not any(x in p.relative_to(root).parts for x in ('.git', '__pycache__', '.venv'))]
     allowed_extensions = {'.md', '.py', '.ps1', '.java', '.json', '.yml', '.yaml'}
     allowed_names = {'.gitignore', '.gitattributes', 'LICENSE-CODE', 'CODEOWNERS'}
+    # Own descriptions of every function, published on purpose (docs/DISTRIBUTION.md). Any other table stays blocked.
+    allowed_tables = {'docs/orig/cycle/notes_all.tsv': 16 * 1024 * 1024}
     blocked_dirs = {'cache', 'downloads', 'research', 'backup', 'reference_mod', 'dist', 'build'}
     for path in files:
         rel = path.relative_to(root).as_posix()
-        if path.suffix.lower() not in allowed_extensions and path.name not in allowed_names:
+        if path.suffix.lower() not in allowed_extensions and path.name not in allowed_names and rel not in allowed_tables:
             errors.append(f'Unexpected public file: {rel}')
         if blocked_dirs & set(path.relative_to(root).parts): errors.append(f'Private output directory: {rel}')
-        if path.stat().st_size > 3 * 1024 * 1024: errors.append(f'Large file needs manual curation: {rel}')
+        if path.stat().st_size > allowed_tables.get(rel, 3 * 1024 * 1024): errors.append(f'Large file needs manual curation: {rel}')
         try: text = path.read_text(encoding='utf-8-sig')
         except UnicodeError:
             errors.append(f'Non-text public file: {rel}'); continue

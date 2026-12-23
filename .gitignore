@@ -18,3 +18,4 @@ __pycache__/
 *.dmp
 *.asm
 *.tsv
+!docs/orig/cycle/notes_all.tsv
