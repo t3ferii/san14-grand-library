@@ -4021,7 +4021,7 @@ FFFF0	KIDS 형 등록: 스크립트 함수 kids::placeable::asdk::InAppPurchaseP
 199CE0	거점 지구 단추 관리자 소멸	단추 목록과 함수 칸을 비우고 바탕을 소멸함	화면	코드	판독:12-22
 199DA0	IDomesticLayoutBase<CAreaData>: 지우는 소멸자	vtable 139A3C0 쓰기, 84DC80(공통 라디오 버튼 소멸 본체). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 199DE0	CDomesticAreaBtnBase: 지우는 소멸자	vtable 139A3C0(IDomesticLayoutBase<CAreaData>) 쓰기, 84DC80(공통 라디오 버튼 소멸 본체). p2의 비트 0이면 0x1E8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-199E20	CDomesticCapitalLayout: 지우는 소멸자	vtable 139A090 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x180바이트를 풀에 돌려줌	기반	코드	판독:12-23
+199E20	CDomesticCapitalLayout: 지우는 소멸자	vtable 139A090 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x180바이트를 풀에 돌려줌	기반	코드	판독:12-23
 199E70	CDomesticLayoutManager: 지우는 소멸자	199CE0(거점 지구 단추 관리자 소멸). p2의 비트 0이면 0xE8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 199F00	지역 내정 단추: 보이기	자신, 안쪽 부품 넷(+0x1B0), 있으면 +0x1D8을 보임	화면	코드	판독:12-22
 199F60	내정 지역 단추: 펼침(1)과 접힘(0)의 모양 바꾸기. 부품을 보이고 가리고 자리를 맞춤(CDomesticAreaBtnBase)	p2가 0이면 작은 표시 셋을 줄지어 놓음	화면	코드	판독:12-22
@@ -5197,7 +5197,7 @@ FFFF0	KIDS 형 등록: 스크립트 함수 kids::placeable::asdk::InAppPurchaseP
 2F03A0	칸 번호 쓰기(+0x48)	0xBD10은 없음으로 그대로 쓰고, 그 밖은 0~0xBD0F로 자름	자료	코드	판독:12-22
 2F2E70	CDataSelectDlgBase<CPersonData>: 줄을 눌렀을 때	누른 줄 번호(+0x80)를 결과(+0x80)에 적음. 여럿 고르기면 신호 0x514를 보내고 가상 함수 +0x248로 다시 맞춤. 하나 고르기면 확인(29EFE0)을 거쳐, 막히지 않으면 고른 목록을 설정에 담고 설정 +0xA0에 따라 창을 닫거나(0x7FFFFFFD) 신호 0x514를 보냄	화면	코드	판독:12-23
 2F5350	플레이어 거점의 상태이상 결과를 턴 기록에 남기기	플레이어 군주 군단이고 상태이상 종류 p3이 0이나 2일 때만. 까닭 번호 p4가 태수의 개성 효과(0x15·0x16·0x18은 막음, 9·0xA·0xC는 기간이나 세기 변화)면 그 개성 이름을, 0x62면 정해진 개성 이름을 넣고, 아니면 넘겨받은 글로 0x3224~0x322B 글을 만듦	화면	코드	판독:12-22
-2FC9D0	포로 처우: 풀어 주기	플레이어가 끼었으면 문구 0x2C2E와 0x2C40이나 0x2C41로 알리고 기록한다. 두 세력의 우호를 1A4CAD0만큼 바꾸고, 풀어 준 세력의 정치 경험을 올리고, 포로를 돌려보낸다(2E9980).	규칙	코드	판독:12-22
+2FC9D0	포로 처우: 풀어 주기	플레이어가 끼었으면 문구 0x2C2E와 0x2C40이나 0x2C41로 알리고 기록한다. 두 세력의 우호를 1A4CAD0만큼 바꾸고, 풀어 준 세력의 누적 평판을 올리고, 포로를 돌려보낸다(2E9980).	규칙	코드	판독:12-22
 2FCE60	탐색 상태 전역 지우기(2147F38)	있으면 해제하고 0으로 둠	화면	코드	판독:12-22
 2FD830	CDataSelectDlgBase<CPersonData>: 매 프레임. 안내 문구와 전체 고르기 단추 맞추기	전체 고르기 단추는 고른 줄이 있는지에 맞춤. 가리킨 부품이 바뀌면 그 부품이나 줄(고름, 고를 수 있음, 최대 수를 넘음)에 맞는 안내 문구를 콜백으로 얻어 안내 노드에 넣음	화면	코드	판독:12-23
 2FE670	CDataSelectDlgBase<CPersonData>: 고르기가 바뀐 뒤 단추 맞추기	고른 수가 최소(+0x20) 이상일 때만 확인 단추를 켬. 전체 고르기 단추(0xE)는 남은 자리가 있으면 문구 0x3A, 없으면 0x3B로 하고, 고를 것이 없으면 막음. 고른 것이 처음 고른 목록과 같으면 확인 단추를 막음	화면	코드	판독:12-23
@@ -5513,7 +5513,7 @@ FFFF0	KIDS 형 등록: 스크립트 함수 kids::placeable::asdk::InAppPurchaseP
 345BB0	정렬 값: 무장 능력(3423F0) 읽기	값이 0이면 값 없음(종류 2)	화면	코드	판독:12-22
 345C00	정렬 값: 전법 효과 값의 화면 표시 값 얻기: 치1 ÷ 4(0)	3423F0(p2, 0)이 0이면 종류 2와 0x7FFFFFFF, 아니면 종류 0과 값	화면	코드	판독:12-23
 345D00	무장 목록 열 값: 2A8090	월드 +0x44가 2가 아니고, 중립·이민족·특정 무장이 아니고 +0x15E의 0x400 비트가 없으며 2A8090이 0이 아니면 그 값을 준다. 아니면 종류 2와 0x7FFFFFFF다.	화면	코드	판독:12-22
-345F40	정렬 값: 세력 소속 거점 수 세기	22BA10(p2)의 결과를 +8에, 종류 0을 +0에 씀	화면	코드	판독:12-23
+345F40	정렬 값: 도시에 딸린 지역 수 세기	22BA10(p2)의 결과를 +8에, 종류 0을 +0에 씀	화면	코드	판독:12-23
 346000	정렬 값: 명승이 있는 지역 이름(+0x1A)	글로 냄. 지역이 없으면 값 없음	화면	코드	판독:12-22
 346060	정렬 값: 미리 잰 값이 있으면 그것, 없으면 새로 계산	전역 27812A0이 0이면 2678C0을 부르고, 아니면 기억한 자료의 +0xC를 씀	화면	코드	판독:12-22
 346380	정렬 값: 편집 무장의 글	글로 냄	화면	코드	판독:12-22
@@ -5912,7 +5912,7 @@ FFFF0	KIDS 형 등록: 스크립트 함수 kids::placeable::asdk::InAppPurchaseP
 3568B0	목록 열 글자: 세력의 동맹 기간(문구 0x45F)	동맹이 없으면 빈 글	화면	코드	판독:12-22
 356930	목록 글: -20, -10, 0, 10, 20인 값(2바이트)을 단계 1~5로 적기	다른 값은 0. 읽는 자리는 함수마다 다름. 이것은 +0x17C	화면	코드	판독:12-22
 356A40	목록 글: 2바이트 값 적기(0이면 빈 글)	무장 연도(+0xAA) 등을 글로 바꿈	화면	코드	판독:12-22
-356AB0	목록 열 글자: 숫자(세력 소속 거점 수 세기)	22BA10의 값을 서식 13B69C0으로 돌려쓰는 글 자리에 적어 돌려줌	화면	코드	판독:12-23
+356AB0	목록 열 글자: 숫자(도시에 딸린 지역 수 세기)	22BA10의 값을 서식 13B69C0으로 돌려쓰는 글 자리에 적어 돌려줌	화면	코드	판독:12-23
 356B70	목록 글: 명승이 있는 지역 이름	지역이 없으면 빈 글. 읽는 자리는 함수마다 다름	화면	코드	판독:12-22
 356BA0	목록 열 글자: 무장을 담당으로 두었을 때의 지역 효과(2678C0). 늘어난 몫이 있으면 「+합(기본+늘어난 몫)」으로 색을 넣어 적기	고른 지역(27812A0)이 있으면 기억한 자료의 +0xC와 +0x1C를 씀. 몫이 없으면 문구 0x38C	화면	코드	판독:12-22
 356D30	목록 글: 부대 대장 이름	부대가 없으면 빈 글	화면	코드	판독:12-22
@@ -6112,8 +6112,8 @@ FFFF0	KIDS 형 등록: 스크립트 함수 kids::placeable::asdk::InAppPurchaseP
 35F910	목록 열 글자: 가상 함수 +0xB8이 준 숫자	서식 13B69C0으로 돌려쓰는 글 자리에 적어 돌려줌	화면	코드	판독:12-23
 35F970	부대의 사기(+0x1A) 글(세력 상한까지)	상한은 230460에서 얻음	화면	코드	판독:12-23
 35F9D0	목록 열 글자: +0x44의 1바이트 숫자	서식 13B69C0으로 돌려쓰는 글 자리에 적어 돌려줌	화면	코드	판독:12-23
-35FA20	목록 열 글자: 숫자(부대 세력의 병력 상한)	230460의 값을 서식 13B69C0으로 돌려쓰는 글 자리에 적어 돌려줌	화면	코드	판독:12-23
-35FA70	목록 열 글자: 숫자(거점 세력의 병력 상한)	2304A0의 값을 서식 13B69C0으로 돌려쓰는 글 자리에 적어 돌려줌	화면	코드	판독:12-23
+35FA20	목록 열 글자: 숫자(부대 세력의 사기 상한)	230460의 값을 서식 13B69C0으로 돌려쓰는 글 자리에 적어 돌려줌	화면	코드	판독:12-23
+35FA70	목록 열 글자: 숫자(거점 세력의 사기 상한)	2304A0의 값을 서식 13B69C0으로 돌려쓰는 글 자리에 적어 돌려줌	화면	코드	판독:12-23
 35FC00	목록 열 글자: 진형의 능력 하나. 고른 대장의 세력이 그 진형의 외국 기술을 가졌으면 강조 색	능력과 진형, 기술 비트는 함수마다 다름. 이것은 기동(2B24D0), 진형 5, 비트 2	화면	코드	판독:12-22
 35FD40	목록 열 글자: +0x1CC 수(문구 0x73D)	0이면 빈 글	화면	코드	판독:12-22
 35FDC0	태도·판정 문구 (객체 +0x40의 1바이트 번호)	30CE60에 넘김. 부르는 곳: CInfoDetailArmyUnitDefault의 가상 함수 칸 49	기반	코드	판독:12-23
@@ -6327,7 +6327,7 @@ FFFF0	KIDS 형 등록: 스크립트 함수 kids::placeable::asdk::InAppPurchaseP
 36A280	ptr_list<IDirectCmd>: 지우는 소멸자	vtable 13B7210 쓰기, 1BFFF0(헥스 목록 해제). p2의 비트 0이면 0x10바이트를 풀에 돌려줌	기반	코드	판독:12-23
 36A2D0	ptr_list<IDirectScene>: 지우는 소멸자	vtable 13B7248 쓰기, 1BFFF0(헥스 목록 해제). p2의 비트 0이면 0x10바이트를 풀에 돌려줌	기반	코드	판독:12-23
 36A320	CAnnihilateArmyUnitCutinCmd: 지우는 소멸자	칸 4개를 처음 값으로, vtable 13B71E8(IDirectCmd) 쓰기, 칸 1개를 처음 값으로. p2의 비트 0이면 0x38바이트를 풀에 돌려줌	기반	코드	판독:12-23
-36A370	CAnnihilateArmyUnitCutinLayout: 지우는 소멸자	vtable 13B7398 쓰기, 86A850(버튼 컨트롤 초기화), 칸 1개를 처음 값으로, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x180바이트를 풀에 돌려줌	기반	코드	판독:12-23
+36A370	CAnnihilateArmyUnitCutinLayout: 지우는 소멸자	vtable 13B7398 쓰기, 86A850(버튼 컨트롤 초기화), 칸 1개를 처음 값으로, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x180바이트를 풀에 돌려줌	기반	코드	판독:12-23
 36A3E0	CAnnihilateArmyUnitScene: 지우는 소멸자	369DA0(부대 전멸 연출 장면 소멸). p2의 비트 0이면 0x430바이트를 풀에 돌려줌	기반	코드	판독:12-23
 36A420	CCameraDirectCmd: 지우는 소멸자	칸 8개를 처음 값으로, vtable 13B71E8(IDirectCmd) 쓰기, 칸 3개를 처음 값으로. p2의 비트 0이면 0x60바이트를 풀에 돌려줌	기반	코드	판독:12-23
 36A4A0	CDirectionManager: 지우는 소멸자	vtable 13B7258 쓰기, +8에 vtable 13B7248(ptr_list<IDirectScene>) 쓰기, 1BFFF0(헥스 목록 해제). p2의 비트 0이면 0x20바이트를 풀에 돌려줌	기반	코드	판독:12-23
@@ -6335,8 +6335,8 @@ FFFF0	KIDS 형 등록: 스크립트 함수 kids::placeable::asdk::InAppPurchaseP
 36A540	CDoctrineLvUpStagingCmd: 지우는 소멸자	칸 4개를 처음 값으로, vtable 13B71E8(IDirectCmd) 쓰기, 칸 2개를 처음 값으로. p2의 비트 0이면 0x30바이트를 풀에 돌려줌	기반	코드	판독:12-23
 36A590	CLambdaExpDirectCmd: 지우는 소멸자	369F00(연출 명령 소멸: 함수를 부르는 명령(vtable 13B7320)). p2의 비트 0이면 0x60바이트를 풀에 돌려줌	기반	코드	판독:12-23
 36A5D0	CUniqueTacticsCutinCmd: 지우는 소멸자	369F90(연출 명령 소멸: 고유 전법 컷인(vtable 13B7990)). p2의 비트 0이면 0x48바이트를 풀에 돌려줌	기반	코드	판독:12-23
-36A610	CUniqueTacticsCutinLayout: 지우는 소멸자	vtable 13B77F8 쓰기, 86A850(버튼 컨트롤 초기화), 칸 5개를 처음 값으로, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-36A6A0	CUniqueTacticsCutinText: 지우는 소멸자	vtable 13B7660 쓰기, 86A850(버튼 컨트롤 초기화), 칸 1개를 처음 값으로, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x180바이트를 풀에 돌려줌	기반	코드	판독:12-23
+36A610	CUniqueTacticsCutinLayout: 지우는 소멸자	vtable 13B77F8 쓰기, 86A850(버튼 컨트롤 초기화), 칸 5개를 처음 값으로, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+36A6A0	CUniqueTacticsCutinText: 지우는 소멸자	vtable 13B7660 쓰기, 86A850(버튼 컨트롤 초기화), 칸 1개를 처음 값으로, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x180바이트를 풀에 돌려줌	기반	코드	판독:12-23
 36A710	CUniqueTacticsScene: 지우는 소멸자	36A020(연출 장면 소멸(vtable 13B7638)). p2의 비트 0이면 0x420바이트를 풀에 돌려줌	기반	코드	판독:12-23
 36A750	CWaitDirectCmd: 지우는 소멸자	36A0D0(연출 명령 소멸: 기다리기(vtable 13B7348)). p2의 비트 0이면 0x60바이트를 풀에 돌려줌	기반	코드	판독:12-23
 36A790	IDirectCmd: 지우는 소멸자	칸 1개를 처음 값으로, vtable 13B71E8 쓰기, 칸 1개를 처음 값으로. p2의 비트 0이면 0x10바이트를 풀에 돌려줌	기반	코드	판독:12-23
@@ -6377,8 +6377,8 @@ FFFF0	KIDS 형 등록: 스크립트 함수 kids::placeable::asdk::InAppPurchaseP
 36FC70	고유 전법 연출: 매 프레임	건너뛰기 입력을 +0x348에 기억함. 상태가 4가 아닐 때만 건너뛰기로 진행함	화면	코드	판독:12-22
 36FCD0	연출 명령 「기다리기」: 매 프레임. 늦춤 시간(+8) 뒤에 정한 시간(+0x10)을 줄이거나 조건 함수(+0x50)가 0이 되면 끝(CWaitDirectCmd)	p3이면 바로 끝냄. 끝은 +0x58	화면	코드	판독:12-22
 36FD90	연출 장면: 매 프레임. 지금 차례(+0x18)의 명령을 모두 돌리고, 다 끝나면 다음 차례로(IDirectScene)	명령의 차례 번호는 +0xC. 끝 차례를 넘으면 1	화면	코드	판독:12-22
-36FE60	std::function 복사: 람다 36FF60 (상태 슬롯 빈칸 찾아 생성 요청 래퍼)	vtable 13B7DB8의 칸 0·1(복사, 옮기기). 잡은 값이 없어 vtable만 씀, 꼴은 void(). 부르는 칸의 본체 36FF60이 하는 호출: 405B40	기반	코드	판독:12-23
-370160	std::function 복사: 람다 36FFC0 (무장 대사 슬롯 요청)	vtable 13B7BF8의 칸 0·1(복사, 옮기기). 잡은 값 8바이트를 그대로 베낌, 꼴은 void(). 부르는 칸의 본체 36FFC0이 하는 호출: 406830	기반	코드	판독:12-23
+36FE60	std::function 복사: 람다 36FF60 (효과음 울리기(소리 관리자용))	vtable 13B7DB8의 칸 0·1(복사, 옮기기). 잡은 값이 없어 vtable만 씀, 꼴은 void(). 부르는 칸의 본체 36FF60이 하는 호출: 405B40	기반	코드	판독:12-23
+370160	std::function 복사: 람다 36FFC0 (무장 음성 틀기)	vtable 13B7BF8의 칸 0·1(복사, 옮기기). 잡은 값 8바이트를 그대로 베낌, 꼴은 void(). 부르는 칸의 본체 36FFC0이 하는 호출: 406830	기반	코드	판독:12-23
 370410	저장 파일 객체 만들기(vtable 13B8190)	바탕을 만들고 칸을 비움. p2가 있으면 그 값을 +0x38에 씀	기반	코드	판독:12-22
 370460	DLC 관리자 바탕 만들기	작업 객체를 초기화하고 +0x70~+0xA0을 비움. 글 칸(+0x80)은 빈 글	기반	코드	판독:12-22
 3704A0	ktgl::CFileFind: 소멸자	vtable 13B8100 쓰고 93D720(파일 찾기 닫기가 끝났는지 묻고 핸들 비우기)	기반	코드	판독:12-23
@@ -6436,7 +6436,7 @@ FFFF0	KIDS 형 등록: 스크립트 함수 kids::placeable::asdk::InAppPurchaseP
 373FC0	단기접전 결과 자료 처음 값으로	두 편마다 무장 -1, 비율 100, 여섯 차례의 칸을 100, 0, -1로 둠	규칙	코드	판독:12-22
 374050	ptr_list<SDuelCombination>: 소멸자	vtable 13B9048 쓰고 1BFFF0(헥스 목록 해제)	기반	코드	판독:12-23
 374120	ptr_list<SDuelCombination>: 지우는 소멸자	vtable 13B9048 쓰기, 1BFFF0(헥스 목록 해제). p2의 비트 0이면 0x10바이트를 풀에 돌려줌	기반	코드	판독:12-23
-374170	CCmnColorOut: 지우는 소멸자	vtable 13B8D18 쓰기, 8678B0(보고 목록 칸 소멸자). 클래스 2개가 함께 씀(CCmnBlackout). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
+374170	CCmnColorOut: 지우는 소멸자	vtable 13B8D18 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). 클래스 2개가 함께 씀(CCmnBlackout). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
 3741C0	duel::CDuelCamera: 지우는 소멸자	vtable 13B8D08 쓰기. p2의 비트 0이면 0x620바이트를 풀에 돌려줌	기반	코드	판독:12-23
 374290	duel::timing_data::CRequestObject: 지우는 소멸자	vtable 13B8C18 쓰기. 클래스 2개가 함께 씀(duel::timing_data::CRequestHide). p2의 비트 0이면 0x18바이트를 풀에 돌려줌	기반	코드	판독:12-23
 3742C0	duel::timing_data::CRequestVoice: 지우는 소멸자	vtable 13B8C18(duel::timing_data::CRequestObject) 쓰기. 클래스 5개가 함께 씀(duel::timing_data::CRequestPersonMotion, duel::timing_data::CRequestHorseMotion 등). p2의 비트 0이면 0x20바이트를 풀에 돌려줌	기반	코드	판독:12-23
@@ -7820,7 +7820,7 @@ FFFF0	KIDS 형 등록: 스크립트 함수 kids::placeable::asdk::InAppPurchaseP
 3EC050	숙련 설정 값 하나 읽기(두 자리 가운데)	전역 설정 +0xE58이 0이면 +0x494, 아니면 +0x120	자료	코드	판독:12-22
 3EC080	환경 설정의 짧은 글 자리 얻기(+0xE60)	번호 0~4면 12바이트 간격의 자리, 넘으면 +0xE90	자료	코드	판독:12-22
 3EC0A0	객체의 +0x6F8 자리 주소 돌려주기	부르는 곳: 152EB0(게임 켤 때 스팀·설정·문구 준비), 575AD0(창 크기와 화면 방식 바꾸기) 등 5곳	기반	코드	판독:12-23
-3EC0E0	+0x84의 4바이트 값 읽기	부르는 곳: 268E70(월별 수치 계산(설정 반영)), 29D090(재해 지역 고르기) 등 4곳	기반	코드	판독:12-23
+3EC0E0	+0x84의 4바이트 값 읽기	부르는 곳: 268E70(지역 재해 발생 확률 계산), 29D090(재해 지역 고르기) 등 4곳	기반	코드	판독:12-23
 3EC110	지형 설정 값 읽기: +0xE58이 0이면 +0x41C, 아니면 +0x110	설정 객체(3EC1A0)의 +0xE58로 자리를 가름. 값은 p1에서 읽음	자료	코드	판독:12-23
 3EC140	지형 설정 값 읽기: +0xE58이 0이면 +0x2CC, 아니면 +0xD4	설정 객체(3EC1A0)의 +0xE58로 자리를 가름. 값은 p1에서 읽음	자료	코드	판독:12-23
 3EC450	+0xE0의 4바이트 값 읽기	부르는 곳: 278290(병참 연결 판정·효과(army_supply_update)), 522BE0(환경 설정이 정한 두 조합과 다른지 표시)	기반	코드	판독:12-23
@@ -8105,7 +8105,7 @@ FFFF0	KIDS 형 등록: 스크립트 함수 kids::placeable::asdk::InAppPurchaseP
 407D60	소리 채널 여덟 개를 모두 멈추고 비우기 (안쪽 객체 +0x2A0)	407D70에 this+0x2A0을 넘겨 부르기만 함. 부르는 곳: CSelectSEState의 가상 함수 칸 2	기반	코드	판독:12-23
 407D70	소리 채널 여덟 개를 모두 멈추고 비우기	돌고 있으면 차츰 끄는 멈춤을 씀	화면	코드	판독:12-22
 408050	소리 관리자 채널 62개 정지·해제 (안쪽 객체 +0x2A0)	408060에 this+0x2A0을 넘겨 부르기만 함. 부르는 곳: S14Event::SActFadeSE의 가상 함수 칸 0 등 20곳	기반	코드	판독:12-23
-4081D0	상태 슬롯 해제 (안쪽 객체 +0x2A0)	4081E0에 this+0x2A0을 넘겨 부르기만 함. 부르는 곳: CCCRankLayout의 가상 함수 칸 5 등 3곳	기반	코드	판독:12-23
+4081D0	효과음 채널 하나 멈추기 래퍼 (안쪽 객체 +0x2A0)	4081E0에 this+0x2A0을 넘겨 부르기만 함. 부르는 곳: CCCRankLayout의 가상 함수 칸 5 등 3곳	기반	코드	판독:12-23
 408930	소리 관리자 매 프레임: 켬 표시와 장치 상태가 바뀌면 맞추고, 배경음악과 효과음 채널을 앞으로 돌리고, 지도 카메라 높이에 따라 값을 넣기	기다리던 소리 묶음 읽기도 여기서 함	화면	코드	판독:12-22
 408B00	입체 소리 관리(CSE3DManager): 매 프레임. 카메라가 보는 칸에서 바깥으로 14겹까지 돌며 칸의 소리를 42개까지 모아, 새 소리는 틀고 사라진 소리는 멈추기	카메라가 멀거나 쓸 수 없는 상태이면 모두 멈춤	화면	코드	판독:12-22
 409380	트리 머리 마디 만들기(0x28바이트)	세 갈래(+0, +8, +0x10)가 자기를 가리키게 하고 +0x18, +0x19를 1로 함. 부르는 곳: 4047E0(소리 이름 트리(전역 27D5720) 한 번만 만들기)	기반	코드	판독:12-23
@@ -8207,10 +8207,10 @@ FFFF0	KIDS 형 등록: 스크립트 함수 kids::placeable::asdk::InAppPurchaseP
 4288F0	std::map 소멸자: 마디를 모두 지우고 머리 마디 놓기	마디 지우기는 433260	기반	코드	판독:12-23
 428A20	목록 둘을 가진 객체 소멸	+0x18과 +8의 목록을 차례로 풂	기반	코드	판독:12-22
 428B40	무장 정렬 비교: 신분, 관직, 능력 합	신분 1, 군단장(235010), 신분 2 순으로 앞에 둔다. 다음은 관직 서열(+0x37)이 작은 쪽, 능력 다섯의 합이 큰 쪽, 번호가 작은 쪽 순이다.	규칙	코드	판독:12-22
-428D40	CLordPersonStillLayout: 지우는 소멸자	vtable 13D6E78 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
-428D90	CLordPersonStillOffset: 지우는 소멸자	vtable 13D6CE0 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
+428D40	CLordPersonStillLayout: 지우는 소멸자	vtable 13D6E78 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
+428D90	CLordPersonStillOffset: 지우는 소멸자	vtable 13D6CE0 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
 42A110	전기제패 중이 아니고 튜토리얼이 막지 않을 때 길조 처리(291710) 부르기	늘 1. 부르는 함수는 함수마다 다름	규칙	코드	판독:12-22
-42A180	전기제패와 튜토리얼이 막지 않으면 2925E0(세력 소유 지역 합으로 수치 조정) 부르기	전기제패 중이거나, 튜토리얼 중이고 그 자료(571620)의 +0xA 비트 2가 켜졌으면 건너뜀. 늘 1	규칙	코드	판독:12-23
+42A180	전기제패와 튜토리얼이 막지 않으면 2925E0(해마다 천시·시운 갱신) 부르기	전기제패 중이거나, 튜토리얼 중이고 그 자료(571620)의 +0xA 비트 2가 켜졌으면 건너뜀. 늘 1	규칙	코드	판독:12-23
 42A310	정기 처리 두 가지를 하고 1	2993A0과 2BC4F0을 차례로 부름	규칙	코드	판독:12-22
 42CBE0	군주 정지 그림 화면 열기: 레이아웃(08_02_12_houisenryo)을 읽고 그림 칸 둘을 만들어 크기를 맞추기(CLordPersonStillLayout)	포위 점령 연출에 쓰는 것으로 보임	화면	코드	판독:12-22
 42CE00	군주 전신 그림 창: 만들 때(CLordPersonStillOffset)	노드 1과 2에 무장 얼굴(+0xA6)을 넣음. 무장이 유효할 때만	화면	코드	판독:12-22
@@ -8326,10 +8326,10 @@ FFFF0	KIDS 형 등록: 스크립트 함수 kids::placeable::asdk::InAppPurchaseP
 43BB10	ptr_list<SSelectData<CDragRectSelecter>>: 지우는 소멸자	vtable 13DA938 쓰기, 1BFFF0(헥스 목록 해제). p2의 비트 0이면 0x10바이트를 풀에 돌려줌	기반	코드	판독:12-23
 43BB60	ptr_list<CCmnRadioButton>: 지우는 소멸자	vtable 13D9520 쓰기, 1BFFF0(헥스 목록 해제). p2의 비트 0이면 0x10바이트를 풀에 돌려줌	기반	코드	판독:12-23
 43BBB0	ptr_list<CPersonGroupUIData>: 지우는 소멸자	vtable 13DA800 쓰기, 1BFFF0(헥스 목록 해제). p2의 비트 0이면 0x10바이트를 풀에 돌려줌	기반	코드	판독:12-23
-43BC40	CCCDetailLayout: 지우는 소멸자	vtable 13D9D20 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-43BC90	CCCRankLayout: 지우는 소멸자	vtable 13D9B88 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1C0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+43BC40	CCCDetailLayout: 지우는 소멸자	vtable 13D9D20 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+43BC90	CCCRankLayout: 지우는 소멸자	vtable 13D9B88 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1C0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 43BCE0	CCCScoreDetailLayout: 지우는 소멸자	43AFA0(전기 점수 상세 레이아웃 소멸(CCCScoreDetailLayout)). p2의 비트 0이면 0x1C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-43BD20	CCCStartVictoryAnimationLayout: 지우는 소멸자	vtable 13DA0F0 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
+43BD20	CCCStartVictoryAnimationLayout: 지우는 소멸자	vtable 13DA0F0 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
 43BD70	CDragRectSelecter: 지우는 소멸자	43B030(끌기 부대 선택기 소멸 본문). p2의 비트 0이면 0x68바이트를 풀에 돌려줌	기반	코드	판독:12-23
 43BDB0	CDragSelecterBase: 지우는 소멸자	vtable 13DA900 쓰기. p2의 비트 0이면 0x38바이트를 풀에 돌려줌	기반	코드	판독:12-23
 43C030	CStrategyPersonGroupEditState: 지우는 소멸자	43B140(CStrategyPersonGroupEditState 소멸자). p2의 비트 0이면 0x498바이트를 풀에 돌려줌	기반	코드	판독:12-23
@@ -9161,21 +9161,21 @@ FFFF0	KIDS 형 등록: 스크립트 함수 kids::placeable::asdk::InAppPurchaseP
 48F5B0	ptr_list<CPolicyData>: 지우는 소멸자	vtable 13E7248 쓰기, 1BFFF0(헥스 목록 해제). p2의 비트 0이면 0x10바이트를 풀에 돌려줌	기반	코드	판독:12-23
 48F600	CCCPersonSelectLayout: 지우는 소멸자	47FEA0(전기제패 세력 고르기 화면 소멸). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 48F640	CCCPersonSelectState: 지우는 소멸자	vtable 13EA8A8 쓰기, 칸 2개를 처음 값으로, 480890(상태 객체 소멸(CPersonSelectState)). p2의 비트 0이면 0x508바이트를 풀에 돌려줌	기반	코드	판독:12-23
-48F690	CCCScenarioSelectLayout: 지우는 소멸자	vtable 13EAC70 쓰기, 49A960(전기제패 시나리오 고르기 레이아웃: 처음 값으로(CCCScenarioSelectLayout)), 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1D8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+48F690	CCCScenarioSelectLayout: 지우는 소멸자	vtable 13EAC70 쓰기, 49A960(전기제패 시나리오 고르기 레이아웃: 처음 값으로(CCCScenarioSelectLayout)), 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1D8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 48F6F0	CCCScenarioSelectState: 지우는 소멸자	vtable 13EA828 쓰기, +0x4C0의 8바이트 원소 벡터 놓기(803AE0), 상태 소멸 480950(CScenarioSelectState). p2의 비트 0이면 0x4F8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-48F770	CCCStartupPersonFaceList: 지우는 소멸자	+0x180에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+48F770	CCCStartupPersonFaceList: 지우는 소멸자	+0x180에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 48F7E0	CChangeAllBirthState: 지우는 소멸자	47FF10(CChangeAllBirthState 소멸자). p2의 비트 0이면 0x490바이트를 풀에 돌려줌	기반	코드	판독:12-23
 48F870	CEditBGMState: 지우는 소멸자	vtable 1345730(IGameState) 쓰기, +0x48의 콜백 비우기. p2의 비트 0이면 0x500바이트를 풀에 돌려줌	기반	코드	판독:12-23
-48F8E0	CEditNewPersonalityLayout: 지우는 소멸자	vtable 13EF160 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1C0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+48F8E0	CEditNewPersonalityLayout: 지우는 소멸자	vtable 13EF160 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1C0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 48F930	CEditNewPersonalitySelectState: 지우는 소멸자	47FFC0(CEditNewPersonalitySelectState 소멸자). p2의 비트 0이면 0x4A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 48F970	CEditNewPersonalityState: 지우는 소멸자	vtable 13EF348 쓰기, 205370(CEditPersonalityDataBase 소멸자) ← +0x4C0, 205370(CEditPersonalityDataBase 소멸자) ← +0x470, vtable 1345730(IGameState) 쓰기, +0x48의 콜백 비우기. p2의 비트 0이면 0x528바이트를 풀에 돌려줌	기반	코드	판독:12-23
 48FA00	CEditPersonImportState: 지우는 소멸자	480040(CEditPersonImportState 소멸자). p2의 비트 0이면 0x488바이트를 풀에 돌려줌	기반	코드	판독:12-23
 48FA40	CEditPersonSan13ImportState: 지우는 소멸자	4800B0(CEditPersonSan13ImportState 소멸자). p2의 비트 0이면 0x488바이트를 풀에 돌려줌	기반	코드	판독:12-23
-48FAE0	CEditPersonalityEffectLayout: 지우는 소멸자	vtable 13EF5F8 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1C0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+48FAE0	CEditPersonalityEffectLayout: 지우는 소멸자	vtable 13EF5F8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1C0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 48FB30	CEditPersonalityEffectListButton: 지우는 소멸자	vtable 13EF808 쓰기, 84DC80(공통 라디오 버튼 소멸 본체). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
-48FB70	CEditPersonalityEffectListLayout: 지우는 소멸자	vtable 13EFBE8 쓰기, +0x188에 vtable 13EEAA0(ptr_list<PEAH>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
+48FB70	CEditPersonalityEffectListLayout: 지우는 소멸자	vtable 13EFBE8 쓰기, +0x188에 vtable 13EEAA0(ptr_list<PEAH>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
 48FBF0	CEditPersonalityEffectState: 지우는 소멸자	vtable 13EF790 쓰기, 205370(CEditPersonalityDataBase 소멸자) ← +0x490, vtable 1345730(IGameState) 쓰기, +0x48의 콜백 비우기. p2의 비트 0이면 0x4E0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-48FC70	CEditPersonalityNameLayout: 지우는 소멸자	vtable 13EF3E8 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x5A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+48FC70	CEditPersonalityNameLayout: 지우는 소멸자	vtable 13EF3E8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x5A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 48FCC0	CEditPersonalitySelectState: 지우는 소멸자	vtable 13EC968(CDialogGameStateBase<CDataSelectDlgBase<CPersonalityData>>) 쓰기, 47F8F0(자료 선택창 설정 해제(A)) ← +0x478, vtable 1345730(IGameState) 쓰기, +0x48의 콜백 비우기. p2의 비트 0이면 0x880바이트를 풀에 돌려줌	기반	코드	판독:12-23
 48FD40	CEventEditChangeState: 지우는 소멸자	480120(상태 객체 소멸(CEventEditChangeState)). p2의 비트 0이면 0xE7A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 48FD80	CEventEditConditionListState: 지우는 소멸자	vtable 1345730(IGameState) 쓰기, +0x48의 콜백 비우기. p2의 비트 0이면 0x4B8바이트를 풀에 돌려줌	기반	코드	판독:12-23
@@ -9186,43 +9186,43 @@ FFFF0	KIDS 형 등록: 스크립트 함수 kids::placeable::asdk::InAppPurchaseP
 48FF30	CEventEditSetConfigAndResultState: 지우는 소멸자	480320(상태 객체 소멸(CEventEditSetConfigAndResultState)). p2의 비트 0이면 0x1440바이트를 풀에 돌려줌	기반	코드	판독:12-23
 48FF70	CEventEditSummaryState: 지우는 소멸자	vtable 1345730(IGameState) 쓰기, +0x48의 콜백 비우기. 클래스 2개가 함께 씀(CEventViewState). p2의 비트 0이면 0x4B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 48FFE0	CHistoryItemEditState: 지우는 소멸자	vtable 13EDA40 쓰기, 205350(CEditItemDataBase 소멸자) ← +0x498, 205350(CEditItemDataBase 소멸자) ← +0x478, vtable 1345730(IGameState) 쓰기, +0x48의 콜백 비우기. p2의 비트 0이면 0x4C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-490070	CHistoryItemLayout: 지우는 소멸자	vtable 13ED8A8 쓰기, 8678B0(보고 목록 칸 소멸자). 클래스 2개가 함께 씀(CNewItemLayout). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+490070	CHistoryItemLayout: 지우는 소멸자	vtable 13ED8A8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). 클래스 2개가 함께 씀(CNewItemLayout). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 4900C0	CHistoryItemSelectState: 지우는 소멸자	480420(CHistoryItemSelectState 소멸자). p2의 비트 0이면 0x488바이트를 풀에 돌려줌	기반	코드	판독:12-23
-490100	CHistoryItemWorthLayout: 지우는 소멸자	vtable 13ED700 쓰기, 8678B0(보고 목록 칸 소멸자). 클래스 2개가 함께 씀(CNewItemWorthLayout). p2의 비트 0이면 0x1C0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-490150	CNewPersonEditLayout: 지우는 소멸자	vtable 13EC488 쓰기, 8678B0(보고 목록 칸 소멸자). 클래스 2개가 함께 씀(CHistoryPersonEditLayout). p2의 비트 0이면 0x1C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+490100	CHistoryItemWorthLayout: 지우는 소멸자	vtable 13ED700 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). 클래스 2개가 함께 씀(CNewItemWorthLayout). p2의 비트 0이면 0x1C0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+490150	CNewPersonEditLayout: 지우는 소멸자	vtable 13EC488 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). 클래스 2개가 함께 씀(CHistoryPersonEditLayout). p2의 비트 0이면 0x1C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 4901A0	CHistoryPersonEditState: 지우는 소멸자	vtable 13ED540 쓰기, 205360(CEditPersonDataBase 소멸자) ← +0x57DF8, 205360(CEditPersonDataBase 소멸자) ← +0x57D40, 4806E0(무장 편집 상태의 바탕 소멸(CNewPersonEditState)). p2의 비트 0이면 0x57EB0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 490200	CItemEditInGameState: 지우는 소멸자	vtable 13EDAE8 쓰기, 223A20(CItemData 소멸: 글(+0x58) 해제) ← +0x478, vtable 1345730(IGameState) 쓰기, +0x48의 콜백 비우기. p2의 비트 0이면 0x508바이트를 풀에 돌려줌	기반	코드	판독:12-23
 490280	CItemEditOnceState: 지우는 소멸자	480490(CItemEditOnceState 소멸자). p2의 비트 0이면 0x4A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 4902C0	CLoadState: 지우는 소멸자	vtable 13E9160 쓰기, 9345C0(작업 객체 정리(스레드 종료 후 포인터 해제)) ← +0x478, vtable 1345730(IGameState) 쓰기, +0x48의 콜백 비우기. p2의 비트 0이면 0x4E8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 490340	CMoveCameraState: 지우는 소멸자	480500(상태 객체 소멸(CMoveCameraState): 부를 함수 하나(+0x4E8)를 풀고 바탕 소멸). p2의 비트 0이면 0x500바이트를 풀에 돌려줌	기반	코드	판독:12-23
 490380	CNewItemEditState: 지우는 소멸자	4805E0(상태 객체 소멸(CNewItemEditState)). p2의 비트 0이면 0x660바이트를 풀에 돌려줌	기반	코드	판독:12-23
-4903C0	CNewItemExplainLayout: 지우는 소멸자	vtable 13EE5A0 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x5A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+4903C0	CNewItemExplainLayout: 지우는 소멸자	vtable 13EE5A0 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x5A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 490410	CNewItemExplainState: 지우는 소멸자	vtable 1345730(IGameState) 쓰기, +0x48의 콜백 비우기. p2의 비트 0이면 0x508바이트를 풀에 돌려줌	기반	코드	판독:12-23
-490480	CNewItemNameLayout: 지우는 소멸자	vtable 13EE0F0 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x5A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+490480	CNewItemNameLayout: 지우는 소멸자	vtable 13EE0F0 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x5A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 4904D0	CEndingState: 지우는 소멸자	vtable 1345730(IGameState) 쓰기, +0x48의 콜백 비우기. 클래스 3개가 함께 씀(CNewItemNameState, CDialogGameStateBase<CStrategyAmountSelectDlg>). p2의 비트 0이면 0x4A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 490540	CNewItemSelectState: 지우는 소멸자	480660(CNewItemSelectState 소멸자). p2의 비트 0이면 0x4A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-490580	CNewPersonEditBGLayout: 지우는 소멸자	vtable 13EC140 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
+490580	CNewPersonEditBGLayout: 지우는 소멸자	vtable 13EC140 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
 4905D0	CNewPersonEditState: 지우는 소멸자	4806E0(무장 편집 상태의 바탕 소멸(CNewPersonEditState)). p2의 비트 0이면 0x57D40바이트를 풀에 돌려줌	기반	코드	판독:12-23
 490610	CNewPersonManageState: 지우는 소멸자	480790(CNewPersonManageState 소멸자). p2의 비트 0이면 0x4C0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-490650	CPersonEditTabLayout: 지우는 소멸자	vtable 13EC2D8 쓰기, 8678B0(보고 목록 칸 소멸자). 클래스 2개가 함께 씀(CHistoryPersonEditTabLayout). p2의 비트 0이면 0x208바이트를 풀에 돌려줌	기반	코드	판독:12-23
+490650	CPersonEditTabLayout: 지우는 소멸자	vtable 13EC2D8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). 클래스 2개가 함께 씀(CHistoryPersonEditTabLayout). p2의 비트 0이면 0x208바이트를 풀에 돌려줌	기반	코드	판독:12-23
 4906A0	CPersonSelectLayout: 지우는 소멸자	480810(무장 고르기 화면 소멸(vtable 13E76A8)). p2의 비트 0이면 0x1A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 4906E0	CPersonSelectState: 지우는 소멸자	480890(상태 객체 소멸(CPersonSelectState)). p2의 비트 0이면 0x500바이트를 풀에 돌려줌	기반	코드	판독:12-23
-490720	CS14TitleLayout: 지우는 소멸자	vtable 13E7D08 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x188바이트를 풀에 돌려줌	기반	코드	판독:12-23
-490770	CSaveLoadDialog: 지우는 소멸자	vtable 13E8E00 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1F8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-4907C0	CSaveLoadLayout: 지우는 소멸자	vtable 13E8C70 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x270바이트를 풀에 돌려줌	기반	코드	판독:12-23
-490810	CSaveLoadSlotButton: 지우는 소멸자	vtable 13E8910 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x180바이트를 풀에 돌려줌	기반	코드	판독:12-23
+490720	CS14TitleLayout: 지우는 소멸자	vtable 13E7D08 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x188바이트를 풀에 돌려줌	기반	코드	판독:12-23
+490770	CSaveLoadDialog: 지우는 소멸자	vtable 13E8E00 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1F8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+4907C0	CSaveLoadLayout: 지우는 소멸자	vtable 13E8C70 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x270바이트를 풀에 돌려줌	기반	코드	판독:12-23
+490810	CSaveLoadSlotButton: 지우는 소멸자	vtable 13E8910 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x180바이트를 풀에 돌려줌	기반	코드	판독:12-23
 490860	CSaveLoadState: 지우는 소멸자	칸 2개를 처음 값으로, vtable 1345730(IGameState) 쓰기, +0x48의 콜백 비우기. p2의 비트 0이면 0x4C0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 4908E0	CSaveState: 지우는 소멸자	vtable 13E9A08 쓰기, 9345C0(작업 객체 정리(스레드 종료 후 포인터 해제)) ← +0x478, vtable 1345730(IGameState) 쓰기, +0x48의 콜백 비우기. p2의 비트 0이면 0x4F0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 490960	CScenarioSelectButton: 지우는 소멸자	84DC80(공통 라디오 버튼 소멸 본체). 클래스 2개가 함께 씀(CCCScenarioSelectButton). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-4909A0	CScenarioSelectLayout: 지우는 소멸자	vtable 13E8138 쓰기, 86AA00(컨트롤 기본값 초기화), 칸 3개를 처음 값으로, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+4909A0	CScenarioSelectLayout: 지우는 소멸자	vtable 13E8138 쓰기, 86AA00(컨트롤 기본값 초기화), 칸 3개를 처음 값으로, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 490A20	CScenarioSelectState: 지우는 소멸자	480950(상태 객체 소멸(CScenarioSelectState)). p2의 비트 0이면 0x4B8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 490A60	CStartupCameraCtrl: 지우는 소멸자	vtable 13E9688 쓰기, CBF0(시작 카메라 조종: 시작(CStartupCameraCtrl)), A140(카메라 컨트롤러 소멸 정리). p2의 비트 0이면 0x1E0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-490AC0	CStartupPersonFaceList: 지우는 소멸자	+0x180에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+490AC0	CStartupPersonFaceList: 지우는 소멸자	+0x180에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 490B30	CTitleState: 지우는 소멸자	4809E0(상태 객체 소멸(CTitleState)). p2의 비트 0이면 0x13FB0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 490B70	CTutorialFunctionState: 지우는 소멸자	480AC0(CTutorialFunctionState 소멸자). p2의 비트 0이면 0x4B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-490BB0	CTutorialNarration: 지우는 소멸자	vtable 13F0348 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
-490C70	CTutorialSelOffset00: 지우는 소멸자	8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-490CC0	CTutorialSelectLayout: 지우는 소멸자	vtable 13EA3C8 쓰기, 86AA00(컨트롤 기본값 초기화), 칸 2개를 처음 값으로, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
+490BB0	CTutorialNarration: 지우는 소멸자	vtable 13F0348 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
+490C70	CTutorialSelOffset00: 지우는 소멸자	8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+490CC0	CTutorialSelectLayout: 지우는 소멸자	vtable 13EA3C8 쓰기, 86AA00(컨트롤 기본값 초기화), 칸 2개를 처음 값으로, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
 490DF0	튜토리얼: 아군 도시 칸 메뉴 상태(CStrategyUserCityHexState)가 맨 위면 닫기	닫았으면 p1을 0, 아니면 1. 왼쪽 창도 밀어 둠	규칙	코드	판독:12-22
 490E50	튜토리얼: 적 도시 칸 메뉴 상태(CStrategyEnemyCityHexState)가 맨 위면 닫기	닫았으면 p1을 0, 아니면 1. 왼쪽 창도 밀어 둠	규칙	코드	판독:12-22
 490EB0	CDataSelectDlgBase<CAdvantageData>: 보이기	위쪽 제목 줄과 딸린 부품을 보이고, 도움 창(+0x2D0)을 새로 만들어 목록과 단추를 잇고 신호 3000에 콜백을 닮. 설정 +0x94가 있거나 지도에서 고르던 중이면 537260, 아니면 도움 창의 등장 연출을 부름	화면	코드	판독:12-23
@@ -11491,142 +11491,142 @@ FFFF0	KIDS 형 등록: 스크립트 함수 kids::placeable::asdk::InAppPurchaseP
 5A6D00	ptr_vector<ptr_list<PEAX>>: 지우는 소멸자	vtable 140DC48 쓰기, 1BFFF0(헥스 목록 해제), vtable 140DC38(ptr_list<ptr_list<PEAX>>) 쓰기, 1BFFF0(헥스 목록 해제). p2의 비트 0이면 0x10바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A6D60	tlib::vector<int>: 지우는 소멸자	vtable 140DC58 쓰기. +8의 목록 마디를 비우고(18610, 18790) 0으로 한 뒤 9E00(list<int> 해제). p2의 비트 0이면 0x10바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A6E30	CCollectionEventPlaybackState: 지우는 소멸자	3D47A0(이벤트 문맥 소멸: 목록 넷(세력) ← +0x810, 834670(이벤트 감상 상태 소멸(vtable 1467118)). p2의 비트 0이면 0x9F0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A6E80	CCollectionEventSelectList: 지우는 소멸자	vtable 13E86C0(CCmnCtrlListBase) 쓰기, 9E00(list<int> 해제) ← +0x140, 9E00(list<int> 해제) ← +0x130, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x11B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A6EE0	CCollectionEventSelectListDialog: 지우는 소멸자	vtable 1418F90 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x2E8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A6E80	CCollectionEventSelectList: 지우는 소멸자	vtable 13E86C0(CCmnCtrlListBase) 쓰기, 9E00(list<int> 해제) ← +0x140, 9E00(list<int> 해제) ← +0x130, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x11B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A6EE0	CCollectionEventSelectListDialog: 지우는 소멸자	vtable 1418F90 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x2E8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A6F30	CCollectionEventSelectListState: 지우는 소멸자	5A0C60(상태 객체 소멸(CCollectionEventSelectListState): 0x70바이트 원소 벡터를 돌려주기). p2의 비트 0이면 0x4D8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A6F70	CCollectionItemDefault: 지우는 소멸자	vtable 14159D0 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A6F70	CCollectionItemDefault: 지우는 소멸자	vtable 14159D0 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A6FC0	CCollectionItemDlg: 지우는 소멸자	vtable 1415B68(CInfoDetailDlgBase<CItemData>) 쓰기, 47E2D0(CDataSelectDlgBase<CItemData>: 고르기 창 소멸자). 클래스 2개가 함께 씀(CInfoDetailItemDlg). p2의 비트 0이면 0x330바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A7000	CCollectionMenuButton: 지우는 소멸자	vtable 1416C40 쓰기, 84DC80(공통 라디오 버튼 소멸 본체). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A7040	CCollectionMenuButtonLayout: 지우는 소멸자	vtable 1416E58 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A7090	CCollectionMenuLayout: 지우는 소멸자	vtable 1416FF0 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A7040	CCollectionMenuButtonLayout: 지우는 소멸자	vtable 1416E58 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A7090	CCollectionMenuLayout: 지우는 소멸자	vtable 1416FF0 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A70E0	CCollectionMovieButtonOffset: 지우는 소멸자	vtable 1417E58 쓰기, 84DC80(공통 라디오 버튼 소멸 본체). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A7120	CCollectionMovieLayout: 지우는 소멸자	5A0D00(영상 감상 창 소멸(CCollectionMovieLayout)). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A7160	CCollectionMovieState: 지우는 소멸자	5A0DB0(CCollectionMovieState 소멸자). p2의 비트 0이면 0x4A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A71A0	CInfoDetailPersonPerson: 지우는 소멸자	vtable 1416340 쓰기, 8678B0(보고 목록 칸 소멸자). 클래스 2개가 함께 씀(CCollectionPersonDefault). p2의 비트 0이면 0x1C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A71A0	CInfoDetailPersonPerson: 지우는 소멸자	vtable 1416340 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). 클래스 2개가 함께 씀(CCollectionPersonDefault). p2의 비트 0이면 0x1C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A71F0	CCollectionPersonDlg: 지우는 소멸자	5A0E20(무장 감상 창 소멸(CCollectionPersonDlg)). p2의 비트 0이면 0x350바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A7230	CCollectionPersonExpansionButtonLayout: 지우는 소멸자	vtable 14173C0 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x188바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A7280	CCollectionPersonExpansionLayout: 지우는 소멸자	vtable 1417570 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A72D0	CCollectionPersonNarrowDownDlg: 지우는 소멸자	vtable 140D210 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A7320	CCollectionPoemItemDefault: 지우는 소멸자	vtable 14155A0 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A7370	CCollectionSceneryDefault: 지우는 소멸자	vtable 1424650 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x180바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A73C0	CConfirmLayout: 지우는 소멸자	vtable 141F348 쓰기, +0x1A0의 0x10바이트 원소 2개를 소멸(5A08C0), 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A7230	CCollectionPersonExpansionButtonLayout: 지우는 소멸자	vtable 14173C0 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x188바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A7280	CCollectionPersonExpansionLayout: 지우는 소멸자	vtable 1417570 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A72D0	CCollectionPersonNarrowDownDlg: 지우는 소멸자	vtable 140D210 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A7320	CCollectionPoemItemDefault: 지우는 소멸자	vtable 14155A0 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A7370	CCollectionSceneryDefault: 지우는 소멸자	vtable 1424650 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x180바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A73C0	CConfirmLayout: 지우는 소멸자	vtable 141F348 쓰기, +0x1A0의 0x10바이트 원소 2개를 소멸(5A08C0), 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A7440	CConfirmSetUpState: 지우는 소멸자	vtable 141F838 쓰기, vtable 1345730(IGameState) 쓰기, +0x48의 콜백 비우기. p2의 비트 0이면 0xB90바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A74C0	CContentsEditStagingButton: 지우는 소멸자	vtable 1411580 쓰기, 84DC80(공통 라디오 버튼 소멸 본체). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A7560	CContentsEditTalkButton: 지우는 소멸자	vtable 1411118 쓰기, 84DC80(공통 라디오 버튼 소멸 본체). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A75A0	CCreateNewForceLayout: 지우는 소멸자	vtable 140D7E8 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A75A0	CCreateNewForceLayout: 지우는 소멸자	vtable 140D7E8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A75F0	CCreateNewForceState: 지우는 소멸자	vtable 1345730(IGameState) 쓰기, +0x48의 콜백 비우기. p2의 비트 0이면 0xEA58바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A7660	CEditBGMLayout: 지우는 소멸자	+0x188에 vtable 140FCB0(ptr_list<SData<CEditBGMList>>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1B8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A76D0	CEditBGMList: 지우는 소멸자	vtable 13E86C0(CCmnCtrlListBase) 쓰기, 9E00(list<int> 해제) ← +0x140, 9E00(list<int> 해제) ← +0x130, 8678B0(보고 목록 칸 소멸자). 클래스 5개가 함께 씀(CCollectionMovieList, CCollectionEventTriggerList 등). p2의 비트 0이면 0x1B8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A7730	CEditBirthDialog: 지우는 소멸자	vtable 140F108 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A7780	CEditBloodDialog: 지우는 소멸자	vtable 140F2B8 쓰기, 205360(CEditPersonDataBase 소멸자) ← +0x188, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x678바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A77E0	CEditBloodLayout: 지우는 소멸자	vtable 140E718 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x188바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A7830	CEditDoctrineDialog: 지우는 소멸자	vtable 140EF58 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1B8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A7880	CEditFaceDialog: 지우는 소멸자	vtable 140F920 쓰기, +0x188의 0x20바이트 원소 0x1B58개를 소멸(할 일 없음), 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x36D08바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A7900	CEditHistoryLayout: 지우는 소멸자	vtable 140E588 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x238바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A7950	CEditInGameAreaDevelopmentLayout: 지우는 소멸자	vtable 1419568 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A7660	CEditBGMLayout: 지우는 소멸자	+0x188에 vtable 140FCB0(ptr_list<SData<CEditBGMList>>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1B8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A76D0	CEditBGMList: 지우는 소멸자	vtable 13E86C0(CCmnCtrlListBase) 쓰기, 9E00(list<int> 해제) ← +0x140, 9E00(list<int> 해제) ← +0x130, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). 클래스 5개가 함께 씀(CCollectionMovieList, CCollectionEventTriggerList 등). p2의 비트 0이면 0x1B8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A7730	CEditBirthDialog: 지우는 소멸자	vtable 140F108 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A7780	CEditBloodDialog: 지우는 소멸자	vtable 140F2B8 쓰기, 205360(CEditPersonDataBase 소멸자) ← +0x188, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x678바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A77E0	CEditBloodLayout: 지우는 소멸자	vtable 140E718 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x188바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A7830	CEditDoctrineDialog: 지우는 소멸자	vtable 140EF58 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1B8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A7880	CEditFaceDialog: 지우는 소멸자	vtable 140F920 쓰기, +0x188의 0x20바이트 원소 0x1B58개를 소멸(할 일 없음), 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x36D08바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A7900	CEditHistoryLayout: 지우는 소멸자	vtable 140E588 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x238바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A7950	CEditInGameAreaDevelopmentLayout: 지우는 소멸자	vtable 1419568 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A79A0	CEditInGameAreaDevelopmentState: 지우는 소멸자	vtable 141A180 쓰기, 223550(CAreaData 소멸자) ← +0x480, vtable 1345730(IGameState) 쓰기, +0x48의 콜백 비우기. p2의 비트 0이면 0x520바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A7A20	CEditInGameAreaEditState: 지우는 소멸자	5A0EA0(상태 객체 소멸(CEditInGameAreaEditState)). p2의 비트 0이면 0x540바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A7A60	CEditInGameAreaLayout: 지우는 소멸자	vtable 1419718 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A7A60	CEditInGameAreaLayout: 지우는 소멸자	vtable 1419718 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A7AB0	CEditInGameCityEditState: 지우는 소멸자	5A0F20(CEditInGameAreaEditState 소멸자). p2의 비트 0이면 0x610바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A7AF0	CEditInGameCityLayout: 지우는 소멸자	vtable 1419A78 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A7B40	CEditInGameCityResourceLayout: 지우는 소멸자	vtable 14198C8 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1E8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A7AF0	CEditInGameCityLayout: 지우는 소멸자	vtable 1419A78 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A7B40	CEditInGameCityResourceLayout: 지우는 소멸자	vtable 14198C8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1E8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A7B90	CEditInGameCityResourceState: 지우는 소멸자	vtable 141A270 쓰기, 223620(거점 객체 소멸자) ← +0x480, vtable 1345730(IGameState) 쓰기, +0x48의 콜백 비우기. p2의 비트 0이면 0x5F8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A7C10	CEditInGameForceDiplomacyLayout: 지우는 소멸자	vtable 141A828 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1C0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A7C10	CEditInGameForceDiplomacyLayout: 지우는 소멸자	vtable 141A828 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1C0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A7C60	CEditInGameForceDiplomacyState: 지우는 소멸자	vtable 141B380 쓰기, 223850(CForceDataTmp 소멸자) ← +0x480, vtable 1345730(IGameState) 쓰기, +0x48의 콜백 비우기. p2의 비트 0이면 0x6F8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A7CE0	CEditInGameForceDoctrinePointLayout: 지우는 소멸자	vtable 141A9D8 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1D8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A7CE0	CEditInGameForceDoctrinePointLayout: 지우는 소멸자	vtable 141A9D8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1D8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A7D30	CEditInGameForceEditState: 지우는 소멸자	5A0FA0(게임 안 세력 편집 상태 소멸자 본체: 트리 둘). p2의 비트 0이면 0x758바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A7D70	CEditInGameInfoDetailDiplomacy: 지우는 소멸자	vtable 141AF28 쓰기, +0x180에 vtable 141AF18(ptr_list<SData<CEditInGameForceDiplomacyList>>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A7D70	CEditInGameInfoDetailDiplomacy: 지우는 소멸자	vtable 141AF28 쓰기, +0x180에 vtable 141AF18(ptr_list<SData<CEditInGameForceDiplomacyList>>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A7DF0	CEditInGameInfoDetailDlg: 지우는 소멸자	vtable 141A3D8(CInfoDetailDlgBase<CForceData>) 쓰기, 47E090(CDataSelectDlgBase<CForceData>: 고르기 창 소멸자). p2의 비트 0이면 0x358바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A7E30	CEditInGameMenuLayoutBase: 지우는 소멸자	vtable 1419C28 쓰기, 8678B0(보고 목록 칸 소멸자). 클래스 2개가 함께 씀(CEditInGameMenuLayout). p2의 비트 0이면 0x1D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A7E80	CEditInGameMenuMark: 지우는 소멸자	vtable 1419F68 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A7ED0	CEditInGameSingleEditLayout: 지우는 소멸자	vtable 14193B8 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1D8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A7E30	CEditInGameMenuLayoutBase: 지우는 소멸자	vtable 1419C28 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). 클래스 2개가 함께 씀(CEditInGameMenuLayout). p2의 비트 0이면 0x1D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A7E80	CEditInGameMenuMark: 지우는 소멸자	vtable 1419F68 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A7ED0	CEditInGameSingleEditLayout: 지우는 소멸자	vtable 14193B8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1D8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A7F20	CEditInGameSingleEditState: 지우는 소멸자	vtable 1345730(IGameState) 쓰기, +0x48의 콜백 비우기. p2의 비트 0이면 0x4E0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A7F90	CEditFaceButton: 지우는 소멸자	vtable 140CEF0(CCmnRadioButton) 쓰기, 84DC80(공통 라디오 버튼 소멸 본체). 클래스 2개가 함께 씀(CEditItemCGButton). p2의 비트 0이면 0x1A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A7FD0	CEditFaceCtrlList: 지우는 소멸자	vtable 13E86C0(CCmnCtrlListBase) 쓰기, 9E00(list<int> 해제) ← +0x140, 9E00(list<int> 해제) ← +0x130, 8678B0(보고 목록 칸 소멸자). 클래스 3개가 함께 씀(CEditItemCGCtrlList, CEventTriggerList). p2의 비트 0이면 0x1C0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A7FD0	CEditFaceCtrlList: 지우는 소멸자	vtable 13E86C0(CCmnCtrlListBase) 쓰기, 9E00(list<int> 해제) ← +0x140, 9E00(list<int> 해제) ← +0x130, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). 클래스 3개가 함께 씀(CEditItemCGCtrlList, CEventTriggerList). p2의 비트 0이면 0x1C0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A8030	CEditItemCGState: 지우는 소멸자	5A1090(상태 객체 소멸(CEditItemCGState): 배열 420칸(0x18바이트)을 소멸). p2의 비트 0이면 0x2C48바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A8070	CEditItemInGameLayout: 지우는 소멸자	vtable 1420AE0 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x208바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A80C0	CEditItemOnceLayout: 지우는 소멸자	vtable 1420C78 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A8070	CEditItemInGameLayout: 지우는 소멸자	vtable 1420AE0 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x208바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A80C0	CEditItemOnceLayout: 지우는 소멸자	vtable 1420C78 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A8110	CEditMenuButton: 지우는 소멸자	vtable 1414710 쓰기, 84DC80(공통 라디오 버튼 소멸 본체). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A8150	CEditMenuLayout: 지우는 소멸자	vtable 1414C68 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A81A0	CEditMenuyEntryNumLayout: 지우는 소멸자	vtable 14144D0 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A81F0	CEditNameDialog: 지우는 소멸자	vtable 140EA48 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x608바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A8240	CEditParamDialog: 지우는 소멸자	vtable 140EDA8 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A8290	CEditPersonDialog: 지우는 소멸자	vtable 140EBF8 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A82E0	CEditPersonalityMenuLayout: 지우는 소멸자	vtable 141E4B0 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A8330	CEditSlider: 지우는 소멸자	vtable 140E248 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A8380	CEditSliderMinus: 지우는 소멸자	vtable 140E248(CEditSlider) 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A83D0	CEditVoiceLayout: 지우는 소멸자	vtable 140E8B0 쓰기, 223B10(게임 자료 객체 소멸(CPersonData): 글(+0x198)과 배열(+0x1D0)을 풂) ← +0x190, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x380바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A8150	CEditMenuLayout: 지우는 소멸자	vtable 1414C68 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A81A0	CEditMenuyEntryNumLayout: 지우는 소멸자	vtable 14144D0 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A81F0	CEditNameDialog: 지우는 소멸자	vtable 140EA48 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x608바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A8240	CEditParamDialog: 지우는 소멸자	vtable 140EDA8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A8290	CEditPersonDialog: 지우는 소멸자	vtable 140EBF8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A82E0	CEditPersonalityMenuLayout: 지우는 소멸자	vtable 141E4B0 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A8330	CEditSlider: 지우는 소멸자	vtable 140E248 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A8380	CEditSliderMinus: 지우는 소멸자	vtable 140E248(CEditSlider) 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A83D0	CEditVoiceLayout: 지우는 소멸자	vtable 140E8B0 쓰기, 223B10(게임 자료 객체 소멸(CPersonData): 글(+0x198)과 배열(+0x1D0)을 풂) ← +0x190, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x380바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A8430	CEnvEnvLayout: 지우는 소멸자	5A1100(환경 설정 창 소멸자 본체: 배열 셋을 풂(CEnvEnvLayout)). p2의 비트 0이면 0x378바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A8470	CEnvBaseLayout: 지우는 소멸자	vtable 141B940 쓰기, 8678B0(보고 목록 칸 소멸자). 클래스 2개가 함께 씀(CEnvKeyConfigLayout). p2의 비트 0이면 0x320바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A84C0	CEnvSystemLayout: 지우는 소멸자	vtable 141B940(CEnvBaseLayout) 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x348바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A8470	CEnvBaseLayout: 지우는 소멸자	vtable 141B940 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). 클래스 2개가 함께 씀(CEnvKeyConfigLayout). p2의 비트 0이면 0x320바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A84C0	CEnvSystemLayout: 지우는 소멸자	vtable 141B940(CEnvBaseLayout) 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x348바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A8510	CEnvironmentState: 지우는 소멸자	vtable 141C8C8 쓰기, vtable 1345730(IGameState) 쓰기, +0x48의 콜백 비우기. p2의 비트 0이면 0x13A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A85A0	CEvenetEditContentsEditUI: 지우는 소멸자	vtable 1411970 쓰기, +0x7F8에 vtable 1411960(ptr_list<CEditEventRekishi>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x830바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A8620	CEvenetEditMakeMessageCreateManageUI: 지우는 소멸자	vtable 1423628 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1140바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A8670	CEvenetEditMakeMessageDeleteManageUI: 지우는 소멸자	vtable 14237B8 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1140바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A86C0	CEventCGLayout: 지우는 소멸자	vtable 1412AF8 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A85A0	CEvenetEditContentsEditUI: 지우는 소멸자	vtable 1411970 쓰기, +0x7F8에 vtable 1411960(ptr_list<CEditEventRekishi>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x830바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A8620	CEvenetEditMakeMessageCreateManageUI: 지우는 소멸자	vtable 1423628 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1140바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A8670	CEvenetEditMakeMessageDeleteManageUI: 지우는 소멸자	vtable 14237B8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1140바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A86C0	CEventCGLayout: 지우는 소멸자	vtable 1412AF8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A8710	CEventEditChangeEventListState: 지우는 소멸자	5A11E0(CEventEditChangeEventListState 소멸자). p2의 비트 0이면 0x4E0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A8750	CEventEditChangeLayout: 지우는 소멸자	vtable 1413E70 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x230바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A8750	CEventEditChangeLayout: 지우는 소멸자	vtable 1413E70 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x230바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A87A0	CEventEditCommandButton: 지우는 소멸자	vtable 1421A58 쓰기, 84DC80(공통 라디오 버튼 소멸 본체). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A87E0	CEventEditCommandButtonLayoutBase: 지우는 소멸자	vtable 1421C70 쓰기, 8678B0(보고 목록 칸 소멸자). 클래스 2개가 함께 씀(CEventEditCommandButtonLayout). p2의 비트 0이면 0x1B8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A8830	CEventEditCommandLayout: 지우는 소멸자	vtable 1421FB0 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1B8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A8880	CEventEditConditionListButton: 지우는 소멸자	vtable 1411B00 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A88D0	CEventEditConditionListDialog: 지우는 소멸자	vtable 1411FF8 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A87E0	CEventEditCommandButtonLayoutBase: 지우는 소멸자	vtable 1421C70 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). 클래스 2개가 함께 씀(CEventEditCommandButtonLayout). p2의 비트 0이면 0x1B8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A8830	CEventEditCommandLayout: 지우는 소멸자	vtable 1421FB0 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1B8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A8880	CEventEditConditionListButton: 지우는 소멸자	vtable 1411B00 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A88D0	CEventEditConditionListDialog: 지우는 소멸자	vtable 1411FF8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A8920	CEventEditConditionListLayout: 지우는 소멸자	5A1280(이벤트 조건 목록 창 소멸자 본체: 이벤트 자료 배열(0x70바이트 원소)과 목록들을). p2의 비트 0이면 0x3A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A8960	CContentsEditMessageButton: 지우는 소멸자	vtable 1410CA8 쓰기, 84DC80(공통 라디오 버튼 소멸 본체). 클래스 2개가 함께 씀(CEventEditContentsButton). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A89A0	CEventEditContentsCatalogLayout: 지우는 소멸자	vtable 1424400 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1D8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A89F0	CEventEditInputConditionButton: 지우는 소멸자	vtable 14121A0 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x268바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A8A40	CEventEditInputConditionLayout: 지우는 소멸자	vtable 1412360 쓰기, 9E00(list<int> 해제) ← +0x1F0, 9E00(list<int> 해제) ← +0x1E0, 9E00(list<int> 해제) ← +0x1D0, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x910바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A89A0	CEventEditContentsCatalogLayout: 지우는 소멸자	vtable 1424400 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1D8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A89F0	CEventEditInputConditionButton: 지우는 소멸자	vtable 14121A0 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x268바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A8A40	CEventEditInputConditionLayout: 지우는 소멸자	vtable 1412360 쓰기, 9E00(list<int> 해제) ← +0x1F0, 9E00(list<int> 해제) ← +0x1E0, 9E00(list<int> 해제) ← +0x1D0, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x910바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A8AC0	CEventEditMakeEventButton: 지우는 소멸자	vtable 1422198 쓰기, 84DC80(공통 라디오 버튼 소멸 본체). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A8B00	CEventEditMakeEventButtonLayoutBase: 지우는 소멸자	vtable 14223B0 쓰기, 8678B0(보고 목록 칸 소멸자). 클래스 2개가 함께 씀(CEventEditMakeEventButtonLayout). p2의 비트 0이면 0x1B8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A8B50	CEventEditMakeEventLayout: 지우는 소멸자	vtable 14226F8 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A8BA0	CEditMenuButtonLayoutBase: 지우는 소멸자	vtable 1414928 쓰기, 8678B0(보고 목록 칸 소멸자). 클래스 4개가 함께 씀(CEditMenuButtonLayout, CEditPersonalityMenuButtonLayout 등). p2의 비트 0이면 0x1B8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A8BF0	CEventEditMakeMessageLayout: 지우는 소멸자	vtable 1422A40 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A8C40	CListBody: 지우는 소멸자	vtable 13E86C0(CCmnCtrlListBase) 쓰기, 9E00(list<int> 해제) ← +0x140, 9E00(list<int> 해제) ← +0x130, 8678B0(보고 목록 칸 소멸자). 클래스 4개가 함께 씀(CEventEditConfigListBody, CEventEditKeyPersonListBody 등). p2의 비트 0이면 0x1B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A8CA0	CEventEditSetConfigAndResultLayout: 지우는 소멸자	vtable 1412968 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x398바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A8B00	CEventEditMakeEventButtonLayoutBase: 지우는 소멸자	vtable 14223B0 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). 클래스 2개가 함께 씀(CEventEditMakeEventButtonLayout). p2의 비트 0이면 0x1B8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A8B50	CEventEditMakeEventLayout: 지우는 소멸자	vtable 14226F8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A8BA0	CEditMenuButtonLayoutBase: 지우는 소멸자	vtable 1414928 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). 클래스 4개가 함께 씀(CEditMenuButtonLayout, CEditPersonalityMenuButtonLayout 등). p2의 비트 0이면 0x1B8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A8BF0	CEventEditMakeMessageLayout: 지우는 소멸자	vtable 1422A40 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A8C40	CListBody: 지우는 소멸자	vtable 13E86C0(CCmnCtrlListBase) 쓰기, 9E00(list<int> 해제) ← +0x140, 9E00(list<int> 해제) ← +0x130, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). 클래스 4개가 함께 씀(CEventEditConfigListBody, CEventEditKeyPersonListBody 등). p2의 비트 0이면 0x1B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A8CA0	CEventEditSetConfigAndResultLayout: 지우는 소멸자	vtable 1412968 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x398바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A8CF0	CEventEditStillSelectState: 지우는 소멸자	5A1370(상태 객체 소멸(CEventEditStillSelectState): 16바이트 원소 벡터를 돌려주기). p2의 비트 0이면 0x4C0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A8D30	CEventEditSummaryLayout: 지우는 소멸자	vtable 14142A8 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x6D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A8D30	CEventEditSummaryLayout: 지우는 소멸자	vtable 14142A8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x6D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A8D80	CForceShuffleState: 지우는 소멸자	vtable 1345730(IGameState) 쓰기, +0x48의 콜백 비우기. p2의 비트 0이면 0x2B4B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A8DF0	CHistoryItemAbilityLayout: 지우는 소멸자	vtable 1420190 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A8E40	CHistoryItemEntryBtnOffsetLayout: 지우는 소멸자	vtable 14210F0 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x188바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A8E90	CHistoryItemEntryNumOffsetLayout: 지우는 소멸자	vtable 1420F58 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A8EE0	CHistoryItemKindLayout: 지우는 소멸자	vtable 141FF80 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x220바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A8F30	CHistoryItemMenuLayout: 지우는 소멸자	vtable 1421288 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A8DF0	CHistoryItemAbilityLayout: 지우는 소멸자	vtable 1420190 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A8E40	CHistoryItemEntryBtnOffsetLayout: 지우는 소멸자	vtable 14210F0 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x188바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A8E90	CHistoryItemEntryNumOffsetLayout: 지우는 소멸자	vtable 1420F58 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A8EE0	CHistoryItemKindLayout: 지우는 소멸자	vtable 141FF80 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x220바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A8F30	CHistoryItemMenuLayout: 지우는 소멸자	vtable 1421288 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A8F80	CHistoryItemReflectSelectList: 지우는 소멸자	+0x300에 vtable 134F6C8(ptr_list<CItemData>) 쓰기, 1BFFF0(헥스 목록 해제), 9E00(list<int> 해제) ← +0x2F0, 47E2D0(CDataSelectDlgBase<CItemData>: 고르기 창 소멸자). p2의 비트 0이면 0x310바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A8FF0	CHistoryItemSpecialLayout: 지우는 소멸자	vtable 14203A0 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A9040	CHistoryPersonEntryBtnOffsetLayout: 지우는 소멸자	vtable 141CD38 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x188바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A9090	CHistoryPersonEntryNumOffsetLayout: 지우는 소멸자	vtable 141CBA0 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A90E0	CHistoryPersonMenuLayout: 지우는 소멸자	vtable 141CED0 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A8FF0	CHistoryItemSpecialLayout: 지우는 소멸자	vtable 14203A0 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A9040	CHistoryPersonEntryBtnOffsetLayout: 지우는 소멸자	vtable 141CD38 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x188바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A9090	CHistoryPersonEntryNumOffsetLayout: 지우는 소멸자	vtable 141CBA0 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A90E0	CHistoryPersonMenuLayout: 지우는 소멸자	vtable 141CED0 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A9130	CHistoryPersonReflectSelectList: 지우는 소멸자	+0x300에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 9E00(list<int> 해제) ← +0x2F0, 2530B0(선택 창 소멸(무장)). p2의 비트 0이면 0x310바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A91A0	CInitialManageBtnOffsetLayoutBase: 지우는 소멸자	vtable 141D8B8 쓰기, 8678B0(보고 목록 칸 소멸자). 클래스 3개가 함께 씀(CNewPersonManageBtnOffsetLayout, CNewItemManageBtnOffsetLayout). p2의 비트 0이면 0x1C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A91A0	CInitialManageBtnOffsetLayoutBase: 지우는 소멸자	vtable 141D8B8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). 클래스 3개가 함께 씀(CNewPersonManageBtnOffsetLayout, CNewItemManageBtnOffsetLayout). p2의 비트 0이면 0x1C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A91F0	CListButton: 지우는 소멸자	vtable 1412588 쓰기, 84DC80(공통 라디오 버튼 소멸 본체). 클래스 4개가 함께 씀(CEventEditConfigButton, CEventEditKeyPersonButton 등). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A9230	CMessageButton: 지우는 소멸자	vtable 1423078 쓰기, 84DC80(공통 라디오 버튼 소멸 본체). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A9270	CMessageDeleteButton: 지우는 소멸자	vtable 1422E68 쓰기, 84DC80(공통 라디오 버튼 소멸 본체). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A92B0	CMessageEditLayout: 지우는 소멸자	vtable 1423948 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x580바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A9300	CNewForceColorLayout: 지우는 소멸자	vtable 140D4C8 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x180바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A9350	CNewForcePartsLayout: 지우는 소멸자	vtable 140D658 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A93A0	CNewItemEntryBtnOffsetLayout: 지우는 소멸자	vtable 1421690 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A93F0	CNewItemEntryNumOffsetLayout: 지우는 소멸자	vtable 14214F8 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A9440	CNewItemManageDlg: 지우는 소멸자	칸 1개를 처음 값으로, vtable 141D710(CNewPersonManageDlg) 쓰기, 칸 2개를 처음 값으로, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A92B0	CMessageEditLayout: 지우는 소멸자	vtable 1423948 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x580바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A9300	CNewForceColorLayout: 지우는 소멸자	vtable 140D4C8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x180바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A9350	CNewForcePartsLayout: 지우는 소멸자	vtable 140D658 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A93A0	CNewItemEntryBtnOffsetLayout: 지우는 소멸자	vtable 1421690 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A93F0	CNewItemEntryNumOffsetLayout: 지우는 소멸자	vtable 14214F8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A9440	CNewItemManageDlg: 지우는 소멸자	칸 1개를 처음 값으로, vtable 141D710(CNewPersonManageDlg) 쓰기, 칸 2개를 처음 값으로, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A94B0	CNewItemManageState: 지우는 소멸자	5A1430(CNewItemManageState 소멸자). p2의 비트 0이면 0x4A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A94F0	CNewItemMenuLayout: 지우는 소멸자	vtable 1421828 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A9540	CNewPersonEntryBtnOffsetLayout: 지우는 소멸자	vtable 141D3B8 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1C0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A9590	CNewPersonEntryLayout: 지우는 소멸자	vtable 141D550 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A95E0	CNewPersonEntryNumOffsetLayout: 지우는 소멸자	vtable 141D220 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A9630	CNewPersonManageDlg: 지우는 소멸자	칸 1개를 처음 값으로, vtable 141D710 쓰기, 칸 2개를 처음 값으로, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A96A0	CNewPersonManageInfoOffsetLayout: 지우는 소멸자	vtable 141DC18 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A94F0	CNewItemMenuLayout: 지우는 소멸자	vtable 1421828 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A9540	CNewPersonEntryBtnOffsetLayout: 지우는 소멸자	vtable 141D3B8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1C0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A9590	CNewPersonEntryLayout: 지우는 소멸자	vtable 141D550 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A95E0	CNewPersonEntryNumOffsetLayout: 지우는 소멸자	vtable 141D220 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A9630	CNewPersonManageDlg: 지우는 소멸자	칸 1개를 처음 값으로, vtable 141D710 쓰기, 칸 2개를 처음 값으로, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A96A0	CNewPersonManageInfoOffsetLayout: 지우는 소멸자	vtable 141DC18 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A96F0	CNewPersonPutState: 지우는 소멸자	5A14B0(CNewPersonPutState 소멸자). p2의 비트 0이면 0x4D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A9770	CScenarioNameOffsetLayout: 지우는 소멸자	vtable 141DDB0 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A97C0	CSelectMusicList: 지우는 소멸자	+0x1B8에 vtable 1410298(ptr_list<SMusicListData<CSelectMusicList>>) 쓰기, 1BFFF0(헥스 목록 해제), vtable 13E86C0(CCmnCtrlListBase) 쓰기, 9E00(list<int> 해제) ← +0x140, 9E00(list<int> 해제) ← +0x130, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A9840	CSelectSEList: 지우는 소멸자	+0x1B8에 vtable 1410860(ptr_list<SSEListData<CSelectSEList>>) 쓰기, 1BFFF0(헥스 목록 해제), vtable 13E86C0(CCmnCtrlListBase) 쓰기, 9E00(list<int> 해제) ← +0x140, 9E00(list<int> 해제) ← +0x130, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A98C0	CSetUpBaseLayout: 지우는 소멸자	vtable 141E658 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1C0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A9770	CScenarioNameOffsetLayout: 지우는 소멸자	vtable 141DDB0 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A97C0	CSelectMusicList: 지우는 소멸자	+0x1B8에 vtable 1410298(ptr_list<SMusicListData<CSelectMusicList>>) 쓰기, 1BFFF0(헥스 목록 해제), vtable 13E86C0(CCmnCtrlListBase) 쓰기, 9E00(list<int> 해제) ← +0x140, 9E00(list<int> 해제) ← +0x130, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A9840	CSelectSEList: 지우는 소멸자	+0x1B8에 vtable 1410860(ptr_list<SSEListData<CSelectSEList>>) 쓰기, 1BFFF0(헥스 목록 해제), vtable 13E86C0(CCmnCtrlListBase) 쓰기, 9E00(list<int> 해제) ← +0x140, 9E00(list<int> 해제) ← +0x130, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A98C0	CSetUpBaseLayout: 지우는 소멸자	vtable 141E658 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1C0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A9910	CSetUpLayoutButtons: 지우는 소멸자	867C20(레이아웃 컨트롤 소멸). p2의 비트 0이면 0x1F8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A9950	CSetUpScenarioSeniorLayout: 지우는 소멸자	vtable 141EF18 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1FB0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A99B0	CEventEditConditionListBody: 지우는 소멸자	vtable 13E86C0(CCmnCtrlListBase) 쓰기, 9E00(list<int> 해제) ← +0x140, 9E00(list<int> 해제) ← +0x130, 8678B0(보고 목록 칸 소멸자). 클래스 2개가 함께 씀(CSetUpScenarioSeniorList). p2의 비트 0이면 0x1C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A9A10	CSetUpScenarioSeniorRenameLayout: 지우는 소멸자	vtable 141F0B8 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x5A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A9A60	CSetUpScenarioSeniorRowOffset: 지우는 소멸자	vtable 141ED88 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x290바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A9950	CSetUpScenarioSeniorLayout: 지우는 소멸자	vtable 141EF18 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1FB0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A99B0	CEventEditConditionListBody: 지우는 소멸자	vtable 13E86C0(CCmnCtrlListBase) 쓰기, 9E00(list<int> 해제) ← +0x140, 9E00(list<int> 해제) ← +0x130, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). 클래스 2개가 함께 씀(CSetUpScenarioSeniorList). p2의 비트 0이면 0x1C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A9A10	CSetUpScenarioSeniorRenameLayout: 지우는 소멸자	vtable 141F0B8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x5A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A9A60	CSetUpScenarioSeniorRowOffset: 지우는 소멸자	vtable 141ED88 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x290바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A9AB0	CCCScoreDetailState: 지우는 소멸자	vtable 1345730(IGameState) 쓰기, +0x48의 콜백 비우기. 클래스 4개가 함께 씀(CAddAllMapLayoutState, CSetUpScenarioSeniorState 등). p2의 비트 0이면 0x4A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A9B20	CSetUpScenarioState: 지우는 소멸자	vtable 141EAB0 쓰기, vtable 1345730(IGameState) 쓰기, +0x48의 콜백 비우기. p2의 비트 0이면 0xB90바이트를 풀에 돌려줌	기반	코드	판독:12-23
-5A9BA0	CSetUpSystemLayout: 지우는 소멸자	vtable 141E658(CSetUpBaseLayout) 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+5A9BA0	CSetUpSystemLayout: 지우는 소멸자	vtable 141E658(CSetUpBaseLayout) 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A9BF0	CTabTableCtrlList: 지우는 소멸자	5A1540(탭 목록 컨트롤 소멸(CTabTableCtrlList)). 클래스 2개가 함께 씀(CEventEditStillSelectList). p2의 비트 0이면 0x1F8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 5A9C70	수 둘과 글 하나를 가진 자료 삭제 소멸(0x28바이트)	p2의 비트 1이 켜졌을 때만 메모리를 돌려줌	기반	코드	판독:12-22
 5A9CF0	CDataSelectDlgBase<SResolutionDispInfo>: 보이기	위쪽 제목 줄과 딸린 부품을 보이고, 도움 창(+0x2D0)을 새로 만들어 목록과 단추를 잇고 신호 3000에 콜백을 닮. 설정 +0x94가 있거나 지도에서 고르던 중이면 639690, 아니면 도움 창의 등장 연출을 부름	화면	코드	판독:12-23
@@ -13124,8 +13124,8 @@ FFFF0	KIDS 형 등록: 스크립트 함수 kids::placeable::asdk::InAppPurchaseP
 66ACE0	기록 목록 컨트롤 소멸	버튼 초기화, 기록 자료와 목록들을 풀고 바탕을 소멸함	화면	코드	판독:12-22
 66ADD0	ptr_list<CLogData>: 지우는 소멸자	vtable 1430210 쓰기, 1BFFF0(헥스 목록 해제). p2의 비트 0이면 0x10바이트를 풀에 돌려줌	기반	코드	판독:12-23
 66AEF0	CLogCtrlList: 지우는 소멸자	66ACE0(기록 목록 컨트롤 소멸). p2의 비트 0이면 0x300바이트를 풀에 돌려줌	기반	코드	판독:12-23
-66AFF0	CNowLoadingLayout: 지우는 소멸자	vtable 1430B80 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
-66B040	CNowSavingLayout: 지우는 소멸자	vtable 1430D10 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
+66AFF0	CNowLoadingLayout: 지우는 소멸자	vtable 1430B80 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
+66B040	CNowSavingLayout: 지우는 소멸자	vtable 1430D10 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
 66B090	CTreatPrisonerLayout: 지우는 소멸자	vtable 14160B0(CInfoDetailDlgBase<CPersonData>) 쓰기, 2530B0(선택 창 소멸(무장)). p2의 비트 0이면 0x3C0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 66B0D0	CTreatPrisonerState: 지우는 소멸자	vtable 1430F00 쓰기, +0x4D0에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), A210(함수 묶음을 가진 객체 소멸(vtable 1345730)). p2의 비트 0이면 0x4E0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 66B150	CMainLogLayout: 바탕 처리 뒤 딸린 컨트롤 둘(+0x1D0, +0x1D8)의 가상 함수 +0x38 부르기	바탕은 869210. 가상 함수 +0x38은 보이기, +0x40은 가리기. 없는 것은 건너뜀	화면	코드	판독:12-23
@@ -13199,7 +13199,7 @@ FFFF0	KIDS 형 등록: 스크립트 함수 kids::placeable::asdk::InAppPurchaseP
 6745F0	CInfoListDlgBase<CCityData>: 지우는 소멸자	vtable 14337C0 쓰기, 43ABB0(CDataSelectDlgBase<CCityData>: 고르기 창 소멸자). p2의 비트 0이면 0x2F8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 674630	CInfoListDlgBase<CForceData>: 지우는 소멸자	vtable 1433560 쓰기, 47E090(CDataSelectDlgBase<CForceData>: 고르기 창 소멸자). p2의 비트 0이면 0x2F8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 674670	ptr_list<CFreeShapeRectangle>: 지우는 소멸자	vtable 14324F0 쓰기, 1BFFF0(헥스 목록 해제). p2의 비트 0이면 0x10바이트를 풀에 돌려줌	기반	코드	판독:12-23
-674940	CReportStrategistLayout: 지우는 소멸자	vtable 1432158 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x188바이트를 풀에 돌려줌	기반	코드	판독:12-23
+674940	CReportStrategistLayout: 지우는 소멸자	vtable 1432158 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x188바이트를 풀에 돌려줌	기반	코드	판독:12-23
 675160	선 그래프: 보이기(CLineGraph)	딸린 컨트롤 목록(+0x160)도 모두 보임	화면	코드	판독:12-22
 6751D0	턴 행동 보고 창: 보이기. 일곱 줄의 부품 세 갈래와 단추, 대화창 둘을 모두 보이기(CReportActionDlg)	대화창 둘째는 두 값(+0x16288, +0x1628C)이 0일 때만 띄움	화면	코드	판독:12-22
 6752D0	보고 풍선: 자신과 안쪽 부품 넷 보이기	+0x90의 넷에 가상 함수 +0x38을 부름	화면	코드	판독:12-22
@@ -13880,122 +13880,122 @@ FFFF0	KIDS 형 등록: 스크립트 함수 kids::placeable::asdk::InAppPurchaseP
 6B3320	ptr_list<S_AUNIT_MAKE_PARAM>: 지우는 소멸자	vtable 1440EA0 쓰기, 1BFFF0(헥스 목록 해제). p2의 비트 0이면 0x10바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B3370	ptr_list<CCampaignData>: 지우는 소멸자	vtable 143EFB8 쓰기, 1BFFF0(헥스 목록 해제). p2의 비트 0이면 0x10바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B33C0	ptr_list<CEpisodeData>: 지우는 소멸자	vtable 143EFC8 쓰기, 1BFFF0(헥스 목록 해제). p2의 비트 0이면 0x10바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B3410	CBalloonOffset7: 지우는 소멸자	vtable 1446580 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B3460	CBalloonOffset8: 지우는 소멸자	vtable 1446718 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B34B0	CBalloonOffset9: 지우는 소멸자	vtable 14468B0 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1B8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B3500	CCStrategyPrepareArmySelectButtonFocusAnimeLayout: 지우는 소멸자	vtable 1447D30 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B3410	CBalloonOffset7: 지우는 소멸자	vtable 1446580 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B3460	CBalloonOffset8: 지우는 소멸자	vtable 1446718 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B34B0	CBalloonOffset9: 지우는 소멸자	vtable 14468B0 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1B8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B3500	CCStrategyPrepareArmySelectButtonFocusAnimeLayout: 지우는 소멸자	vtable 1447D30 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B3550	CCityButtonTreeMenu: 지우는 소멸자	vtable 143F7C8 쓰기, 84DD60(단추 트리 메뉴 소멸). p2의 비트 0이면 0x608바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B3590	CCityButtonTreeMenuLayout: 지우는 소멸자	vtable 143F638 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x180바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B3590	CCityButtonTreeMenuLayout: 지우는 소멸자	vtable 143F638 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x180바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B35E0	CDestinyRandomBonusState: 지우는 소멸자	vtable 144B678 쓰기, A210(함수 묶음을 가진 객체 소멸(vtable 1345730)). p2의 비트 0이면 0x4D8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B3620	CDiscoveryItemDialog: 지우는 소멸자	vtable 144A0B8 쓰기, 8678B0(보고 목록 칸 소멸자). 클래스 2개가 함께 씀(CCaravanItemDialog). p2의 비트 0이면 0x188바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B3670	CDoctrineLvUpLayout: 지우는 소멸자	vtable 14435E0 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B36C0	CFirstProposalDlg: 지우는 소멸자	vtable 1448BB0 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1D8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B3710	CFirstProposalRowLayout: 지우는 소멸자	vtable 1448A20 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B3620	CDiscoveryItemDialog: 지우는 소멸자	vtable 144A0B8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). 클래스 2개가 함께 씀(CCaravanItemDialog). p2의 비트 0이면 0x188바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B3670	CDoctrineLvUpLayout: 지우는 소멸자	vtable 14435E0 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B36C0	CFirstProposalDlg: 지우는 소멸자	vtable 1448BB0 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1D8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B3710	CFirstProposalRowLayout: 지우는 소멸자	vtable 1448A20 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B3760	CFocusLayoutController: 지우는 소멸자	6AB640(초점 레이아웃 조절 객체 소멸(CFocusLayoutController)). p2의 비트 0이면 0x60바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B37A0	CGovernmentPolicyBalloon: 지우는 소멸자	vtable 1446A48 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B3840	COfficerProposalDlg: 지우는 소멸자	vtable 1448EE8 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x208바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B3890	COfficerProposalResultDlg: 지우는 소멸자	vtable 1449220 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x180바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B38E0	COfficerProposalResultRowLayout: 지우는 소멸자	vtable 1449090 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B3930	COfficerProposalRowLayout: 지우는 소멸자	vtable 1448D58 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B37A0	CGovernmentPolicyBalloon: 지우는 소멸자	vtable 1446A48 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B3840	COfficerProposalDlg: 지우는 소멸자	vtable 1448EE8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x208바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B3890	COfficerProposalResultDlg: 지우는 소멸자	vtable 1449220 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x180바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B38E0	COfficerProposalResultRowLayout: 지우는 소멸자	vtable 1449090 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B3930	COfficerProposalRowLayout: 지우는 소멸자	vtable 1448D58 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B3980	CPersonSelectDlg: 지우는 소멸자	vtable 143F228 쓰기, 2530B0(선택 창 소멸(무장)). p2의 비트 0이면 0x2F0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B39C0	CPoemEventInfoLayout: 지우는 소멸자	vtable 144B980 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B39C0	CPoemEventInfoLayout: 지우는 소멸자	vtable 144B980 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B3A10	CPoemEventState: 지우는 소멸자	vtable 144BB10 쓰기, A210(함수 묶음을 가진 객체 소멸(vtable 1345730)). p2의 비트 0이면 0x528바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B3A50	CProposalAdoptState: 지우는 소멸자	vtable 14494F0 쓰기, +0x768의 콜백 비우기, A210(함수 묶음을 가진 객체 소멸(vtable 1345730)). p2의 비트 0이면 0x780바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B3AC0	CSearchDiscoveryState: 지우는 소멸자	vtable 144A270 쓰기, A210(함수 묶음을 가진 객체 소멸(vtable 1345730)). p2의 비트 0이면 0x510바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B3B00	CSelectGovernmentSlotDlg: 지우는 소멸자	vtable 1445768 쓰기, 2530B0(선택 창 소멸(무장)). p2의 비트 0이면 0x308바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B3B40	CSelectGovernmentSlotState: 지우는 소멸자	vtable 14459C8(CDialogGameStateBase<CSelectGovernmentSlotDlg>) 쓰기, 253450(자료 선택창 설정 해제(B)) ← +0x478, vtable 1345730(IGameState) 쓰기, +0x48의 콜백 비우기. p2의 비트 0이면 0x890바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B3BC0	CStrategyAdviceState: 지우는 소멸자	vtable 143EFD8 쓰기, +0x4B8에 vtable 1430210(ptr_list<CLogData>) 쓰기, 1BFFF0(헥스 목록 해제), A210(함수 묶음을 가진 객체 소멸(vtable 1345730)). p2의 비트 0이면 0x4C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B3C30	CStrategyButtonSelect4Dlg: 지우는 소멸자	vtable 1442E70 쓰기, 8678B0(보고 목록 칸 소멸자). 클래스 2개가 함께 씀(CStrategyAmountSelectDlg). p2의 비트 0이면 0x1E8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B3C80	CStrategyAreaDomesticDevStatLayout: 지우는 소멸자	vtable 1441908 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x180바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B3C30	CStrategyButtonSelect4Dlg: 지우는 소멸자	vtable 1442E70 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). 클래스 2개가 함께 씀(CStrategyAmountSelectDlg). p2의 비트 0이면 0x1E8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B3C80	CStrategyAreaDomesticDevStatLayout: 지우는 소멸자	vtable 1441908 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x180바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B3CD0	CStrategyAreaDomesticState: 지우는 소멸자	6AB6B0(지역 내정 상태 소멸(CStrategyAreaDomesticState)). p2의 비트 0이면 0x5C0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B3D10	CStrategyAreaHexState: 지우는 소멸자	6AB770(CStrategyAreaHexState 소멸자). p2의 비트 0이면 0x4B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B3D50	CStrategyAutoSearchState: 지우는 소멸자	6AB800(CStrategyAutoSearchState 소멸자). p2의 비트 0이면 0x4D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B3D90	CStrategyBanishState: 지우는 소멸자	6AB880(CStrategyBanishState 소멸자). p2의 비트 0이면 0x498바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B3DD0	CStrategyButtonSelect3Dlg: 지우는 소멸자	vtable 1443028 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1E8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B3E20	CStrategyCallLayout: 지우는 소멸자	vtable 143FB10 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B3DD0	CStrategyButtonSelect3Dlg: 지우는 소멸자	vtable 1443028 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1E8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B3E20	CStrategyCallLayout: 지우는 소멸자	vtable 143FB10 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B3E70	CStrategyCallState: 지우는 소멸자	6AB8F0(CStrategyCallState 소멸자). p2의 비트 0이면 0x490바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B3EB0	CStrategyCampaignBar: 지우는 소멸자	8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x208바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B3EB0	CStrategyCampaignBar: 지우는 소멸자	8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x208바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B3F00	CStrategyCampaignDistrictSelectState: 지우는 소멸자	6AB960(상태 객체 소멸(CStrategyCampaignDistrictSelectState): 목록 셋을 풀기). p2의 비트 0이면 0x4D8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B3F40	CStrategyCampaignFootholdSelectState: 지우는 소멸자	6AB9F0(출진 거점 고르기 상태: 소멸자 본체(배열 셋과 거점 목록 넷을 풂)). p2의 비트 0이면 0x530바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B3F80	CStrategyCampaignState: 지우는 소멸자	6ABB30(CStrategyCampaignState 소멸자). p2의 비트 0이면 0x4D8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B3FC0	CStrategyCampaignStateSelectState: 지우는 소멸자	6ABBB0(CStrategyCampaignStateSelectState 소멸자). p2의 비트 0이면 0x4E0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B4000	CStrategyCityDomesticState: 지우는 소멸자	6ABC40(도시 내정 상태 소멸(CStrategyCityDomesticState)). p2의 비트 0이면 0x518바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B4040	CStrategyCreditGiveLayout: 지우는 소멸자	vtable 144AFC0 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1C0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B4040	CStrategyCreditGiveLayout: 지우는 소멸자	vtable 144AFC0 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1C0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B4090	CStrategyCreditGiveState: 지우는 소멸자	6ABCC0(CStrategyCreditGiveState 소멸자). p2의 비트 0이면 0x490바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B40D0	CStrategyCreditRankupLayout: 지우는 소멸자	6ABD30(작위 승진 창 소멸(CStrategyCreditRankupLayout)). p2의 비트 0이면 0x208바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B4110	CStrategyCreditRankupState: 지우는 소멸자	vtable 144ACF8 쓰기, +0x4B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), A210(함수 묶음을 가진 객체 소멸(vtable 1345730)). p2의 비트 0이면 0x4D8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B4180	CStrategyDiplomacyAllianceLayout: 지우는 소멸자	vtable 1441BF0(CStrategyDiplomacyLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x230바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B4200	CStrategyDiplomacyGoodwillLayout: 지우는 소멸자	vtable 1441BF0(CStrategyDiplomacyLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x230바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B4280	CStrategyDiplomacyLayout: 지우는 소멸자	vtable 1441BF0 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x230바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B4300	CStrategyDiplomacyPrisonerLayout: 지우는 소멸자	vtable 1441BF0(CStrategyDiplomacyLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x240바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B4380	CStrategyDiplomacyRequestLayout: 지우는 소멸자	vtable 1441BF0(CStrategyDiplomacyLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x230바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B4180	CStrategyDiplomacyAllianceLayout: 지우는 소멸자	vtable 1441BF0(CStrategyDiplomacyLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x230바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B4200	CStrategyDiplomacyGoodwillLayout: 지우는 소멸자	vtable 1441BF0(CStrategyDiplomacyLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x230바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B4280	CStrategyDiplomacyLayout: 지우는 소멸자	vtable 1441BF0 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x230바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B4300	CStrategyDiplomacyPrisonerLayout: 지우는 소멸자	vtable 1441BF0(CStrategyDiplomacyLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x240바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B4380	CStrategyDiplomacyRequestLayout: 지우는 소멸자	vtable 1441BF0(CStrategyDiplomacyLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x230바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B4400	CStrategyDiplomacyState: 지우는 소멸자	6ABDC0(외교 상태 소멸(CStrategyDiplomacyState): 트리 하나를 풀기). p2의 비트 0이면 0x4A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B4440	CStrategyDiplomacySurrenderLayout: 지우는 소멸자	vtable 1441BF0(CStrategyDiplomacyLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x230바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B44C0	CStrategyDiplomacyTradeLayout: 지우는 소멸자	vtable 1441BF0(CStrategyDiplomacyLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x230바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B4440	CStrategyDiplomacySurrenderLayout: 지우는 소멸자	vtable 1441BF0(CStrategyDiplomacyLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x230바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B44C0	CStrategyDiplomacyTradeLayout: 지우는 소멸자	vtable 1441BF0(CStrategyDiplomacyLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x230바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B4540	CStrategyDoctrinePanelLayout: 지우는 소멸자	6ABE40(교리 판 화면 소멸(vtable 144B790)). p2의 비트 0이면 0x258바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B4580	CStrategyDomesticLayout: 지우는 소멸자	vtable 14416F8 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x188바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B4580	CStrategyDomesticLayout: 지우는 소멸자	vtable 14416F8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x188바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B45D0	CStrategyDomesticState: 지우는 소멸자	6ABEC0(내정 상태 소멸(CStrategyDomesticState)). p2의 비트 0이면 0x518바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B4610	CStrategyEditDistrictSelectDistrictButtonMenu: 지우는 소멸자	84DCE0(펼침 메뉴 컨트롤 소멸). p2의 비트 0이면 0x168바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B4650	CStrategyEditDistrictSelectDistrictState: 지우는 소멸자	6ABF60(CStrategyEditDistrictSelectDistrictState 소멸자). p2의 비트 0이면 0x4A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B4690	CStrategyEditDistrictState: 지우는 소멸자	6ABFE0(CStrategyEditDistrictState 소멸자). p2의 비트 0이면 0x5F0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B46D0	CStrategyEmployLayout: 지우는 소멸자	vtable 1443ED0 쓰기, +0x190에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1F0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B46D0	CStrategyEmployLayout: 지우는 소멸자	vtable 1443ED0 쓰기, +0x190에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1F0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B4750	CStrategyEmployState: 지우는 소멸자	6AC060(CStrategyEmployState 소멸자). p2의 비트 0이면 0x490바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B4790	CStrategyEmployTalkState: 지우는 소멸자	vtable 1444080 쓰기, A210(함수 묶음을 가진 객체 소멸(vtable 1345730)). p2의 비트 0이면 0x4D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B47D0	CStrategyEnemyArmyUnitHexState: 지우는 소멸자	6AC0E0(CStrategyEnemyArmyUnitHexState 소멸자). p2의 비트 0이면 0x4C0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B4810	CStrategyEnemyCityHexState: 지우는 소멸자	6AC170(적 도시 칸 메뉴 상태 소멸(CStrategyEnemyCityHexState): 벡터 둘(8바이트). p2의 비트 0이면 0x4C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B4850	CStrategyEnemyGateHexState: 지우는 소멸자	6AC240(CStrategyEnemyGateHexState 소멸자). p2의 비트 0이면 0x4C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B4890	CStrategyGovernmentBaseLayout: 지우는 소멸자	vtable 1445B40 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1E0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B48E0	CStrategyGovernmentDoctrineLayout: 지우는 소멸자	vtable 14463E8 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B4930	CStrategyGovernmentDoctrineSmallLayout: 지우는 소멸자	vtable 1446D78 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x180바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B4980	CStrategyGovernmentLayout: 지우는 소멸자	vtable 1446F10 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B49D0	CStrategyGovernmentLineButton: 지우는 소멸자	vtable 1446BE0 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x180바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B4A20	CStrategyGovernmentLineLayout: 지우는 소멸자	vtable 1445CD0 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1C0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B4890	CStrategyGovernmentBaseLayout: 지우는 소멸자	vtable 1445B40 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1E0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B48E0	CStrategyGovernmentDoctrineLayout: 지우는 소멸자	vtable 14463E8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B4930	CStrategyGovernmentDoctrineSmallLayout: 지우는 소멸자	vtable 1446D78 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x180바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B4980	CStrategyGovernmentLayout: 지우는 소멸자	vtable 1446F10 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B49D0	CStrategyGovernmentLineButton: 지우는 소멸자	vtable 1446BE0 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x180바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B4A20	CStrategyGovernmentLineLayout: 지우는 소멸자	vtable 1445CD0 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1C0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B4A70	CStrategyGovernmentPolicyLayout: 지우는 소멸자	vtable 14461D0 쓰기, 84DC80(공통 라디오 버튼 소멸 본체). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B4AB0	CStrategyGovernmentSlotButton: 지우는 소멸자	vtable 1445F10 쓰기, 84DC80(공통 라디오 버튼 소멸 본체). p2의 비트 0이면 0x1B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B4AF0	CStrategyGovernmentState: 지우는 소멸자	6AC310(시정 상태 소멸(CStrategyGovernmentState)). p2의 비트 0이면 0x4A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B4B30	CStrategyHireLayout: 지우는 소멸자	vtable 144BC40 쓰기, +0x1C8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1D8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B4B30	CStrategyHireLayout: 지우는 소멸자	vtable 144BC40 쓰기, +0x1C8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1D8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B4BB0	CStrategyHireState: 지우는 소멸자	6AC3B0(CStrategyHireState 소멸자). p2의 비트 0이면 0x4A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B4BF0	CStrategyItemLayout: 지우는 소멸자	vtable 14472E8 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1E0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B4C40	CStrategyLearnLayout: 지우는 소멸자	vtable 1447590 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1E8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B4BF0	CStrategyItemLayout: 지우는 소멸자	vtable 14472E8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1E0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B4C40	CStrategyLearnLayout: 지우는 소멸자	vtable 1447590 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1E8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B4C90	CStrategyLearnState: 지우는 소멸자	6AC420(CStrategyLearnState 소멸자). p2의 비트 0이면 0x4C0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B4CD0	CStrategyMediationLayout: 지우는 소멸자	vtable 144AB38 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1E8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B4CD0	CStrategyMediationLayout: 지우는 소멸자	vtable 144AB38 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1E8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B4D20	CStrategyMediationState: 지우는 소멸자	vtable 144AAB8 쓰기, A210(함수 묶음을 가진 객체 소멸(vtable 1345730)). p2의 비트 0이면 0x4D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B4D60	CStrategyMerchantLayout: 지우는 소멸자	vtable 14477D8 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1D8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B4D60	CStrategyMerchantLayout: 지우는 소멸자	vtable 14477D8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1D8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B4DB0	CStrategyMerchantState: 지우는 소멸자	6AC4A0(CStrategyMerchantState 소멸자). p2의 비트 0이면 0x498바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B4DF0	CStrategyMoveLayout: 지우는 소멸자	vtable 1444230 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B4DF0	CStrategyMoveLayout: 지우는 소멸자	vtable 1444230 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B4E40	CStrategyMoveState: 지우는 소멸자	6AC510(CStrategyMoveState 소멸자). p2의 비트 0이면 0x4A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B4E80	CStrategyNewDistrictSelectCityDlg: 지우는 소멸자	43ABB0(CDataSelectDlgBase<CCityData>: 고르기 창 소멸자). p2의 비트 0이면 0x308바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B4EC0	CDistrictFootholdBtnBase: 지우는 소멸자	8678B0(보고 목록 칸 소멸자). 클래스 2개가 함께 씀(CStrategyNewDistrictSelectCityLayout). p2의 비트 0이면 0x1A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B4EC0	CDistrictFootholdBtnBase: 지우는 소멸자	8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). 클래스 2개가 함께 씀(CStrategyNewDistrictSelectCityLayout). p2의 비트 0이면 0x1A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B4F10	CStrategyNewDistrictSelectCityState: 지우는 소멸자	6AC580(새 군단 고르기 상태 소멸(CStrategyNewDistrictSelectCityState)). p2의 비트 0이면 0x5D8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B4F50	CStrategyNewDistrictSelectGovernorState: 지우는 소멸자	6AC620(CStrategyNewDistrictSelectGovernorState 소멸자). p2의 비트 0이면 0x4A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B4F90	CSelectMusicLayout: 지우는 소멸자	8678B0(보고 목록 칸 소멸자). 클래스 3개가 함께 씀(CStrategyNewDistrictSelectTargetLayout, CEventResultLayout). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B5050	CStrategyNewDistrictSetupBasicTab: 지우는 소멸자	8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x228바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B50F0	CStrategyNewDistrictSetupLayout: 지우는 소멸자	8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x248바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B5140	CStrategyNewDistrictSetupRistrictTab: 지우는 소멸자	8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B5190	CStrategyNewDistrictSetupSpyTab: 지우는 소멸자	vtable 1440888 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B4F90	CSelectMusicLayout: 지우는 소멸자	8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). 클래스 3개가 함께 씀(CStrategyNewDistrictSelectTargetLayout, CEventResultLayout). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B5050	CStrategyNewDistrictSetupBasicTab: 지우는 소멸자	8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x228바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B50F0	CStrategyNewDistrictSetupLayout: 지우는 소멸자	8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x248바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B5140	CStrategyNewDistrictSetupRistrictTab: 지우는 소멸자	8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B5190	CStrategyNewDistrictSetupSpyTab: 지우는 소멸자	vtable 1440888 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B51E0	CStrategyNewDistrictState: 지우는 소멸자	6AC690(CStrategyNewDistrictState 소멸자). p2의 비트 0이면 0x5F0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B5220	CStrategyPostLayout: 지우는 소멸자	vtable 14485F8 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B5220	CStrategyPostLayout: 지우는 소멸자	vtable 14485F8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B5270	CStrategyPostState: 지우는 소멸자	6AC710(관직 상태 소멸(CStrategyPostState)). p2의 비트 0이면 0x4D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B52B0	CEventSelectListSlot: 지우는 소멸자	vtable 13E7278(CCmnSwitchButton) 쓰기, 84DC80(공통 라디오 버튼 소멸 본체). 클래스 3개가 함께 씀(CStrategyPrepareArmySelectButton, CStrategyUnitTargetPersonSelectButton). p2의 비트 0이면 0x1A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B52F0	CStrategyPreparedArmyState: 지우는 소멸자	6AC7E0(CStrategyPreparedArmyState 소멸자). p2의 비트 0이면 0x498바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B5330	CStrategyRewardLayout: 지우는 소멸자	vtable 1449780 쓰기, +0x188에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x280바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B53B0	CStrategyRewardSinglePersonLayout: 지우는 소멸자	vtable 14495F0 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x188바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B5330	CStrategyRewardLayout: 지우는 소멸자	vtable 1449780 쓰기, +0x188에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x280바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B53B0	CStrategyRewardSinglePersonLayout: 지우는 소멸자	vtable 14495F0 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x188바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B5400	CStrategyRewardState: 지우는 소멸자	6AC850(CStrategyRewardState 소멸자). p2의 비트 0이면 0x490바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B5440	CStrategySceneryHexState: 지우는 소멸자	6AC8C0(CStrategySceneryHexState 소멸자). p2의 비트 0이면 0x4B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B5480	CStrategySceneryInvestCityLayout: 지우는 소멸자	vtable 144A7B8 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B54D0	CStrategySceneryInvestSceneryLayout: 지우는 소멸자	vtable 144B478 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B5480	CStrategySceneryInvestCityLayout: 지우는 소멸자	vtable 144A7B8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B54D0	CStrategySceneryInvestSceneryLayout: 지우는 소멸자	vtable 144B478 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B5520	CStrategySearchLayout: 지우는 소멸자	6AC950(탐색 창 소멸(CStrategySearchLayout)). p2의 비트 0이면 0x1D8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B5560	CStrategySearchState: 지우는 소멸자	6AC9E0(CStrategySearchState 소멸자). p2의 비트 0이면 0x498바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B55A0	CStrategySpyAwayState: 지우는 소멸자	6ACA60(CStrategySpyAwayState 소멸자). p2의 비트 0이면 0x4D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B55E0	CStrategySpyHomeSetState: 지우는 소멸자	vtable 1345730(IGameState) 쓰기, +0x48의 콜백 비우기. 클래스 2개가 함께 씀(CEventModalState). p2의 비트 0이면 0x4C0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B5650	CStrategySpyHomeState: 지우는 소멸자	6ACBE0(CStrategySpyHomeState 소멸자). p2의 비트 0이면 0x4E0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B5690	CStrategySpyInspectState: 지우는 소멸자	6ACC60(CStrategySpyInspectState 소멸자). p2의 비트 0이면 0x4D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B56D0	CStrategyStrategicLayout: 지우는 소멸자	vtable 1444690 쓰기, 8678B0(보고 목록 칸 소멸자). 클래스 5개가 함께 씀(CStrategyStrategicLayout_DoubleTiger, CStrategyStrategicLayout_Separation 등). p2의 비트 0이면 0x220바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B5720	CStrategyStrategicLayout_TigerWolf: 지우는 소멸자	vtable 1444690(CStrategyStrategicLayout) 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x228바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B56D0	CStrategyStrategicLayout: 지우는 소멸자	vtable 1444690 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). 클래스 5개가 함께 씀(CStrategyStrategicLayout_DoubleTiger, CStrategyStrategicLayout_Separation 등). p2의 비트 0이면 0x220바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B5720	CStrategyStrategicLayout_TigerWolf: 지우는 소멸자	vtable 1444690(CStrategyStrategicLayout) 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x228바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B5770	CStrategyStrategicState: 지우는 소멸자	6ACCE0(CStrategyStrategicState 소멸자). p2의 비트 0이면 0x4A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B57B0	CStrategyTradeLayout: 지우는 소멸자	vtable 144A4C8 쓰기, +0x188에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x208바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B57B0	CStrategyTradeLayout: 지우는 소멸자	vtable 144A4C8 쓰기, +0x188에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x208바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B5830	CStrategyTradeState: 지우는 소멸자	6ACD60(CStrategyTradeState 소멸자). p2의 비트 0이면 0x498바이트를 풀에 돌려줌	기반	코드	판독:12-23
-6B5870	CStrategyTransportLayout: 지우는 소멸자	vtable 1444460 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+6B5870	CStrategyTransportLayout: 지우는 소멸자	vtable 1444460 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B58C0	CStrategyTransportState: 지우는 소멸자	6ACDE0(CStrategyTransportState 소멸자). p2의 비트 0이면 0x4E8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B5900	CStrategyUserCityHexState: 지우는 소멸자	6ACE70(CStrategyUserCityHexState 소멸자). p2의 비트 0이면 0x4C0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 6B5940	CStrategyUserGateHexState: 지우는 소멸자	6ACF40(CStrategyUserGateHexState 소멸자). p2의 비트 0이면 0x4C0바이트를 풀에 돌려줌	기반	코드	판독:12-23
@@ -15782,20 +15782,20 @@ FFFF0	KIDS 형 등록: 스크립트 함수 kids::placeable::asdk::InAppPurchaseP
 7C4970	ptr_list<S_CONSTRUCTION_PLAN>: 지우는 소멸자	vtable 145B668 쓰기, 1BFFF0(헥스 목록 해제). p2의 비트 0이면 0x10바이트를 풀에 돌려줌	기반	코드	판독:12-23
 7C49C0	ptr_list<CCmnCtrlButton>: 지우는 소멸자	vtable 145D418 쓰기, 1BFFF0(헥스 목록 해제). p2의 비트 0이면 0x10바이트를 풀에 돌려줌	기반	코드	판독:12-23
 7C4A10	ptr_list<CStrategyAUnitPathHexIcon>: 지우는 소멸자	vtable 145A288 쓰기, 1BFFF0(헥스 목록 해제). p2의 비트 0이면 0x10바이트를 풀에 돌려줌	기반	코드	판독:12-23
-7C4A60	CAUDamagePredictionLayout: 지우는 소멸자	vtable 145A4A8 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x188바이트를 풀에 돌려줌	기반	코드	판독:12-23
-7C4AB0	CAUOrderLayout: 지우는 소멸자	vtable 145A310 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x208바이트를 풀에 돌려줌	기반	코드	판독:12-23
+7C4A60	CAUDamagePredictionLayout: 지우는 소멸자	vtable 145A4A8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x188바이트를 풀에 돌려줌	기반	코드	판독:12-23
+7C4AB0	CAUOrderLayout: 지우는 소멸자	vtable 145A310 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x208바이트를 풀에 돌려줌	기반	코드	판독:12-23
 7C4B00	CArmyButtonMenu: 지우는 소멸자	vtable 145A960 쓰기, 84DCE0(펼침 메뉴 컨트롤 소멸). p2의 비트 0이면 0x160바이트를 풀에 돌려줌	기반	코드	판독:12-23
 7C4B40	CArrowList: 지우는 소멸자	vtable 145A278 쓰기, 화살표 모두 지우기(7C7D20), +8의 8바이트 원소 벡터 놓기(803AE0). p2의 비트 0이면 0x38바이트를 풀에 돌려줌	기반	코드	판독:12-23
-7C4BD0	CDispatchHeader: 지우는 소멸자	vtable 145A638 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
+7C4BD0	CDispatchHeader: 지우는 소멸자	vtable 145A638 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
 7C4C70	CPersonSummaryButton: 지우는 소멸자	vtable 13E7278(CCmnSwitchButton) 쓰기, 84DC80(공통 라디오 버튼 소멸 본체). p2의 비트 0이면 0x298바이트를 풀에 돌려줌	기반	코드	판독:12-23
-7C4CE0	CStragegyUnitMakePTab: 지우는 소멸자	8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+7C4CE0	CStragegyUnitMakePTab: 지우는 소멸자	8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 7C4D30	CStrategyConstructionState: 지우는 소멸자	7C29D0(건설 상태 객체 지우기: 트리). p2의 비트 0이면 0x578바이트를 풀에 돌려줌	기반	코드	판독:12-23
 7C4D70	CStrategyGihouState: 지우는 소멸자	7C2B00(위보 상태 소멸자 본체: 배열 둘과 거점 쪽 목록을 풂(CStrategyGihouState)). p2의 비트 0이면 0x4F8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-7C4DB0	CStrategyUnitMakeAUTab: 지우는 소멸자	8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x350바이트를 풀에 돌려줌	기반	코드	판독:12-23
-7C4E00	CStrategyUnitMakeLayoutBase: 지우는 소멸자	vtable 145B928 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
+7C4DB0	CStrategyUnitMakeAUTab: 지우는 소멸자	8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x350바이트를 풀에 돌려줌	기반	코드	판독:12-23
+7C4E00	CStrategyUnitMakeLayoutBase: 지우는 소멸자	vtable 145B928 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
 7C4E50	CStrategyUnitMakePersonSelectList: 지우는 소멸자	+0x56A8의 0x20바이트 원소 9개를 소멸(2053B0), 2530B0(선택 창 소멸(무장)). p2의 비트 0이면 0x57D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 7C4EB0	CStrategyUnitMakeState: 지우는 소멸자	7C2BE0(부대 편제 상태 소멸(CStrategyUnitMakeState)). p2의 비트 0이면 0x518바이트를 풀에 돌려줌	기반	코드	판독:12-23
-7C4EF0	CStrategyUnitTargetPersonSelectButtonFocusAnimeLayout: 지우는 소멸자	vtable 145AB10 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
+7C4EF0	CStrategyUnitTargetPersonSelectButtonFocusAnimeLayout: 지우는 소멸자	vtable 145AB10 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
 7C4F40	CStrategyUnitTargetPersonSelectLayout: 지우는 소멸자	+0x188의 8바이트 원소 벡터 놓기(803AE0) 뒤 바탕 소멸 8678B0. p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 7C4FC0	CStrategyUnitTargetState: 지우는 소멸자	7C2C90(부대 목표 고르기 상태(CStrategyUnitTargetState) 소멸자). p2의 비트 0이면 0x6A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 7C5000	출진 창: 경유 칸 두 곳 사이 경로 구하기	편성 자료로 임시 부대를 채우고 n번째 칸에서 다음 칸까지 경로(185710)를 구해 창의 구간별 배열에 옮긴다. 배열은 모자라면 100칸씩 늘린다. 다음 칸이 무효거나 지날 수 없는 지형이면 길이가 0이다.	규칙	코드	판독:12-22
@@ -16194,31 +16194,31 @@ FFFF0	KIDS 형 등록: 스크립트 함수 kids::placeable::asdk::InAppPurchaseP
 8055E0	CDialogGameStateBase<CDataSelectDlgBase<CAreaData>>: 지우는 소멸자	vtable 1463E60 쓰기, 59FBF0(자료 선택창 설정 해제(A)) ← +0x478, vtable 1345730(IGameState) 쓰기, +0x48의 콜백 비우기. 클래스 2개가 함께 씀(CDataSelectState<CAreaData>). p2의 비트 0이면 0x878바이트를 풀에 돌려줌	기반	코드	판독:12-23
 805660	CDialogGameStateBase<CCmnDlgMsgDialog_TreatDiplomacy>: 지우는 소멸자	8051A0(CDialogGameStateBase<CCmnDlgMsgDialog_TreatDiplomacy> 소멸자). p2의 비트 0이면 0x498바이트를 풀에 돌려줌	기반	코드	판독:12-23
 805710	CCaravanReturnState: 지우는 소멸자	vtable 1463B90 쓰기, A210(함수 묶음을 가진 객체 소멸(vtable 1345730)). p2의 비트 0이면 0x4F0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-805750	CDuelGaugeLayout: 지우는 소멸자	vtable 1463548 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1D8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-8057A0	CDuelLayout: 지우는 소멸자	vtable 1462CE8 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-8057F0	CDuelOpeningLayout: 지우는 소멸자	vtable 1462CE8(CDuelLayout) 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-805840	CDuelPersonInfoLayout: 지우는 소멸자	vtable 1463068 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
-805890	CDuelResultLayout: 지우는 소멸자	vtable 1462CE8(CDuelLayout) 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1C0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-8058E0	CDuelResultPartsLayout: 지우는 소멸자	vtable 14636D8 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
-805930	CDuelSerifLayout: 지우는 소멸자	vtable 14633B8 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
-805980	CDuelTurnLayout: 지우는 소멸자	vtable 1462CE8(CDuelLayout) 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-8059D0	CTreatDiplomacyLayout: 지우는 소멸자	vtable 14628C0 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+805750	CDuelGaugeLayout: 지우는 소멸자	vtable 1463548 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1D8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+8057A0	CDuelLayout: 지우는 소멸자	vtable 1462CE8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+8057F0	CDuelOpeningLayout: 지우는 소멸자	vtable 1462CE8(CDuelLayout) 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+805840	CDuelPersonInfoLayout: 지우는 소멸자	vtable 1463068 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
+805890	CDuelResultLayout: 지우는 소멸자	vtable 1462CE8(CDuelLayout) 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1C0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+8058E0	CDuelResultPartsLayout: 지우는 소멸자	vtable 14636D8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
+805930	CDuelSerifLayout: 지우는 소멸자	vtable 14633B8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
+805980	CDuelTurnLayout: 지우는 소멸자	vtable 1462CE8(CDuelLayout) 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+8059D0	CTreatDiplomacyLayout: 지우는 소멸자	vtable 14628C0 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 805A20	CStrategyStrategicSuccessMrker: 지우는 소멸자	84DC80(공통 라디오 버튼 소멸 본체). 클래스 3개가 함께 씀(CStrategyUnitMakeSoldierIndicator, CTreatDiplomacyLayoutSuccessMrker). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
 805A60	CTreatDiplomacyState: 지우는 소멸자	vtable 1460C48 쓰기, +0x588의 콜백 비우기, A210(함수 묶음을 가진 객체 소멸(vtable 1345730)). p2의 비트 0이면 0x5D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-805AD0	CTreatDiplomacyWindowLayout: 지우는 소멸자	vtable 1460CD8 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x208바이트를 풀에 돌려줌	기반	코드	판독:12-23
-805B50	CTreatDiplomacyWindowLayout_AllianceDecide: 지우는 소멸자	vtable 1460CD8(CTreatDiplomacyWindowLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x208바이트를 풀에 돌려줌	기반	코드	판독:12-23
-805BD0	CTreatDiplomacyWindowLayout_GoodwillReply: 지우는 소멸자	vtable 1460CD8(CTreatDiplomacyWindowLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x208바이트를 풀에 돌려줌	기반	코드	판독:12-23
-805C50	CTreatDiplomacyWindowLayout_PrisonerDecide: 지우는 소멸자	vtable 1460CD8(CTreatDiplomacyWindowLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x208바이트를 풀에 돌려줌	기반	코드	판독:12-23
-805CD0	CTreatDiplomacyWindowLayout_PrisonerReply: 지우는 소멸자	vtable 1460CD8(CTreatDiplomacyWindowLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x208바이트를 풀에 돌려줌	기반	코드	판독:12-23
-805D50	CTreatDiplomacyWindowLayout_RequestDecide: 지우는 소멸자	vtable 1460CD8(CTreatDiplomacyWindowLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x208바이트를 풀에 돌려줌	기반	코드	판독:12-23
-805DD0	CTreatDiplomacyWindowLayout_RequestReply: 지우는 소멸자	vtable 1460CD8(CTreatDiplomacyWindowLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x208바이트를 풀에 돌려줌	기반	코드	판독:12-23
-805E50	CTreatDiplomacyWindowLayout_Spy_Alliance: 지우는 소멸자	vtable 1460CD8(CTreatDiplomacyWindowLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x238바이트를 풀에 돌려줌	기반	코드	판독:12-23
-805ED0	CTreatDiplomacyWindowLayout_Spy_Base: 지우는 소멸자	vtable 1460CD8(CTreatDiplomacyWindowLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x238바이트를 풀에 돌려줌	기반	코드	판독:12-23
-805F50	CTreatDiplomacyWindowLayout_Spy_GoodWill: 지우는 소멸자	vtable 1460CD8(CTreatDiplomacyWindowLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x238바이트를 풀에 돌려줌	기반	코드	판독:12-23
-805FD0	CTreatDiplomacyWindowLayout_Spy_Prisoner: 지우는 소멸자	vtable 1460CD8(CTreatDiplomacyWindowLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x238바이트를 풀에 돌려줌	기반	코드	판독:12-23
-806050	CTreatDiplomacyWindowLayout_Spy_Request: 지우는 소멸자	vtable 1460CD8(CTreatDiplomacyWindowLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x238바이트를 풀에 돌려줌	기반	코드	판독:12-23
-8060D0	CTreatDiplomacyWindowLayout_SurrenderReply: 지우는 소멸자	vtable 1460CD8(CTreatDiplomacyWindowLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x208바이트를 풀에 돌려줌	기반	코드	판독:12-23
-806150	CTreatDiplomacyWindowLayout_SwapReply: 지우는 소멸자	vtable 1460CD8(CTreatDiplomacyWindowLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x208바이트를 풀에 돌려줌	기반	코드	판독:12-23
+805AD0	CTreatDiplomacyWindowLayout: 지우는 소멸자	vtable 1460CD8 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x208바이트를 풀에 돌려줌	기반	코드	판독:12-23
+805B50	CTreatDiplomacyWindowLayout_AllianceDecide: 지우는 소멸자	vtable 1460CD8(CTreatDiplomacyWindowLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x208바이트를 풀에 돌려줌	기반	코드	판독:12-23
+805BD0	CTreatDiplomacyWindowLayout_GoodwillReply: 지우는 소멸자	vtable 1460CD8(CTreatDiplomacyWindowLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x208바이트를 풀에 돌려줌	기반	코드	판독:12-23
+805C50	CTreatDiplomacyWindowLayout_PrisonerDecide: 지우는 소멸자	vtable 1460CD8(CTreatDiplomacyWindowLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x208바이트를 풀에 돌려줌	기반	코드	판독:12-23
+805CD0	CTreatDiplomacyWindowLayout_PrisonerReply: 지우는 소멸자	vtable 1460CD8(CTreatDiplomacyWindowLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x208바이트를 풀에 돌려줌	기반	코드	판독:12-23
+805D50	CTreatDiplomacyWindowLayout_RequestDecide: 지우는 소멸자	vtable 1460CD8(CTreatDiplomacyWindowLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x208바이트를 풀에 돌려줌	기반	코드	판독:12-23
+805DD0	CTreatDiplomacyWindowLayout_RequestReply: 지우는 소멸자	vtable 1460CD8(CTreatDiplomacyWindowLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x208바이트를 풀에 돌려줌	기반	코드	판독:12-23
+805E50	CTreatDiplomacyWindowLayout_Spy_Alliance: 지우는 소멸자	vtable 1460CD8(CTreatDiplomacyWindowLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x238바이트를 풀에 돌려줌	기반	코드	판독:12-23
+805ED0	CTreatDiplomacyWindowLayout_Spy_Base: 지우는 소멸자	vtable 1460CD8(CTreatDiplomacyWindowLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x238바이트를 풀에 돌려줌	기반	코드	판독:12-23
+805F50	CTreatDiplomacyWindowLayout_Spy_GoodWill: 지우는 소멸자	vtable 1460CD8(CTreatDiplomacyWindowLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x238바이트를 풀에 돌려줌	기반	코드	판독:12-23
+805FD0	CTreatDiplomacyWindowLayout_Spy_Prisoner: 지우는 소멸자	vtable 1460CD8(CTreatDiplomacyWindowLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x238바이트를 풀에 돌려줌	기반	코드	판독:12-23
+806050	CTreatDiplomacyWindowLayout_Spy_Request: 지우는 소멸자	vtable 1460CD8(CTreatDiplomacyWindowLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x238바이트를 풀에 돌려줌	기반	코드	판독:12-23
+8060D0	CTreatDiplomacyWindowLayout_SurrenderReply: 지우는 소멸자	vtable 1460CD8(CTreatDiplomacyWindowLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x208바이트를 풀에 돌려줌	기반	코드	판독:12-23
+806150	CTreatDiplomacyWindowLayout_SwapReply: 지우는 소멸자	vtable 1460CD8(CTreatDiplomacyWindowLayout) 쓰기, +0x1B8에 vtable 13466B0(ptr_list<CPersonData>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x208바이트를 풀에 돌려줌	기반	코드	판독:12-23
 8061D0	CTreatLordPrisonerDlg: 지우는 소멸자	vtable 14160B0(CInfoDetailDlgBase<CPersonData>) 쓰기, 2530B0(선택 창 소멸(무장)). p2의 비트 0이면 0x370바이트를 풀에 돌려줌	기반	코드	판독:12-23
 806210	CCaravanItemDialog: CLordPersonStillLayout: 바탕 처리 뒤 딸린 컨트롤(+0x180)의 가상 함수 +0x38 부르기 (바로 넘김)	받은 인수를 그대로 6B75A0에 넘김. CCaravanItemDialog의 가상 함수 칸 7 부르는 곳: CCaravanReturnState의 가상 함수 칸 1	기반	코드	판독:12-23
 806220	CNewItemManageDlg: 바탕 처리 뒤 딸린 컨트롤(+0x1A0)의 가상 함수 +0x38 부르기	바탕은 869210. 가상 함수 +0x38은 보이기, +0x40은 가리기	화면	코드	판독:12-23
@@ -16435,9 +16435,9 @@ FFFF0	KIDS 형 등록: 스크립트 함수 kids::placeable::asdk::InAppPurchaseP
 834AA0	ptr_list<SDummy<?M>>: 지우는 소멸자	vtable 1467AC0 쓰기, 1BFFF0(헥스 목록 해제). p2의 비트 0이면 0x10바이트를 풀에 돌려줌	기반	코드	판독:12-23
 834B40	CEventCommandState: 지우는 소멸자	834590(CEventCommandState 소멸자). p2의 비트 0이면 0x4E0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 834B80	CEventPlaybackState: 지우는 소멸자	vtable 1467118 쓰기, 전역 27D6C88을 0으로, 3D47A0 ← +0x4B8, vtable 1345730(IGameState) 쓰기, +0x48의 콜백 비우기. p2의 비트 0이면 0x808바이트를 풀에 돌려줌	기반	코드	판독:12-23
-834C10	CEventSelectList: 지우는 소멸자	vtable 13E86C0(CCmnCtrlListBase) 쓰기, 9E00(list<int> 해제) ← +0x140, 9E00(list<int> 해제) ← +0x130, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x11B8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-834C70	CEventSelectListDialog: 지우는 소멸자	vtable 1466A40 쓰기, 9E00(list<int> 해제) ← +0x330, 9E00(list<int> 해제) ← +0x320, 9E00(list<int> 해제) ← +0x1A8, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x358바이트를 풀에 돌려줌	기반	코드	판독:12-23
-834D30	CEventTalkLayoutBase: 지우는 소멸자	vtable 1466D80 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1F8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+834C10	CEventSelectList: 지우는 소멸자	vtable 13E86C0(CCmnCtrlListBase) 쓰기, 9E00(list<int> 해제) ← +0x140, 9E00(list<int> 해제) ← +0x130, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x11B8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+834C70	CEventSelectListDialog: 지우는 소멸자	vtable 1466A40 쓰기, 9E00(list<int> 해제) ← +0x330, 9E00(list<int> 해제) ← +0x320, 9E00(list<int> 해제) ← +0x1A8, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x358바이트를 풀에 돌려줌	기반	코드	판독:12-23
+834D30	CEventTalkLayoutBase: 지우는 소멸자	vtable 1466D80 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1F8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 834D80	EventView::CInputWaitState: 지우는 소멸자	863370(CEnvMessageTimer 소멸자) ← +0x470, vtable 1345730(IGameState) 쓰기, +0x48의 콜백 비우기. p2의 비트 0이면 0x480바이트를 풀에 돌려줌	기반	코드	판독:12-23
 834FA0	CCmnAniChara3PartsLayout: 바탕 처리 뒤 딸린 컨트롤 셋의 가상 함수 +0x38 부르기	바탕은 869210. 컨트롤은 +0x178, +0x188, +0x190. +0x38은 보이기, +0x40은 가리기. 없는 것은 건너뜀	화면	코드	판독:12-23
 834FF0	이벤트 기록 창: 보이기(CEventLogLayout)	아래 창 셋(+0x198, +0x180, +0x190)도 보임	화면	코드	판독:12-22
@@ -16610,14 +16610,14 @@ FFFF0	KIDS 형 등록: 스크립트 함수 kids::placeable::asdk::InAppPurchaseP
 8490E0	도움말 명령 상태 소멸(CHelpCommandState)	0xFB8바이트 자료 아홉과 끝날 때 부를 함수를 풂	화면	코드	판독:12-22
 849160	CTempArray<CDictionaryData<$0BPF>>: 지우는 소멸자	vtable 1469068 쓰기. p2의 비트 0이면 0xFB8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 849190	CTempArray<CHintData<$0DB>>: 지우는 소멸자	vtable 1469058 쓰기. p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
-8491C0	CDictionaryDetailLayout: 지우는 소멸자	vtable 1468EC8 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-849210	CDictionaryListLayout: 지우는 소멸자	vtable 13AF428(CCmnListBase) 쓰기, 9E00(list<int> 해제) ← +0x160, 9E00(list<int> 해제) ← +0x150, +0x140에 vtable 13990E0(ptr_list<ICmnControl>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-849290	CDictionarySelectLayout: 지우는 소멸자	vtable 14695D0 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-8492E0	CHelpAdviceLayout: 지우는 소멸자	vtable 1469108 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
+8491C0	CDictionaryDetailLayout: 지우는 소멸자	vtable 1468EC8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+849210	CDictionaryListLayout: 지우는 소멸자	vtable 13AF428(CCmnListBase) 쓰기, 9E00(list<int> 해제) ← +0x160, 9E00(list<int> 해제) ← +0x150, +0x140에 vtable 13990E0(ptr_list<ICmnControl>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+849290	CDictionarySelectLayout: 지우는 소멸자	vtable 14695D0 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+8492E0	CHelpAdviceLayout: 지우는 소멸자	vtable 1469108 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
 849330	CHelpCommandState: 지우는 소멸자	8490E0(도움말 명령 상태 소멸(CHelpCommandState)). p2의 비트 0이면 0x93B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-849370	CHelpMainPageLayout: 지우는 소멸자	vtable 1469298 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
-8493C0	CHintListLayout: 지우는 소멸자	vtable 13AF428(CCmnListBase) 쓰기, 9E00(list<int> 해제) ← +0x160, 9E00(list<int> 해제) ← +0x150, +0x140에 vtable 13990E0(ptr_list<ICmnControl>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-849440	CHintSelectLayout: 지우는 소멸자	vtable 1469928 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
+849370	CHelpMainPageLayout: 지우는 소멸자	vtable 1469298 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
+8493C0	CHintListLayout: 지우는 소멸자	vtable 13AF428(CCmnListBase) 쓰기, 9E00(list<int> 해제) ← +0x160, 9E00(list<int> 해제) ← +0x150, +0x140에 vtable 13990E0(ptr_list<ICmnControl>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+849440	CHintSelectLayout: 지우는 소멸자	vtable 1469928 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
 849490	사전 고르기 창: 보이기(CDictionarySelectLayout)	아래 칸 아홉과 다른 창 하나도 보임. 수는 함수마다 다름	화면	코드	판독:12-22
 8494F0	CHintSelectLayout: 바탕 처리 뒤 딸린 컨트롤 둘(+0x180, +0x188)의 가상 함수 +0x38 부르기	바탕은 869210. +0x38은 보이기, +0x40은 가리기	화면	코드	판독:12-23
 849520	CDictionarySelectLayout: 가리기	바탕(86BBD0), +0x180부터 아홉(없는 것은 건너뜀), +0x1C8의 차례	화면	코드	판독:12-23
@@ -16687,26 +16687,26 @@ FFFF0	KIDS 형 등록: 스크립트 함수 kids::placeable::asdk::InAppPurchaseP
 84DE80	컷신 상태 소멸(CCutsceneState)	카메라 자세를 처음으로 되돌리고 함수 객체 둘을 풂	화면	코드	판독:12-22
 84DF20	단추 컨트롤 소멸(CTmpButton, CCmnButton)	단추 자료를 비우고 바탕 소멸	화면	코드	판독:12-22
 84DFC0	std::function(+0x10) 지우기	구현(+0x48)이 있으면 소멸 함수(+0x20)를 부르고 0으로 함	기반	코드	판독:12-23
-84DFF0	CCalculatorDialog: 지우는 소멸자	vtable 146DA98 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-84E040	CCmnAdvice: 지우는 소멸자	vtable 146A970 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
-84E0E0	CCmnBadge: 지우는 소멸자	vtable 146FCB0 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
-84E1D0	CCmnBgGenkou: 지우는 소멸자	vtable 146BB28 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
+84DFF0	CCalculatorDialog: 지우는 소멸자	vtable 146DA98 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+84E040	CCmnAdvice: 지우는 소멸자	vtable 146A970 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
+84E0E0	CCmnBadge: 지우는 소멸자	vtable 146FCB0 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
+84E1D0	CCmnBgGenkou: 지우는 소멸자	vtable 146BB28 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
 84E270	CCmnBtnClmBehavior: 지우는 소멸자	vtable 1399E20(ICmnBtnBehavior) 쓰기. 클래스 2개가 함께 씀(CCmnBtnClmPKListBehavior). p2의 비트 0이면 0x18바이트를 풀에 돌려줌	기반	코드	판독:12-23
 84E350	CCmnPulldownMenu: 지우는 소멸자	84DCE0(펼침 메뉴 컨트롤 소멸). 클래스 2개가 함께 씀(CCmnButtonMenu). p2의 비트 0이면 0x158바이트를 풀에 돌려줌	기반	코드	판독:12-23
 84E390	CCmnButtonTreeMenu: 지우는 소멸자	84DD60(단추 트리 메뉴 소멸). p2의 비트 0이면 0x478바이트를 풀에 돌려줌	기반	코드	판독:12-23
-84E560	CCmnGAHeaderOffset: 지우는 소멸자	vtable 146FE58 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x180바이트를 풀에 돌려줌	기반	코드	판독:12-23
-84E5B0	CCmnMapS: 지우는 소멸자	vtable 146EA40 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x398바이트를 풀에 돌려줌	기반	코드	판독:12-23
-84E600	CCmnMovie: 지우는 소멸자	vtable 146EC80 쓰기, 8678B0(보고 목록 칸 소멸자). 클래스 2개가 함께 씀(CCmnMovieCutscene). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
+84E560	CCmnGAHeaderOffset: 지우는 소멸자	vtable 146FE58 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x180바이트를 풀에 돌려줌	기반	코드	판독:12-23
+84E5B0	CCmnMapS: 지우는 소멸자	vtable 146EA40 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x398바이트를 풀에 돌려줌	기반	코드	판독:12-23
+84E600	CCmnMovie: 지우는 소멸자	vtable 146EC80 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). 클래스 2개가 함께 씀(CCmnMovieCutscene). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
 84E650	CCmnMovieCutsceneDlgState: 지우는 소멸자	84DDD0(CCmnMovieCutsceneDlgState 소멸자). p2의 비트 0이면 0x4D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-84E7D0	CCmnSlider: 지우는 소멸자	vtable 146F6B0 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-84E820	CCmnSliderMark: 지우는 소멸자	vtable 146FA20 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-84E870	CCmnSliderMinus: 지우는 소멸자	vtable 146F6B0(CCmnSlider) 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-84E8C0	CCmnSuccessBarGauge: 지우는 소멸자	vtable 146AE70 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x188바이트를 풀에 돌려줌	기반	코드	판독:12-23
-84E910	CCmnSuccessBarGauge_Compete: 지우는 소멸자	vtable 146B000 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
-84E960	CCmnTab: 지우는 소멸자	vtable 14701D0 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x150바이트를 풀에 돌려줌	기반	코드	판독:12-23
-84E9A0	CCmnTabParts: 지우는 소멸자	vtable 1470038 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x148바이트를 풀에 돌려줌	기반	코드	판독:12-23
+84E7D0	CCmnSlider: 지우는 소멸자	vtable 146F6B0 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+84E820	CCmnSliderMark: 지우는 소멸자	vtable 146FA20 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+84E870	CCmnSliderMinus: 지우는 소멸자	vtable 146F6B0(CCmnSlider) 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+84E8C0	CCmnSuccessBarGauge: 지우는 소멸자	vtable 146AE70 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x188바이트를 풀에 돌려줌	기반	코드	판독:12-23
+84E910	CCmnSuccessBarGauge_Compete: 지우는 소멸자	vtable 146B000 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
+84E960	CCmnTab: 지우는 소멸자	vtable 14701D0 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x150바이트를 풀에 돌려줌	기반	코드	판독:12-23
+84E9A0	CCmnTabParts: 지우는 소멸자	vtable 1470038 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x148바이트를 풀에 돌려줌	기반	코드	판독:12-23
 84E9E0	CCutsceneState: 지우는 소멸자	84DE80(컷신 상태 소멸(CCutsceneState)). p2의 비트 0이면 0x5B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-84EA20	CMCalculatorDialog: 지우는 소멸자	vtable 146DD18 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+84EA20	CMCalculatorDialog: 지우는 소멸자	vtable 146DD18 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 84EA70	CTmpButton: 지우는 소멸자	84DF20(단추 컨트롤 소멸(CTmpButton). p2의 비트 0이면 0x1C8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 84EAB0	CTmpRadioButton: 지우는 소멸자	vtable 146B5D0 쓰기, 84DF20(단추 컨트롤 소멸(CTmpButton). p2의 비트 0이면 0x1D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 84EAF0	CTmpSwitchButton: 지우는 소멸자	vtable 146B810 쓰기, 84DF20(단추 컨트롤 소멸(CTmpButton). p2의 비트 0이면 0x1D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
@@ -17112,13 +17112,13 @@ FFFF0	KIDS 형 등록: 스크립트 함수 kids::placeable::asdk::InAppPurchaseP
 863210	자료 고르기 창 만들기(vtable 1471878)	컨트롤을 만들고 +0x178에 -1, +0x198과 +0x1A0에 숫자 칸 처음 값을 둠	화면	코드	판독:12-22
 863290	대화 창 만들기(vtable 1471BE8)	컨트롤을 만들고 +0x178에 -1, 나머지 칸을 0으로 둠	화면	코드	판독:12-22
 863370	CEnvMessageTimer: 소멸자(vtable만 되돌림)	vtable 1470FC8 쓰기	기반	코드	판독:12-23
-8633E0	CCmnDlgMsgDialog_TreatDiplomacy: 지우는 소멸자	vtable 1470FD8(CCmnDlgMsgDialog) 쓰기, +0x198에 vtable 1470FC8(CEnvMessageTimer) 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1C0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-863440	CCmnDlgMsgJikkobusyoDialog: 지우는 소멸자	vtable 1471508 쓰기, +0x198에 vtable 1470FC8(CEnvMessageTimer) 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-8634A0	CCmnDlgMsgYesNoCustomDialog: 지우는 소멸자	vtable 1471A30 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
-863550	CCmnDlgMsgYesNoWaitDialog: 지우는 소멸자	vtable 1471878 쓰기, +0x198에 vtable 1470FC8(CEnvMessageTimer) 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-8635B0	CCmnWaitTimeDialog: 지우는 소멸자	vtable 1471BE8 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
+8633E0	CCmnDlgMsgDialog_TreatDiplomacy: 지우는 소멸자	vtable 1470FD8(CCmnDlgMsgDialog) 쓰기, +0x198에 vtable 1470FC8(CEnvMessageTimer) 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1C0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+863440	CCmnDlgMsgJikkobusyoDialog: 지우는 소멸자	vtable 1471508 쓰기, +0x198에 vtable 1470FC8(CEnvMessageTimer) 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+8634A0	CCmnDlgMsgYesNoCustomDialog: 지우는 소멸자	vtable 1471A30 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
+863550	CCmnDlgMsgYesNoWaitDialog: 지우는 소멸자	vtable 1471878 쓰기, +0x198에 vtable 1470FC8(CEnvMessageTimer) 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+8635B0	CCmnWaitTimeDialog: 지우는 소멸자	vtable 1471BE8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
 863600	CEnvMessageTimer: 지우는 소멸자	vtable 1470FC8 쓰기. p2의 비트 0이면 0x10바이트를 풀에 돌려줌	기반	코드	판독:12-23
-863630	CTodoDlg: 지우는 소멸자	vtable 1471D98 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x180바이트를 풀에 돌려줌	기반	코드	판독:12-23
+863630	CTodoDlg: 지우는 소멸자	vtable 1471D98 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x180바이트를 풀에 돌려줌	기반	코드	판독:12-23
 863820	할 일 창을 열고 끝날 때까지 기다리기(CTodoState)	게임 상태 값이 1이면 하지 않음	화면	코드	판독:12-23
 864260	외교용 알림 창 띄우기: 레이아웃(cmn_dlg_msg_cn)을 화면 가운데 아래에 놓고 글을 넣고 넘김 표시와 글쇠 처리를 붙이기(CCmnDlgMsgDialog_TreatDiplomacy)	글이 없으면 0	화면	코드	판독:12-22
 864790	단추 글을 바꿀 수 있는 예, 아니요 물음 창 띄우기(CCmnDlgMsgYesNoCustomDialog)	단추는 셋(노드 5, 0xD, 0x15). 단추는 글이 다 나온 뒤에 보임	화면	코드	판독:12-22
@@ -17169,13 +17169,13 @@ FFFF0	KIDS 형 등록: 스크립트 함수 kids::placeable::asdk::InAppPurchaseP
 867FE0	ptr_list<SCtrlWithPos<CFollowAnimeUnit>>: 지우는 소멸자	vtable 1473348 쓰기, 1BFFF0(헥스 목록 해제). p2의 비트 0이면 0x10바이트를 풀에 돌려줌	기반	코드	판독:12-23
 868030	ptr_list<SSig<CSignalComponent>>: 지우는 소멸자	vtable 14731E0 쓰기, 1BFFF0(헥스 목록 해제). p2의 비트 0이면 0x10바이트를 풀에 돌려줌	기반	코드	판독:12-23
 8680D0	CAnimeComponent: 지우는 소멸자	867600(애니메이션 컴포넌트 정리). p2의 비트 0이면 0x50바이트를 풀에 돌려줌	기반	코드	판독:12-23
-868110	CCmnImage: 지우는 소멸자	vtable 1473660 쓰기, 86AA00(컨트롤 기본값 초기화), 칸 5개를 처음 값으로, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x138바이트를 풀에 돌려줌	기반	코드	판독:12-23
+868110	CCmnImage: 지우는 소멸자	vtable 1473660 쓰기, 86AA00(컨트롤 기본값 초기화), 칸 5개를 처음 값으로, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x138바이트를 풀에 돌려줌	기반	코드	판독:12-23
 868240	CCmnStatus: 지우는 소멸자	칸 1개를 처음 값으로, vtable 1473200 쓰기. p2의 비트 0이면 0x10바이트를 풀에 돌려줌	기반	코드	판독:12-23
-868280	CCmnText: 지우는 소멸자	vtable 14737E0 쓰기, 86AA00(컨트롤 기본값 초기화), 칸 2개를 처음 값으로, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x140바이트를 풀에 돌려줌	기반	코드	판독:12-23
+868280	CCmnText: 지우는 소멸자	vtable 14737E0 쓰기, 86AA00(컨트롤 기본값 초기화), 칸 2개를 처음 값으로, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x140바이트를 풀에 돌려줌	기반	코드	판독:12-23
 8682F0	CCmnView: 지우는 소멸자	칸 1개를 처음 값으로, vtable 14731F0 쓰기, 칸 2개를 처음 값으로. p2의 비트 0이면 0x20바이트를 풀에 돌려줌	기반	코드	판독:12-23
-868330	CCursorLayout: 지우는 소멸자	vtable 1473D30 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
-868380	CIMECandidateControl: 지우는 소멸자	vtable 1473BA8 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-8683C0	CInputStringLayout: 지우는 소멸자	vtable 1473EC8 쓰기, 86A8C0(글 입력 칸: 모든 자료를 처음 값으로 하기(CInputStringLayout)), 94820(문자열 비우기(char) ← +0x1B8, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x230바이트를 풀에 돌려줌	기반	코드	판독:12-23
+868330	CCursorLayout: 지우는 소멸자	vtable 1473D30 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
+868380	CIMECandidateControl: 지우는 소멸자	vtable 1473BA8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+8683C0	CInputStringLayout: 지우는 소멸자	vtable 1473EC8 쓰기, 86A8C0(글 입력 칸: 모든 자료를 처음 값으로 하기(CInputStringLayout)), 94820(문자열 비우기(char) ← +0x1B8, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x230바이트를 풀에 돌려줌	기반	코드	판독:12-23
 868420	CInputStringState: 지우는 소멸자	vtable 1474068 쓰기, 94820(문자열 비우기(char) ← +0x4B0, vtable 1345730(IGameState) 쓰기, +0x48의 콜백 비우기. p2의 비트 0이면 0x4E0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 8684A0	CSoftwareMouseCursorManager: 지우는 소멸자	vtable 14740F8 쓰기. p2의 비트 0이면 0x18바이트를 풀에 돌려줌	기반	코드	판독:12-23
 8684D0	CTSFMgr: 지우는 소멸자	vtable 1473B68 쓰기. p2의 비트 0이면 8바이트를 풀에 돌려줌	기반	코드	판독:12-23
@@ -17406,12 +17406,12 @@ FFFF0	KIDS 형 등록: 스크립트 함수 kids::placeable::asdk::InAppPurchaseP
 8803F0	ptr_list<SDummy<?1??Init>>: 지우는 소멸자	vtable 1478E50 쓰기, 1BFFF0(헥스 목록 해제). p2의 비트 0이면 0x10바이트를 풀에 돌려줌	기반	코드	판독:12-23
 880440	ptr_list<CTacitcsEffectIconLayout>: 지우는 소멸자	vtable 1476640 쓰기, 1BFFF0(헥스 목록 해제). p2의 비트 0이면 0x10바이트를 풀에 돌려줌	기반	코드	판독:12-23
 880660	CInterveneTargetSelectUIState: 지우는 소멸자	87FAE0(CInterveneTargetSelectUIState 소멸자). p2의 비트 0이면 0x5A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-8806A0	CLicenceInfoLayout: 지우는 소멸자	vtable 1478AB0 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
-880730	CMainCmdBtnCursorLayout: 지우는 소멸자	vtable 1477D90 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
-8807D0	CMainCmdLayoutBase: 지우는 소멸자	vtable 1477F28 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x5A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-880820	CMainCmdLinkLayout: 지우는 소멸자	vtable 14780C0 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x188바이트를 풀에 돌려줌	기반	코드	판독:12-23
-880C00	CSubCmdLayoutBase: 지우는 소멸자	vtable 1477AB8 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x3C0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-880C50	CTacitcsEffectIconLayout: 지우는 소멸자	vtable 14766D8 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x188바이트를 풀에 돌려줌	기반	코드	판독:12-23
+8806A0	CLicenceInfoLayout: 지우는 소멸자	vtable 1478AB0 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
+880730	CMainCmdBtnCursorLayout: 지우는 소멸자	vtable 1477D90 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
+8807D0	CMainCmdLayoutBase: 지우는 소멸자	vtable 1477F28 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x5A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+880820	CMainCmdLinkLayout: 지우는 소멸자	vtable 14780C0 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x188바이트를 풀에 돌려줌	기반	코드	판독:12-23
+880C00	CSubCmdLayoutBase: 지우는 소멸자	vtable 1477AB8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x3C0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+880C50	CTacitcsEffectIconLayout: 지우는 소멸자	vtable 14766D8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x188바이트를 풀에 돌려줌	기반	코드	판독:12-23
 880DC0	부대 개입 단추: 보이기	자신과 안쪽 부품 둘(+0x200, +0x220)을 보임	화면	코드	판독:12-22
 880E00	CChangeSpeedLayout: 바탕 처리 뒤 딸린 컨트롤(+0x198)의 가상 함수 +0x38 부르기	바탕은 869210. 가상 함수 +0x38은 보이기, +0x40은 가리기	화면	코드	판독:12-23
 880E30	CLicenceInfoLayout: 바탕 처리 뒤 딸린 컨트롤(+0x180)의 가상 함수 +0x38 부르기	바탕은 869210. +0x38은 보이기, +0x40은 가리기	화면	코드	판독:12-23
@@ -17646,18 +17646,18 @@ FFFF0	KIDS 형 등록: 스크립트 함수 kids::placeable::asdk::InAppPurchaseP
 89C9F0	CMapSelectState 소멸자	자료 목록 둘(8바이트 칸 0x99번 ptr_list<IGameData>, 0x90번 ptr_list<IGameData>)을 놓고 상태 바탕의 콜백(+0x48)을 지움	화면	코드	판독:12-23
 89CA70	해설 조종 객체 소멸(COneNarrationController): 함수 객체, 글, 트리를 풂	함수는 +0x48, 글은 +0x20, 트리는 +8	기반	코드	판독:12-23
 89CB10	람다: 아래 상태의 결과를 창에 넘기고 답에 맞게 닫기	확인이면 닫음, 취소면 가상 함수 +0x48, 0x7FFFFFFF면 +0x40 뒤 닫음	화면	코드	판독:12-22
-89CBA0	CFormationBalloonLayout: 지우는 소멸자	vtable 147AC08 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
+89CBA0	CFormationBalloonLayout: 지우는 소멸자	vtable 147AC08 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
 89CBF0	CMapSelectState: 지우는 소멸자	89C9F0(CMapSelectState 소멸자). p2의 비트 0이면 0x4D8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 89CC70	CRecommencSearchAreaIcon: 지우는 소멸자	vtable 13A1DA8(CUnitActionLayout) 쓰기, +0x2A0에 vtable 13A1D98(ptr_list<CUnitActionDamageLayout>) 쓰기, 1BFFF0(헥스 목록 해제), +0x1E8의 0x20바이트 원소 4개를 소멸(1AF700), 19C010(유닛 행동 피해 레이아웃 소멸). p2의 비트 0이면 0x2D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-89CD50	CTacticsBalloonFullLayout: 지우는 소멸자	vtable 147A930 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-89CDE0	CUtilCreditRankupPersonInfoLayout: 지우는 소멸자	vtable 147B4D0 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x248바이트를 풀에 돌려줌	기반	코드	판독:12-23
-89CE30	CUtilDPForceInfoLayout: 지우는 소멸자	vtable 147B698 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x188바이트를 풀에 돌려줌	기반	코드	판독:12-23
-89CE80	CUtilDPPointInfoLayout: 지우는 소멸자	vtable 147B868 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x188바이트를 풀에 돌려줌	기반	코드	판독:12-23
-89CED0	CUtilDPSettingChain: 지우는 소멸자	vtable 147BED8 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
-89CF20	CUtilDPSettingCursor: 지우는 소멸자	vtable 147BD18 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
-89CF70	CUtilDPSettingLayout: 지우는 소멸자	vtable 147C098 쓰기, 9E00(list<int> 해제) ← +0x180, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x470바이트를 풀에 돌려줌	기반	코드	판독:12-23
-89CFD0	CUtilDPSkillInfoLayout: 지우는 소멸자	vtable 147BAC0 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
-89D020	CUtilPInfoLayout: 지우는 소멸자	vtable 147B108 쓰기, +0x1C0의 콜백 비우기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1E0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+89CD50	CTacticsBalloonFullLayout: 지우는 소멸자	vtable 147A930 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+89CDE0	CUtilCreditRankupPersonInfoLayout: 지우는 소멸자	vtable 147B4D0 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x248바이트를 풀에 돌려줌	기반	코드	판독:12-23
+89CE30	CUtilDPForceInfoLayout: 지우는 소멸자	vtable 147B698 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x188바이트를 풀에 돌려줌	기반	코드	판독:12-23
+89CE80	CUtilDPPointInfoLayout: 지우는 소멸자	vtable 147B868 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x188바이트를 풀에 돌려줌	기반	코드	판독:12-23
+89CED0	CUtilDPSettingChain: 지우는 소멸자	vtable 147BED8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
+89CF20	CUtilDPSettingCursor: 지우는 소멸자	vtable 147BD18 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
+89CF70	CUtilDPSettingLayout: 지우는 소멸자	vtable 147C098 쓰기, 9E00(list<int> 해제) ← +0x180, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x470바이트를 풀에 돌려줌	기반	코드	판독:12-23
+89CFD0	CUtilDPSkillInfoLayout: 지우는 소멸자	vtable 147BAC0 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x198바이트를 풀에 돌려줌	기반	코드	판독:12-23
+89D020	CUtilPInfoLayout: 지우는 소멸자	vtable 147B108 쓰기, +0x1C0의 콜백 비우기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1E0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 89D0A0	전법 풍선(간단): 보이기(CTacticsBalloonSimpleLayout)	칸 둘씩 두 묶음(+0x98, +0xA8)도 보임	화면	코드	판독:12-22
 89D120	CUtilDPSettingLayout: 바탕 처리 뒤 딸린 컨트롤(+0x460)의 가상 함수 +0x38 부르기	바탕은 869210. 가상 함수 +0x38은 보이기, +0x40은 가리기	화면	코드	판독:12-23
 89D150	CTutorialSelOffset00: 바탕 처리 뒤 딸린 컨트롤(+0x190)의 가상 함수 +0x38 부르기	바탕은 869210. 가상 함수 +0x38은 보이기, +0x40은 가리기	화면	코드	판독:12-23
@@ -18118,33 +18118,33 @@ FFFF0	KIDS 형 등록: 스크립트 함수 kids::placeable::asdk::InAppPurchaseP
 8C7AB0	ptr_list<CForeignTechnologyData>: 지우는 소멸자	vtable 14AA168 쓰기, 1BFFF0(헥스 목록 해제). p2의 비트 0이면 0x10바이트를 풀에 돌려줌	기반	코드	판독:12-23
 8C7B00	CChronologyCameraCtrl: 지우는 소멸자	vtable 14B2B20 쓰기, C8A0(카메라 상태 두 곳 초기화), 145E0(카메라 값 하나를 범위 안으로 정하기(+0x98)) ← +0x10, 144E0(카메라 값 하나를 범위 안으로 정하기(+0xB0)) ← +0x10, A140(카메라 컨트롤러 소멸 정리). p2의 비트 0이면 0x1E0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 8C7B90	CChronologyState: 지우는 소멸자	8C41D0(CChronologyState 소멸자). p2의 비트 0이면 0x5B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-8C7BD0	CHistoryLogLayout: 지우는 소멸자	vtable 14B1C28 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x180바이트를 풀에 돌려줌	기반	코드	판독:12-23
-8C7C20	CHistoryLogList: 지우는 소멸자	vtable 13AF428(CCmnListBase) 쓰기, 9E00(list<int> 해제) ← +0x160, 9E00(list<int> 해제) ← +0x150, +0x140에 vtable 13990E0(ptr_list<ICmnControl>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-8C7CA0	CInfoArmyOffsetLayout: 지우는 소멸자	vtable 14ABFA8 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
-8C7CF0	CInfoBelongingsDlg: 지우는 소멸자	vtable 14AF6F0 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+8C7BD0	CHistoryLogLayout: 지우는 소멸자	vtable 14B1C28 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x180바이트를 풀에 돌려줌	기반	코드	판독:12-23
+8C7C20	CHistoryLogList: 지우는 소멸자	vtable 13AF428(CCmnListBase) 쓰기, 9E00(list<int> 해제) ← +0x160, 9E00(list<int> 해제) ← +0x150, +0x140에 vtable 13990E0(ptr_list<ICmnControl>) 쓰기, 1BFFF0(헥스 목록 해제), 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+8C7CA0	CInfoArmyOffsetLayout: 지우는 소멸자	vtable 14ABFA8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
+8C7CF0	CInfoBelongingsDlg: 지우는 소멸자	vtable 14AF6F0 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 8C7D40	CInfoBelongingsState: 지우는 소멸자	8C4240(CInfoBelongingsState 소멸자). p2의 비트 0이면 0x4B8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-8C7D80	CInfoDestinyLayout: 지우는 소멸자	vtable 14B2020 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1B8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-8C7DD0	CInfoDetailAreaDefault: 지우는 소멸자	vtable 14AB530 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
+8C7D80	CInfoDestinyLayout: 지우는 소멸자	vtable 14B2020 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1B8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+8C7DD0	CInfoDetailAreaDefault: 지우는 소멸자	vtable 14AB530 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
 8C7E20	CInfoDetailAreaDlg: 지우는 소멸자	vtable 14AB008(CInfoDetailDlgBase<CAreaData>) 쓰기, 59F0C0(CDataSelectDlgBase<CAreaData>: 고르기 창 소멸자). p2의 비트 0이면 0x330바이트를 풀에 돌려줌	기반	코드	판독:12-23
-8C7E60	CInfoDetailArmyUnitDefault: 지우는 소멸자	vtable 14ABBF0 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+8C7E60	CInfoDetailArmyUnitDefault: 지우는 소멸자	vtable 14ABBF0 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1A0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 8C7EB0	CInfoDetailArmyUnitDlg: 지우는 소멸자	vtable 14AB6C8(CInfoDetailDlgBase<CArmyUnitData>) 쓰기, 7C1E20(CDataSelectDlgBase<CArmyUnitData>: 고르기 창 소멸자). p2의 비트 0이면 0x340바이트를 풀에 돌려줌	기반	코드	판독:12-23
-8C7EF0	CInfoDetailArmyUnitParameter: 지우는 소멸자	vtable 14ABD88 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-8C7F40	CInfoDetailCityDefault: 지우는 소멸자	vtable 14AC660 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
+8C7EF0	CInfoDetailArmyUnitParameter: 지우는 소멸자	vtable 14ABD88 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+8C7F40	CInfoDetailCityDefault: 지우는 소멸자	vtable 14AC660 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x190바이트를 풀에 돌려줌	기반	코드	판독:12-23
 8C7F90	CInfoDetailCityDlg: 지우는 소멸자	vtable 14AC138(CInfoDetailDlgBase<CCityData>) 쓰기, 43ABB0(CDataSelectDlgBase<CCityData>: 고르기 창 소멸자). p2의 비트 0이면 0x330바이트를 풀에 돌려줌	기반	코드	판독:12-23
-8C7FD0	CInfoDetailCityOffsetLayout: 지우는 소멸자	vtable 14AC7F8 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
+8C7FD0	CInfoDetailCityOffsetLayout: 지우는 소멸자	vtable 14AC7F8 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
 8C8020	CInfoDetailDistrictDlg: 지우는 소멸자	vtable 14AC988(CInfoDetailDlgBase<CDistrictData>) 쓰기, 59F1E0(CDataSelectDlgBase<CDistrictData>: 고르기 창 소멸자). p2의 비트 0이면 0x330바이트를 풀에 돌려줌	기반	코드	판독:12-23
 8C8060	CInfoDetailForceDlg: 지우는 소멸자	vtable 14AD048 쓰기, +0x338에 vtable 1346650(ptr_list<CForceData>) 쓰기, 1BFFF0(헥스 목록 해제), vtable 141A3D8(CInfoDetailDlgBase<CForceData>) 쓰기, 47E090(CDataSelectDlgBase<CForceData>: 고르기 창 소멸자). p2의 비트 0이면 0x348바이트를 풀에 돌려줌	기반	코드	판독:12-23
-8C80D0	CInfoDetailForceOffsetLayout: 지우는 소멸자	vtable 14AD478 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
+8C80D0	CInfoDetailForceOffsetLayout: 지우는 소멸자	vtable 14AD478 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x178바이트를 풀에 돌려줌	기반	코드	판독:12-23
 8C8120	CInfoDetailGateDlg: 지우는 소멸자	vtable 14AD860(CInfoDetailDlgBase<CGateData>) 쓰기, 8C3760(CDataSelectDlgBase<CGateData>: 고르기 창 소멸자). p2의 비트 0이면 0x330바이트를 풀에 돌려줌	기반	코드	판독:12-23
-8C8160	CInfoDetailPersonDefault: 지우는 소멸자	vtable 14AE778 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+8C8160	CInfoDetailPersonDefault: 지우는 소멸자	vtable 14AE778 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 8C81B0	CInfoDetailPersonDlg: 지우는 소멸자	vtable 14160B0(CInfoDetailDlgBase<CPersonData>) 쓰기, 2530B0(선택 창 소멸(무장)). p2의 비트 0이면 0x340바이트를 풀에 돌려줌	기반	코드	판독:12-23
 8C81F0	CCollectionPoemItemDetailDlg: 지우는 소멸자	vtable 1415178(CInfoDetailDlgBase<CPoemData>) 쓰기, 59F420(CDataSelectDlgBase<CPoemData>: 고르기 창 소멸자). 클래스 2개가 함께 씀(CInfoDetailPoemsItemDlg). p2의 비트 0이면 0x330바이트를 풀에 돌려줌	기반	코드	판독:12-23
-8C8230	CInfoDetailSceneryDefault: 지우는 소멸자	vtable 14AF558 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x180바이트를 풀에 돌려줌	기반	코드	판독:12-23
+8C8230	CInfoDetailSceneryDefault: 지우는 소멸자	vtable 14AF558 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x180바이트를 풀에 돌려줌	기반	코드	판독:12-23
 8C8280	CCollectionSceneryDlg: 지우는 소멸자	vtable 1416928(CInfoDetailDlgBase<CSceneryData>) 쓰기, 59F780(CDataSelectDlgBase<CSceneryData>: 고르기 창 소멸자). 클래스 2개가 함께 씀(CInfoDetailSceneryDlg). p2의 비트 0이면 0x330바이트를 풀에 돌려줌	기반	코드	판독:12-23
-8C82C0	CInfoDetailShoguPersonDefault: 지우는 소멸자	vtable 14AE778(CInfoDetailPersonDefault) 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
-8C8310	CInfoDetailShoguPersonPerson: 지우는 소멸자	vtable 1416340(CInfoDetailPersonPerson) 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+8C82C0	CInfoDetailShoguPersonDefault: 지우는 소멸자	vtable 14AE778(CInfoDetailPersonDefault) 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1B0바이트를 풀에 돌려줌	기반	코드	판독:12-23
+8C8310	CInfoDetailShoguPersonPerson: 지우는 소멸자	vtable 1416340(CInfoDetailPersonPerson) 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1D0바이트를 풀에 돌려줌	기반	코드	판독:12-23
 8C8360	CInfoDlgState: 지우는 소멸자	8C42C0(CInfoDlgState 소멸자). p2의 비트 0이면 0x4B8바이트를 풀에 돌려줌	기반	코드	판독:12-23
-8C83A0	CInfoMenuDlg: 지우는 소멸자	vtable 14AA188 쓰기, 8678B0(보고 목록 칸 소멸자). p2의 비트 0이면 0x1A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
+8C83A0	CInfoMenuDlg: 지우는 소멸자	vtable 14AA188 쓰기, 8678B0(컨트롤 객체 소멸 본체(생성자 866FA0의 짝)). p2의 비트 0이면 0x1A8바이트를 풀에 돌려줌	기반	코드	판독:12-23
 8C8460	CDataSelectDlgBase<CCreditRankData>: 보이기	위쪽 제목 줄과 딸린 부품을 보이고, 도움 창(+0x2D0)을 새로 만들어 목록과 단추를 잇고 신호 3000에 콜백을 닮. 설정 +0x94가 있거나 지도에서 고르던 중이면 8F9180, 아니면 도움 창의 등장 연출을 부름	화면	코드	판독:12-23
 8C88D0	CDataSelectDlgBase<CForeignTechnologyData>: 보이기	위쪽 제목 줄과 딸린 부품을 보이고, 도움 창(+0x2D0)을 새로 만들어 목록과 단추를 잇고 신호 3000에 콜백을 닮. 설정 +0x94가 있거나 지도에서 고르던 중이면 8F97F0, 아니면 도움 창의 등장 연출을 부름	화면	코드	판독:12-23
 8C8D40	CDataSelectDlgBase<CGateData>: 보이기	위쪽 제목 줄과 딸린 부품을 보이고, 도움 창(+0x2D0)을 새로 만들어 목록과 단추를 잇고 신호 3000에 콜백을 닮. 설정 +0x94가 있거나 지도에서 고르던 중이면 8F9E60, 아니면 도움 창의 등장 연출을 부름	화면	코드	판독:12-23
@@ -23230,8 +23230,8 @@ ADF960	동작 객체의 메모리를 UI 할당기로 놓고 객체 지우기		�
 ADFBF0	2D 화면 그리기 속성(0x1C0바이트) 베껴 넣기: 값들을 옮기고 0x24바이트 원소의 배열 다섯을 새로 잡아 옮김. p1을 돌려줌		화면	코드	판독:12-22
 AE00C0	지우는 소멸자(본체 ADF8D0)	ADF8D0(애니 객체 소멸)을 부르고, p2의 비트 0과 2가 함께 켜졌을 때 메모리 정리(크기 0x38)를 부르지만 그 함수(8CA1C0)는 비어 있음. 자리: vtable 168ABC0의 칸 0.	엔진	추정	판독:12-23
 AE0100	vtable 168AC40의 객체: 지우는 소멸자	vtable 168AC40 쓰기, AE0C90(애니 객체 배열 해제), AE1AF0(0x1C0 크기 배열 해제) ← +0x10, AED830(참조 수 감소 후 해제) ← +0x10, vtable 168D548 쓰기. p2의 비트 0과 2가 함께 켜졌을 때 메모리 정리(크기 0x38)를 부르지만, 그 함수는 비어 있음	기반	코드	판독:12-23
-AE0210	위치 배율 모든 항목 적용: 셋째 인자에 +0x20의 값을 넣어 AE04F0 부르기		엔진	추정	판독:12-23
-AE0220	위치·회전 변경 적용: 셋째 값 0, 넷째 인자에 +0x28의 값을 넣어 AE0820 부르기		엔진	추정	판독:12-23
+AE0210	화면 묶음의 모든 노드에 배율 적용: 셋째 인자에 +0x20의 값을 넣어 AE04F0 부르기		엔진	추정	판독:12-23
+AE0220	화면 노드 하나에 배율 적용: 셋째 값 0, 넷째 인자에 +0x28의 값을 넣어 AE0820 부르기		엔진	추정	판독:12-23
 AE0230	글 노드의 크기 값들에 배율(+0x10 가로, +0x14 세로) 곱하기: 글자 크기, 간격, 덧글 값, 여백. p4가 켜지면 저장해 둔 처음 값(p3)에서 셈함	덧글은 추정	엔진	코드	판독:12-22
 AE0AB0	2D 화면 노드의 크기에 배율(+0x10, +0x14)을 곱하기: p5면 가로, p6면 세로. 반올림하고 적어도 1. 바뀜 표시		엔진	코드	판독:12-22
 AE0B80	화면 노드의 자리와 크기에 가로 배율(+0x10)과 세로 배율(+0x14)을 곱해 반올림하기: p4가 켜지면 처음 값에서 셈함	네 값의 차례는 추정	엔진	코드	판독:12-22
@@ -26608,11 +26608,11 @@ CE9750	디버그 그리기: 물체의 기울어진 상자를 그리고, 화면 �
 CE9920	16바이트 값(색으로 보임) p3번째 쓰기. 번호는 0x80까지	자리는 함수마다 다름(CE9920은 +0x20부터)	엔진	코드	판독:12-22
 CE9940	16바이트 값(색으로 보임) p3개(0x80까지)를 이어 쓰기	자리는 함수마다 다름(CE9940은 +0x20부터)	엔진	코드	판독:12-22
 CE9970	두 정수를 실수로 바꾸어 +0x10, +0x14에, 값 p4를 +0x18에 넣기		엔진	코드	판독:12-22
-CE99A0	+0x1074에 4바이트 값 p2 쓰기	부르는 곳: 18DC40(지도 지휘 정보 표시 갱신(대형)).	기반	코드	판독:12-23
+CE99A0	+0x1074에 4바이트 값 p2 쓰기	부르는 곳: 18DC40(카메라 높이에 맞춰 지도 덧칠 색의 진하기 갱신).	기반	코드	판독:12-23
 CE99B0	첫 두 값만 바꾸기		엔진	코드	판독:12-22
 CE99D0	4바이트 값 p3개(0x80까지)를 +0x1084부터 쓰기		엔진	코드	판독:12-22
-CE9A00	+0x1020에 16바이트 값 *p2 쓰기	부르는 곳: 18DC40(지도 지휘 정보 표시 갱신(대형)).	엔진	추정	판독:12-23
-CE9A10	+0x1050에 4바이트 값 p2 쓰기	부르는 곳: 18DC40(지도 지휘 정보 표시 갱신(대형)).	기반	코드	판독:12-23
+CE9A00	+0x1020에 16바이트 값 *p2 쓰기	부르는 곳: 18DC40(카메라 높이에 맞춰 지도 덧칠 색의 진하기 갱신).	엔진	추정	판독:12-23
+CE9A10	+0x1050에 4바이트 값 p2 쓰기	부르는 곳: 18DC40(카메라 높이에 맞춰 지도 덧칠 색의 진하기 갱신).	기반	코드	판독:12-23
 CE9A20	+0x1C에 4바이트 실수 p2 쓰기	부르는 곳: 18A7A0(지도 칸 덧칠 층 만들기).	기반	코드	판독:12-23
 CE9A30	+0x107C에 4바이트 값 p2 쓰기	부르는 곳: 18D9A0(지도 상태 플래그 반영(CE9A30)).	기반	코드	판독:12-23
 CE9A40	색 표(+0x820)의 p3번째(0x80까지) 색 쓰기		엔진	코드	판독:12-22
@@ -40513,8 +40513,8 @@ FFFFE0	Concurrency::invalid_operation 복사 생성자	std::exception을 복사�
 130535A	172E70의 예외 정리 조각: 배열 2개 소멸	함수 172E70(전투 효과 열한 묶음을 돌려 이펙트를 시작하고, 모인 대상과 숫자를 두 종류로)에서 예외가 났을 때 지역 객체를 정리하는 조각. 프레임 +0x38의 지역 배열(0x10바이트씩 2개)을 원소마다 168D60(트리 비우고 센티널 해제 B)로 소멸시킴.	기반	코드	판독:12-23
 13053D8	173DD0의 예외 정리 조각: 배열 2개 소멸	함수 173DD0(부대 AI 전법 선택(750줄))에서 예외가 났을 때 지역 객체를 정리하는 조각. 프레임 +0xB8의 지역 배열(0x10바이트씩 2개)을 원소마다 19C30(tlib::ptr_list<CHexData * __ptr64> 소멸자)로 소멸시킴.	기반	코드	판독:12-23
 1305480	174F40의 예외 정리 조각: 배열 2개 소멸	함수 174F40(전법 실행 요청 만들기)에서 예외가 났을 때 지역 객체를 정리하는 조각. 프레임 +0x48의 지역 배열(0x10바이트씩 2개)을 원소마다 19C30(tlib::ptr_list<CHexData * __ptr64> 소멸자)로 소멸시킴.	기반	코드	판독:12-23
-13054DC	176300의 예외 정리 조각: 배열 3개 소멸	함수 176300(부대 주변 무장 관계·전법 평가)에서 예외가 났을 때 지역 객체를 정리하는 조각. 프레임 +0x100의 지역 배열(0x30바이트씩 3개)을 원소마다 168FC0(_eh_vector_destructor_iterator_)로 소멸시킴.	기반	코드	판독:12-23
-1305509	176300의 예외 정리 조각: 배열 2개 소멸	함수 176300(부대 주변 무장 관계·전법 평가)에서 예외가 났을 때 지역 객체를 정리하는 조각. 프레임 +0xB8의 지역 배열(0x10바이트씩 2개)을 원소마다 19C30(tlib::ptr_list<CHexData * __ptr64> 소멸자)로 소멸시킴.	기반	코드	판독:12-23
+13054DC	176300의 예외 정리 조각: 배열 3개 소멸	함수 176300(연계 전법을 쓸 부대 고르기)에서 예외가 났을 때 지역 객체를 정리하는 조각. 프레임 +0x100의 지역 배열(0x30바이트씩 3개)을 원소마다 168FC0(_eh_vector_destructor_iterator_)로 소멸시킴.	기반	코드	판독:12-23
+1305509	176300의 예외 정리 조각: 배열 2개 소멸	함수 176300(연계 전법을 쓸 부대 고르기)에서 예외가 났을 때 지역 객체를 정리하는 조각. 프레임 +0xB8의 지역 배열(0x10바이트씩 2개)을 원소마다 19C30(tlib::ptr_list<CHexData * __ptr64> 소멸자)로 소멸시킴.	기반	코드	판독:12-23
 1305540	17C150 등 2곳의 catch 처리 조각: 풀 메모리 해제	함수 17C150(센티널 노드 생성(0x30)) 등 2곳에서 예외(모든 예외)를 잡아 처리하는 조각. 프레임 +0x40의 값으로 3F9170(풀 메모리 해제)를 부르고 예외를 다시 던짐.	기반	코드	판독:12-23
 13056B0	17EBD0의 예외 정리 조각: 배열 8개 소멸	함수 17EBD0(구조체 0 초기화(+0x28 이하 배열 포함))에서 예외가 났을 때 지역 객체를 정리하는 조각. 객체(프레임 +0x50) 안 +0x28의 배열(8바이트씩 8개)을 원소마다 하는 일이 없는 함수(8CA1C0)로 소멸시킴.	기반	코드	판독:12-23
 13056E0	17F9C0의 예외 정리 조각: 배열 8개 소멸	함수 17F9C0(레이아웃 그림 묶음 셋을 읽어 묶음마다 200x200 칸)에서 예외가 났을 때 지역 객체를 정리하는 조각. 프레임 +0x98의 지역 배열(8바이트씩 8개)을 원소마다 하는 일이 없는 함수(8CA1C0)로 소멸시킴.	기반	코드	판독:12-23
@@ -40620,7 +40620,7 @@ FFFFE0	Concurrency::invalid_operation 복사 생성자	std::exception을 복사�
 13074D0	1D7A50 등 2곳의 catch 처리 조각: 목록에서 마디 하나 빼기	함수 1D7A50(8바이트 값 넣기) 등 2곳에서 예외(모든 예외)를 잡아 처리하는 조각. 프레임 +0x48의 마디를 두 방향 목록(+0x40)에서 떼고 수를 하나 줄인 뒤 메모리를 돌려주고 예외를 다시 던짐.	기반	코드	판독:12-23
 1307520	1D8160 등 2곳의 catch 처리 조각: 목록 비우기	함수 1D8160(list 구간 대입(assign)) 등 2곳에서 예외(모든 예외)를 잡아 처리하는 조각. 프레임 +0x50의 두 방향 목록을 비우고 마디 메모리를 모두 돌려준 뒤 예외를 다시 던짐.	기반	코드	판독:12-23
 130759C	1D8C90 등 2곳의 catch 처리 조각: 이중 연결 목록 비우기	함수 1D8C90(list 복사 생성) 등 2곳에서 예외(모든 예외)를 잡아 처리하는 조각. 프레임 +0x50의 값으로 203CD0(이중 연결 목록 비우기)를 부르고 예외를 다시 던짐.	기반	코드	판독:12-23
-1307640	1E8C90의 예외 정리 조각: 0x80바이트 돌려주기	함수 1E8C90(명령 무장 소속·소재 정리 처리)에서 예외가 났을 때 지역 객체를 정리하는 조각. 프레임 +0x30에 있는 포인터의 메모리(0x80바이트)를 풀에 돌려줌(3F9170). 객체를 새로 만들다 예외가 났을 때 쓰임.	기반	코드	판독:12-23
+1307640	1E8C90의 예외 정리 조각: 0x80바이트 돌려주기	함수 1E8C90(명령 무장 가운데 소속이 바뀐 무장을 귀환 명령으로 옮기기)에서 예외가 났을 때 지역 객체를 정리하는 조각. 프레임 +0x30에 있는 포인터의 메모리(0x80바이트)를 풀에 돌려줌(3F9170). 객체를 새로 만들다 예외가 났을 때 쓰임.	기반	코드	판독:12-23
 13076A0	1EBC60의 예외 정리 조각: 0x88바이트 돌려주기	함수 1EBC60(교역 명령 등록하고 실행)에서 예외가 났을 때 지역 객체를 정리하는 조각. 프레임 +0x50에 있는 포인터의 메모리(0x88바이트)를 풀에 돌려줌(3F9170). 객체를 새로 만들다 예외가 났을 때 쓰임.	기반	코드	판독:12-23
 1307710	1EECC0의 예외 정리 조각: 0x80바이트 돌려주기	함수 1EECC0(등용 명령 전달)에서 예외가 났을 때 지역 객체를 정리하는 조각. 프레임 +0x40에 있는 포인터의 메모리(0x80바이트)를 풀에 돌려줌(3F9170). 객체를 새로 만들다 예외가 났을 때 쓰임.	기반	코드	판독:12-23
 1307800	1F2630의 예외 정리 조각: 0x78바이트 돌려주기	함수 1F2630(무장 이동 명령 발행)에서 예외가 났을 때 지역 객체를 정리하는 조각. 프레임 +0x50에 있는 포인터의 메모리(0x78바이트)를 풀에 돌려줌(3F9170). 객체를 새로 만들다 예외가 났을 때 쓰임.	기반	코드	판독:12-23
@@ -40686,7 +40686,7 @@ FFFFE0	Concurrency::invalid_operation 복사 생성자	std::exception을 복사�
 130A36C	2AA0A0의 예외 정리 조각: 만들어진 것만 tlib::ptr_list<CArmyUnitData *	함수 2AA0A0(칸 주변 부대 목록 만들기)에서 예외가 났을 때 지역 객체를 정리하는 조각. 표시(프레임 +0x20의 비트 1)가 켜져 있으면 끄고 프레임 +0x60이 가리키는 객체를 9E70(tlib::ptr_list<CArmyUnitData * __ptr64> 소멸자)로 소멸시킴.	기반	코드	판독:12-23
 130AA20	2D82B0 등 35곳의 예외 정리 조각: 0x198바이트 돌려주기	함수 2D82B0(목록 머리줄 다시 만들기(세력)) 등 35곳에서 예외가 났을 때 지역 객체를 정리하는 조각. 프레임 +0xA8에 있는 포인터의 메모리(0x198바이트)를 풀에 돌려줌(3F9170). 객체를 새로 만들다 예외가 났을 때 쓰임.	기반	코드	판독:12-23
 130AB80	2DE2C0 등 3곳의 예외 정리 조각: 0x198바이트 돌려주기	함수 2DE2C0(대화 창 상태 시작) 등 3곳에서 예외가 났을 때 지역 객체를 정리하는 조각. 프레임 +0x80에 있는 포인터의 메모리(0x198바이트)를 풀에 돌려줌(3F9170). 객체를 새로 만들다 예외가 났을 때 쓰임.	기반	코드	판독:12-23
-130B2D0	3017B0 등 2곳의 예외 정리 조각: 배열 2개 소멸	함수 3017B0(시설 효과 범위 계산) 등 2곳에서 예외가 났을 때 지역 객체를 정리하는 조각. 프레임 +0x38의 지역 배열(0x10바이트씩 2개)을 원소마다 19C30(tlib::ptr_list<CHexData * __ptr64> 소멸자)로 소멸시킴.	기반	코드	판독:12-23
+130B2D0	3017B0 등 2곳의 예외 정리 조각: 배열 2개 소멸	함수 3017B0(시설 효과 0x12를 칸에 적기) 등 2곳에서 예외가 났을 때 지역 객체를 정리하는 조각. 프레임 +0x38의 지역 배열(0x10바이트씩 2개)을 원소마다 19C30(tlib::ptr_list<CHexData * __ptr64> 소멸자)로 소멸시킴.	기반	코드	판독:12-23
 130B390	306C80 등 2곳의 catch 처리 조각: 풀 메모리 해제	함수 306C80(트리 센티널 노드 만들기) 등 2곳에서 예외(모든 예외)를 잡아 처리하는 조각. 프레임 +0x40의 값으로 3F9170(풀 메모리 해제)를 부르고 예외를 다시 던짐.	기반	코드	판독:12-23
 130B540	307D60 등 2곳의 catch 처리 조각: 8바이트 원소 배열 해제(개수 기준)	함수 307D60(8바이트 원소 벡터 재할당) 등 2곳에서 예외(모든 예외)를 잡아 처리하는 조각. 프레임 +0x50, +0x60, +0x58의 값으로 803AE0(8바이트 원소 배열 해제(개수 기준))를 부르고 예외를 다시 던짐.	기반	코드	판독:12-23
 130B570	307DF0 등 2곳의 catch 처리 조각: 정렬 할당 해제(원소 16바이트)	함수 307DF0(16바이트 벡터 재할당) 등 2곳에서 예외(모든 예외)를 잡아 처리하는 조각. 프레임 +0x60, +0x70, +0x68의 값으로 3094D0(정렬 할당 해제(원소 16바이트))를 부르고 예외를 다시 던짐.	기반	코드	판독:12-23
