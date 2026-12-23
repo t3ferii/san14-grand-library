@@ -198,13 +198,13 @@ K2 인계: 규칙·AI·지도 칸 데이터는 이 아카이브에 없음. 전�
   - CE에서 통행불가(23)였다가 지형 1~10으로 열린 805칸 가운데 798칸의 높이가 다르다. 칸 안 높낮이 차의 중앙값은 `6b6aded5` 504, `99461fe5` 135다. CE가 막혔던 비탈을 평평하게 다듬었다.
   - CE에서 땅이 된 칸 가운데 18칸은 `6b6aded5`에서는 아직 물 밑이다. `Map.bin`의 땅 칸 가운데 `6b6aded5`에서만 물 밑인 칸은 없다.
   - 지형 설정 묶음(`KIDSSystemResource` DOK)도 둘이다: `9d2ae2c1`이 `99461fe5`를, `f029fe04`가 `6b6aded5`를 가리킨다. 물체 15개의 구성과 크기(1156바이트)가 같고 가리키는 그림만 다르다. 윗자료는 `0449ac47`과 `b041e18a`이고, 둘 다 공통 설정 `6d011726`에 등록돼 있다.
-  - 게임이 `6b6aded5` 묶음을 실제로 쓰는 때가 있는지는 미확인이다. 실행 중에 뜬 전략 지도는 `99461fe5`였다.
+  - 게임이 `6b6aded5` 묶음을 읽는 길은 본문에서 찾지 못했다. 땅을 요청하는 `3FF230`을 부르는 곳은 `400A70` 하나이고, 늘 CE 지도의 열쇠 `8572F577`을 넘긴다([flow_title_to_strategy.md](flow_title_to_strategy.md)). 실행 중에 뜬 전략 지도도 `99461fe5`였다.
 - 지형 자원 속성 이름(엔진 문자열, 의미는 이름에서 추정): `BAD080` `QuadtreeFileResourceHash`·`SheetTexturesRenderStateObjectHash`·`KTGLHeightMapFileResourceHash`·`ExAlbedo`·`ExNormal`, `BAD1C0` `HeightRenderTarget`·`ControlRenderTarget`·`HeightMapEditorG1S`·`ControlMapEditorG1S`·`HeightMapCopyG1S`·`ControlMapCopyG1S`·`ShadowMap`, `BAC5F0` `FE4Land*G1SFileResourceHash`·`GrassResourceObjectHash`, 식생 `BAD610` `FieldSize`·`FieldOffset`·`NumCells`·`DensityMap`·`ScaleMap`, `BAC3B0` `BlendMap`·`BasalPlaneUnderTerrain`, `BD0770` `StaticTerrainObjectNameHash`·`LandscapeObjectNameHash`·`NavMap`·`PathFinder`. 높이 지도·제어 지도·쿼드트리·식생 지도는 따로 된 자원이다.
 - 지도 칸 → 세계 좌표 `189A90`: x = (칸 % 220) × 702 + 37594, z = (칸 / 220) × 468√3 + (칸 번호가 짝수면 234√3, 홀수면 0) + 234√3 + 12930(2026-12-23 EXE 값: `13989C8`·`1A23578`·`13989BC`=3·`1397B4C`=468·`1345B80`=0.5. z 원점 `142144AD0`은 시작 초기화 `11D0`이 계산해 넣는다).
 
 ## 전략 지도 땅 그림의 겹 (2026-12-23, 기준판 1a4a447d)
 
-땅 그림은 육각 칸(`0000/MapExCe.bin`)과 따로 있다. 칸의 지형 값을 바꿔도 아래 겹은 바뀌지 않는다. 근거: 높이는 위 9절 파일, 무늬와 물 깊이는 전략 지도에서 실행 중에 뜬 텍스처(파일 이름은 미확인). 칸별 수치는 `data_formats_game.md` 7절.
+땅 그림은 육각 칸(`0000/MapExCe.bin`)과 따로 있다. 칸의 지형 값을 바꿔도 아래 겹은 바뀌지 않는다. 근거: 높이는 위 9절 파일, 무늬와 물 깊이는 전략 지도에서 실행 중에 뜬 텍스처. **무늬의 파일(2026-12-24, 자료 대조):** `FieldEditor4`의 `f7c960b0`(CE 지도, 땅 묶음 `9d2ae2c1`이 가리킴)과 `239167e0`(옛 지도, `f029fe04`)이다. 한 파일에 그림이 5장이다. 0번은 2049×2049 float 땅 높이(0 ~ 6966.2456), 1번은 2049×2049 바닥 무늬, 2~4번은 4096×4096 압축 그림(뜻은 보지 않음)이다. `f7c960b0`의 1번은 재질 번호 목록(0~14, 16)과 재질이 하나뿐인 점의 비율(99.1%)이 아래 표와 같다. 물 깊이는 `FieldEditor4`·`KIDSSystemResource`·`MaterialEditor`·`system`·`CharacterEditor`의 그림 가운데 2048×2048 float인 파일을 찾지 못했다. 그래서 실행 중에 만드는 것으로 추정한다. 칸별 수치는 `data_formats_game.md` 7절.
 
 | 겹 | 크기 | 내용 |
 |---|---|---|
