@@ -5,7 +5,7 @@
   --json  기계가 읽는 출력
 
 규격: docs/MOD_MANIFEST.md (schema 2). 옛 schema 1 파일도 읽는다.
-종료 값: 0 선언된 충돌 없음, 1 충돌, 2 양식 오류, 3 충돌은 없지만 일부만 적은 선언이 있어 판정할 수 없음."""
+종료 값: 파일 하나면 0 양식이 맞음, 2 양식 오류. 둘 이상이면 0 선언된 충돌 없음, 1 충돌, 2 양식 오류, 3 충돌은 없지만 일부만 적은 선언이 있어 판정할 수 없음."""
 from __future__ import annotations
 import argparse
 import json
@@ -24,7 +24,7 @@ LABELS = {
     'duplicate_id': '같은 id', 'missing_dependency': '필요한 모드 없음', 'declared_conflict': '함께 쓸 수 없다고 선언함',
     'missing_api': '필요한 API 없음', 'dependency_cycle': '의존이 돌고 돎', 'different_game_build': '게임 판이 달라 주소를 비교할 수 없음',
     'file_collision': '같은 파일', 'ui_collision': '같은 화면 id', 'resource_collision': '같은 공유 자원', 'api_collision': '같은 API 이름',
-    'setting_collision': '같은 설정 키', 'hook_overlap': '같은 자리를 고침', 'hook_16byte_block': '같은 16바이트 블록',
+    'file_resource': '한쪽은 파일 전체를, 다른 쪽은 그 일부를 바꿈', 'setting_collision': '같은 설정 키', 'hook_overlap': '같은 자리를 고침', 'hook_16byte_block': '같은 16바이트 블록',
     'hook_chain': '같은 자리, 둘 다 이어 부름: 순서와 결과를 확인할 것', 'hook_yield': '같은 자리: 비켜서는 쪽 기능이 꺼질 수 있음',
     'incomplete': '일부만 적은 선언: 적지 않은 충돌이 더 있을 수 있음', 'runtime_hooks': '주소로 비교하지 못한 훅',
 }
@@ -183,6 +183,10 @@ def compare(manifests):
             for field, kind in (('files', 'file_collision'), ('ui', 'ui_collision'), ('resources', 'resource_collision'), ('provides', 'api_collision')):
                 overlap = {s.replace('\\', '/').casefold() for s in a.get(field, [])} & {s.replace('\\', '/').casefold() for s in b.get(field, [])}
                 for value in sorted(overlap): emit('error', aid, bid, kind, value)
+            for x, y in ((a, b), (b, a)):              # one replaces the whole file, the other changes a part of it
+                whole = {f.replace('\\', '/').casefold() for f in x.get('files', [])}
+                for value in sorted({r.replace('\\', '/').casefold() for r in y.get('resources', [])}):
+                    if value.split(':')[0] in whole: emit('error', x['id'], y['id'], 'file_resource', value)
             def settings(m):
                 return {(s['file'].replace('\\', '/').casefold(), s['section'].casefold(), s['key'].casefold()) for s in m.get('settings', [])}
             for value in sorted(settings(a) & settings(b)): emit('error', aid, bid, 'setting_collision', '/'.join(value))
@@ -217,7 +221,7 @@ def main():
         for path, m in zip(args.manifests, manifests):
             try: validate(m)
             except (ValueError, KeyError, TypeError) as e: raise ValueError(f'{path.name}: {e}') from e
-        issues = compare(manifests)
+        issues = compare(manifests) if len(manifests) > 1 else []      # one file: only the form, its needs are judged against other mods
     except (ValueError, KeyError, OSError, TypeError) as e:
         print(f'양식 오류: {e}', file=sys.stderr); return 2
     if args.json: print(json.dumps(issues, ensure_ascii=False, indent=2))
@@ -225,7 +229,9 @@ def main():
         level = {'error': '충돌', 'warning': '확인 필요', 'unknown': '판정 불가', 'info': '참고'}
         for x in issues: print(f'[{level[x["level"]]}] {" + ".join(x["mods"])}: {LABELS[x["kind"]]}: {x["detail"]}')
         count = lambda name: sum(x['level'] == name for x in issues)
-        if len(manifests) == 1: print(f'양식이 맞다: 훅 {len(manifests[0].get("hooks", []))}개, 파일 {len(manifests[0].get("files", []))}개')
+        if len(manifests) == 1:
+            m = manifests[0]
+            print(f'양식이 맞다: 훅 {len(m.get("hooks", []))}개, 파일 {len(m.get("files", []))}개' + ('' if m.get('complete', True) else ' (일부만 적었다고 표시함)'))
         else: print(f'충돌 {count("error")}개, 확인 필요 {count("warning")}개. 적은 내용만 비교했다. 게임에서 함께 되는지는 따로 확인해야 한다.')
     if any(x['level'] == 'error' for x in issues): return 1
     return 3 if any(x['level'] == 'unknown' for x in issues) else 0

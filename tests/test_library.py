@@ -273,6 +273,11 @@ class Manifest2Tests(unittest.TestCase):
         got = self.found(manifest2('a.x', r('com:IDXGISwapChain#8')), manifest2('b.x', r('COM:IDXGISwapChain#8')))
         self.assertEqual(got, {('warning', 'hook_chain'), ('info', 'runtime_hooks')})
 
+    def test_whole_file_against_a_part_of_it(self):
+        a, b = manifest2('a.x', files=['0002\\ScreenLayout.rdb']), manifest2('b.x', resources=['0002/screenlayout.rdb:bank:24'])
+        self.assertEqual(self.found(a, b), {('error', 'file_resource')}); self.assertEqual(self.found(b, a), {('error', 'file_resource')})
+        self.assertEqual(self.found(b, manifest2('c.x', files=['0002/other.rdb'], resources=['0002/screenlayout.rdb:bank:25'])), set())
+
     def test_builds_and_schema_1(self):
         other = manifest2('b.x', hook2()); other['game']['steam_build'] = '11111111'
         self.assertEqual(self.found(manifest2('a.x', hook2()), other), {('error', 'different_game_build')})
@@ -292,6 +297,7 @@ class Manifest2Tests(unittest.TestCase):
                 finally: sys.argv = old
             a, b = manifest2('a.x', hook2()), manifest2('b.x')
             self.assertEqual([run(a), run(a, b), run(a, manifest2('b.x', hook2(policy='exclusive'))), run({}), run(a, dict(b, complete=False))], [0, 0, 1, 2, 3])
+            for more in ({'depends': ['b.x']}, {'uses': ['b.api/v1']}, {'complete': False}): self.assertEqual(run(manifest2('a.x', **more)), 0)
 
     def test_form_schema_and_guide_agree(self):
         read = lambda p: json.loads((self.ROOT / p).read_text(encoding='utf-8'))
