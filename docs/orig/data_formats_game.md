@@ -1016,7 +1016,7 @@ API: `origlib.load_scenario(id)` -> `Scenario`(name/year/month/category/chain, `
 | +0x10 | u16(2B) | durability | 내구 상한 | SCF;EXT | 확정 |
 | +0x12 | u8(1B) | tactic | 거점 전법 | SCF | 확정 |
 | +0x14 | u8(1B) | size | 규모 1/2/3 = 런타임 도시 +0xB8 (덤프 1940601 51/51 일치; 시나리오 03 은 내구 2000/3000/4000 과 1:1 이나 마제 시나리오는 수춘·강릉이 규모 2 / 내구 2000). 플레이 중 개발도로 자람(rules_domestic 5절 27B4B0 규칙) | MEAS;DUMP | 확정 |
-| +0x15 | u8(1B) | price | 시세(전 도시 50, 추정) | MEAS | 추정 |
+| +0x15 | u8(1B) | price | 시세(전 도시 50). 런타임 `+0xC8`. 도시 목록 열 `35EF80`의 머리글이 「시세」이다(2026-12-24) | MEAS;`238710` | 확정 |
 
 위 표에 없는 바이트의 측정 분포(자리는 4.y):
 
@@ -1046,10 +1046,10 @@ API: `origlib.load_scenario(id)` -> `Scenario`(name/year/month/category/chain, `
 |---|---|---|---|---|---|
 | +0x00 | u16(2B) | ruler | 군주 무장번호 | SBM;SCF | 확정 |
 | +0x02 | u8x52(52B) | friendship | 세력간 우호도, 인덱스 = 세력 슬롯 0..51(자기 칸 = 100, 2601/2601 칸이 덤프 1940601 과 일치, L1) | SCF;MEAS;DUMP | 확정 |
-| +0x36 | u8(1B) | title | 작위(4~9) | SCF | 추정 |
+| +0x36 | u8(1B) | title | 작위(4~9). 런타임 `+0x47` | SCF;`239560` | 확정 |
 | +0x38 | u8(1B) | color | 세력색 | SCF;EXT | 확정 |
 | +0x3B | u16(2B) | advisor | 군사 무장번호 | SCF;EXT | 확정 |
-| +0x104 | u8x60(60B) | tactic_books | 전법서 보유(60B, 추정) | SBM 6 | 추정 |
+| +0x102 | u16x31(62B) | tactic_books | 전법서 재고 31칸. 런타임 `+0x120`. 옛 「+0x104, 60B」는 첫 칸(번호 0)을 뺀 자리다 | SBM 6;`239560` | 확정 |
 
 위 표에 없는 바이트의 측정 분포(자리는 4.y):
 
@@ -1106,10 +1106,10 @@ API: `origlib.load_scenario(id)` -> `Scenario`(name/year/month/category/chain, `
 
 | 오프셋 | 폭 | 필드 | 뜻 | 근거 | 확신도 |
 |---|---|---|---|---|---|
-| +0x00 | u16(2B) | cell | 지도 칸 번호(슬롯0=0xFFFF) | MEAS | 추정 |
-| +0x02 | u8(1B) | facility | 0 없음 / 1 도시(51) / 2 관문(10) | MEAS | 추정 |
-| +0x03 | u8(1B) | owner | 세력 | MEAS | 추정 |
-| +0x04 | u16(2B) | durability | 도시 2000/3000 (도시 표 내구와 일치) | MEAS | 추정 |
+| +0x00 | u16(2B) | cell | 지도 칸 번호(슬롯0=0xFFFF). 런타임 `+0x10` | MEAS;`23A8E0` | 확정 |
+| +0x02 | u8(1B) | facility | 0 없음 / 1 도시(51) / 2 관문(10). 런타임 `+0x12` 시설 종류 | MEAS;`23A8E0` | 확정 |
+| +0x03 | u8(1B) | owner | 세력. 런타임 `+0x13` | MEAS;`23A8E0` | 확정 |
+| +0x04 | u16(2B) | durability | 지금 내구. 도시 2000/3000(도시 표 내구와 일치). 런타임 `+0x14` | MEAS;`23A8E0` | 확정 |
 
 ### 4.10 표 10 `general` — 무장 (316B x 1851)
 
@@ -1135,15 +1135,15 @@ API: `origlib.load_scenario(id)` -> `Scenario`(name/year/month/category/chain, `
 | +0xC2 | u32(4B) | formation_mask | 진형 비트필드 | SGM;EXT | 확정 |
 | +0xC6 | u8x10(10B) | tactics | 전법 10칸 | SGM;EXT | 확정 |
 | +0xD0 | u8(1B) | policy | - | SGM;EXT | 확정 |
-| +0xD1 | u8(1B) | voice1 | 억양1 | SGM | 추정 |
-| +0xD2 | u8(1B) | voice2 | 전용 음성 | SGM | 확정 |
-| +0xD3 | u8(1B) | voice3 | - | SGM | 추정 |
+| +0xD1 | u8(1B) | voice1 | 음성 종류. 런타임 `+0x14E`. `404030`·`406830`이 음성 표의 행으로 쓴다(0~25만) | SGM;`23AA60`·`404030` | 확정 |
+| +0xD2 | u8(1B) | voice2 | 전용 음성 번호. 런타임 `+0x14F` | SGM | 확정 |
+| +0xD3 | u8(1B) | voice3 | 말투(대사 어투) 0~16. 런타임 `+0x150`. 대사 변수 `0x4A`(`312E90`)와 윗사람 판정 `2CBA00`(15이면 군주·부모 관계를 보지 않음)이 읽는다. 시나리오 50개에서 8명만 음성 종류와 다르다. 「말투」라는 이름은 이 쓰임에서 붙인 것이다 | SGM;`312E90`·`2CBA00` | 확정(쓰임)/추정(이름) |
 | +0xD5 | u8(1B) | join_year | 임관 연도 | SGM;EXT | 확정 |
 | +0xD8 | u8(1B) | gender | 0남 1여 | SGM;EXT | 확정 |
 | +0xD9 | u16(2B) | appear | 등장 연도 | SGM;EXT | 확정 |
 | +0xDB | u16(2B) | birth | - | SGM;EXT | 확정 |
 | +0xDD | u16(2B) | death | - | SGM;EXT | 확정 |
-| +0xDF | u8(1B) | death_kind | 사인(추정) | SGM | 추정 |
+| +0xDF | u8(1B) | death_kind | 사인 구분. 런타임 `+0xB0`(structs.md 3.13절) | SGM;`23AA60` | 확정 |
 | +0xE0 | u16(2B) | clan | 가문 창시자 | SGM;EXT | 확정 |
 | +0xE2 | u16(2B) | father | 10000+n = 가공 부친 | SGM;EXT | 확정 |
 | +0xE4 | u16(2B) | mother | - | SGM;EXT | 확정 |
@@ -1178,11 +1178,11 @@ API: `origlib.load_scenario(id)` -> `Scenario`(name/year/month/category/chain, `
 | +0x00 | u16(2B) | owner | 보유 무장(0=무소속) | SCF;EXT | 확정 |
 | +0x02 | u16(2B) | area_no | 숨은 지역 번호(런타임 `+0x4C`). 상태 2일 때만 0이 아님(최대 336) | 시나리오 28개 집계 | 확정 |
 | +0x04 | u8(1B) | state | 명품 상태 0~6(structs.md 명품 `+0x50`): 1 무장, 2 지역, 3 소유자·지역 없음, 4 교역국, 6 시문 | SCF; 시나리오 28개 집계 | 확정 |
-| +0x05 | u8(1B) | flag5 | - | SCF | 추정 |
+| +0x05 | u8(1B) | flag5 | 비트 0 = 양도할 수 있음. 런타임 `+0x4F`. 목록 열 `367FF0`의 머리글이 「양도」이다. 시나리오 03에서 옥새(123), 동작(124), 예비 칸(152~201)만 0이다 | SCF;`367FF0`·`808CF0` | 확정 |
 | +0x06 | w14(14B) | name | - | SCF;EXT | 확정 |
 | +0x14 | w14(14B) | reading | - | SCF | 확정 |
 | +0x3A | u8(1B) | kind | 종류(fixdata 명품 +0x0E와 같은 번호) | SCF;EXT | 확정 |
-| +0x3B | u8x5(5B) | attrs | 속성 5칸(+0x3F는 능력값/가치 추정) | SCF | 추정 |
+| +0x3B | u8x5(5B) | attrs | 순서대로 능력, 능력값, 특수효과, 효과값, 가치. 공용 명품 표의 `+0x0F`~`+0x13`과 같은 순서이다(2026-12-24, 여섯 개를 바이트로 대조) | SCF;MEAS | 확정 |
 | +0x40 | u8(1B) | unique_no | 고유번호(전부 다름) | SCF | 확정 |
 
 위 표에 없는 바이트의 측정 분포(자리는 4.y):
@@ -1231,10 +1231,10 @@ API: `origlib.load_scenario(id)` -> `Scenario`(name/year/month/category/chain, `
 
 | 오프셋 | 폭 | 필드 | 뜻 | 근거 | 확신도 |
 |---|---|---|---|---|---|
-| +0x00 | u8(1B) | kind | 1/2 | MEAS | 추정 |
-| +0x01 | u32(4B) | a | 표시 타이밍으로 보이는 값(1950, 12800…) | MEAS | 추정 |
-| +0x05 | u32(4B) | b | - | MEAS | 추정 |
-| +0x09 | w204(204B) | text | 한 줄 문장(UTF-16LE) | SBM 3;MEAS | 확정 |
+| +0x00 | u8(1B) | kind | 시나리오 안의 8줄이 모두 같은 번호. 본편 시나리오는 대개 자기 번호이고(시나리오 3이면 3), 나머지는 0이나 다른 시나리오의 번호이다. 읽는 곳은 찾지 못했다 | MEAS(시나리오 50개, 2026-12-24) | 확정(값)/미해결(쓰임) |
+| +0x01 | u32(4B) | a | 자막이 나오는 시각(1/1000초, 영상 시작부터). 런타임 `+0x14`. 1200 동안 나타난다 | `857A70` | 확정 |
+| +0x05 | u32(4B) | b | 자막이 사라지는 시각(1/1000초). 런타임 `+0x18`. 800 전부터 사라지기 시작한다 | `857A70` | 확정 |
+| +0x09 | w102x2(204B) | text | 윗줄(+0x09)과 아랫줄(+0x6F), 저마다 102B(UTF-16LE). `859320`이 둘을 공용 문구 0x41로 잇는다 | SBM 3;MEAS;`859320` | 확정 |
 
 ### 4.36 표 36 `trade_state` — (미명명, 5Bx5 = 교역국 상태) (5B x 5)
 
@@ -1249,7 +1249,7 @@ API: `origlib.load_scenario(id)` -> `Scenario`(name/year/month/category/chain, `
 
 | 오프셋 | 폭 | 필드 | 뜻 | 근거 | 확신도 |
 |---|---|---|---|---|---|
-| +0x00 | u8(1B) | state | 0/2/3 (명승지 101칸) | MEAS | 추정 |
+| +0x00 | u8(1B) | state | 상태 비트. 런타임 `+0x5F`(비트 0 = 발견됨, structs.md 2절). 값은 0/2/3 (명승지 101칸) | MEAS;`23C850` | 확정 |
 
 ### 4.43 표 43 `tab43` — 표가 아님: 게임 환경 `CEnvironment` 구간을 잘못 자른 것 (data_loaders.md 5.1)
 
@@ -1572,7 +1572,7 @@ API: `origlib.load_scenario(id)` -> `Scenario`(name/year/month/category/chain, `
 
 ### 6.msggame (2153128 바이트, 구간 10)
 
-구간 구조: `u32 nsec, nsec x (u32 offset, u32 size)`, 구간 = `u32 count, u32 오프셋[count], 본문`. 메시지 id = 구간 x 10000 + 번호 (UI 관례; EXE 조회 코드 확인은 아님 -> 추정). 본문 텍스트는 `07 07 01 <UTF-16LE> 07 07 02` 구간들, 그 밖의 바이트는 색·줄 제어 코드(`^02`=이름색 등은 UTF-16 텍스트 안).
+구간 구조: `u32 nsec, nsec x (u32 offset, u32 size)`, 구간 = `u32 count, u32 오프셋[count], 본문`. 메시지 id = 구간 x 10000 + 번호 (확정: 조회 함수 `314780`이 번호를 10000으로 나눠 구간과 글 번호를 얻는다. 60000~69999는 30000을 더한 뒤 나눈다. 2026-12-24). 본문 텍스트는 `07 07 01 <UTF-16LE> 07 07 02` 구간들, 그 밖의 바이트는 색·줄 제어 코드(`^02`=이름색 등은 UTF-16 텍스트 안).
 
 | 구간 | 개수 | 예시 |
 |---|---|---|
@@ -1589,7 +1589,7 @@ API: `origlib.load_scenario(id)` -> `Scenario`(name/year/month/category/chain, `
 
 ### 6.msggame_exce (2746104 바이트, 구간 10)
 
-구간 구조: `u32 nsec, nsec x (u32 offset, u32 size)`, 구간 = `u32 count, u32 오프셋[count], 본문`. 메시지 id = 구간 x 10000 + 번호 (UI 관례; EXE 조회 코드 확인은 아님 -> 추정). 본문 텍스트는 `07 07 01 <UTF-16LE> 07 07 02` 구간들, 그 밖의 바이트는 색·줄 제어 코드(`^02`=이름색 등은 UTF-16 텍스트 안).
+구간 구조: `u32 nsec, nsec x (u32 offset, u32 size)`, 구간 = `u32 count, u32 오프셋[count], 본문`. 메시지 id = 구간 x 10000 + 번호 (확정: 조회 함수 `314780`이 번호를 10000으로 나눠 구간과 글 번호를 얻는다. 60000~69999는 30000을 더한 뒤 나눈다. 2026-12-24). 본문 텍스트는 `07 07 01 <UTF-16LE> 07 07 02` 구간들, 그 밖의 바이트는 색·줄 제어 코드(`^02`=이름색 등은 UTF-16 텍스트 안).
 
 | 구간 | 개수 | 예시 |
 |---|---|---|

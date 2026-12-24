@@ -2,7 +2,7 @@
 
 작성 2026-11-27. 기준 빌드 Steam `1a4a447d`. 목적: 군단 판단표 전체를 새 백엔드로 바꿀 때 경계에 걸리는 원작 사실을 한곳에 모은다. 새 조사는 거의 없다. 출처는 대도서관 문서(`ai_behavior.md`, `ai/*.md`), 턴 주기 측정(`materials/cycle_functions.tsv`, `docs/orig/cycle/`), 원작만 추적 기록(`AI_TacticsMod/data/ai_trace/trace_original_*.csv`, 13판)이다.
 
-확신도: **코드** = 디컴파일·바이트 확인, **실측** = 추적 기록·리프트 측정, **추정**, **미확인**. 「대량」 표시 이름은 턴 주기 B층(작업자 묶음, 교차 확인 오답 1.8%, 「추정」 행 약 55%)이며 손으로 검토하지 않았다.
+확신도: **코드** = 디컴파일·바이트 확인, **실측** = 추적 기록·리프트 측정, **추정**, **미확인**. 「대량」 표시 이름은 턴 주기 B층(작업자 묶음, 교차 확인 오답 1.8%, 「추정」 행 약 55%)이며 처음에는 손으로 검토하지 않았다. 2절 표에서 「추정」이던 노드 14개는 2026-12-23에 본문을 읽어 뜻이 맞는 것을 확인했다(`ai/node_kinds.md`의 판독 표).
 
 비용은 모두 리프트(기계 번역본) 안의 상대값이다. 세이브 하나에서 10일째 차례 → 전략 → 진행 10일 → 20일째 차례 한 주기를 쟀다(`recon/lift/PLAN.md` 6·8절). 재귀·다른 스레드 때문에 포함 비용의 합은 100%를 넘을 수 있다.
 
@@ -23,7 +23,7 @@
 | `4403E0`은 순(10일)마다 세력마다 한 번, 매번 새 스레드에서 돈다. 세력끼리 동시에 도는지는 | 실측(스레드 재사용 0). 동시에 돌지 않는다. 한 번에 한 세력씩 목록 순서대로 돈다([schedule.md](schedule.md) 「판단 순서」) |
 | `4403E0`은 플레이어 세력에는 돌지 않는다 | `ai/roles.md` 6-7절 11, 실측 |
 | `D4D70`은 플레이어 직할 군단(`330B50(world+0x871E8)`과 군단 번호 `22F650`이 같음)이고 `334C30()==0`이면 돌아온다 | `ai/schedule.md` 2절, 코드 |
-| 위임 군단: 변형 `440B30`이 플레이어 군단 확인(`330B90`, `235300`) 뒤 `D4D70`을 부른다. 위임 군단 재판단용으로 보인다 | 추정 |
+| 위임 군단: 변형 `440B30`이 플레이어 군단 확인(`330B90`, `235300`) 뒤 `D4D70`을 부른다. 플레이어 세력의 군단을 두 번 돈다. 첫 번째는 군세의 목표를 부대에 맞추고, 두 번째는 군주 군단이 아닌 군단마다 군단 판단(`D4D70`), 군세 판단(`D4E20`), 부대 판단(`D4D00`·`D4C40`)을 돌린다. 곧 위임 군단의 AI 실행이다 | 코드(본문 판독, 이름은 이 쓰임에서 붙임) |
 | 판단표 안에서도 「플레이어소속군단」 분기가 있다: N9, N722(`행동설정 == 0 또는 플레이어소속군단`) | `ai/roles.md` 2절, 코드(정적) |
 | 군단 트리 안의 주기: N5 `군단판단난수`(상한 100, 입력 군단 ID·경과카운터), N56 `목표검토난수`. AI 설정 단계별 공격 검토 시작 기준 8/5/-1 | `ai/schedule.md` 3절, 코드(구조) |
 | 세력 판단표는 매달 1일에만 공략·친선 대상을 다시 고른다 | `ai/schedule.md` 3절, 확정 |
@@ -46,9 +46,9 @@
 | `CCommandFootholdAttackDepatureNode` | `2FE10` | 5 | 4 | 27879 | CCommandFootholdAttackDepatureNode Execute (거점 공격 출진) (함수 지도) |
 | `CCommandAreaOccupyDepatureNode` | `29BA0` | 9 | 13 | 61836 | CCommandAreaOccupyDepatureNode Execute (지역 점령 출진 명령 BT 노드) (함수 지도) |
 | `CCommandAreaTryGetDepartureNode` | `2AB90` | 1 | 0 | 0 | (측정 없음) |
-| `CCommandAutoPaintDefenseDepartureNode` | `2CBC0` | 3 | 3 | 548 | 자동 방어 출진 노드 실행 (대량·추정) ※잘림 |
-| `CCommandTransportDepatureNode` | `32D90` | 6 | 13 | 14855 | 수송 출발 노드 실행 (대량·추정) ※잘림 |
-| `CCommandFrontFootholdTransportDepatureNode` | `30EF0` | 3 | 13 | 13803 | 거점 수송 출발 노드 실행 (대량·추정) ※잘림 |
+| `CCommandAutoPaintDefenseDepartureNode` | `2CBC0` | 3 | 3 | 548 | 자동 방어 출진 노드 실행 (본문 확인 2026-12-23) |
+| `CCommandTransportDepatureNode` | `32D90` | 6 | 13 | 14855 | 수송 출발 노드 실행 (본문 확인 2026-12-23) |
+| `CCommandFrontFootholdTransportDepatureNode` | `30EF0` | 3 | 13 | 13803 | 거점 수송 출발 노드 실행 (본문 확인 2026-12-23) |
 | `CDepartureNode` | `35A70` | 19 | 1 | 16116 | CDepartureNode Execute (부대편성출진) (함수 지도) |
 | `CDepartureTroopsCreateNode` | `365A0` | 19 | 1 | 2920 | CDepartureTroopsCreateNode Execute (군세생성) (함수 지도) |
 | `CSpecifiedTroopsSetPurposeNode` | `6F070` | 22 | 1 | 6161 | CSpecifiedTroopsSetPurposeNode Execute (지정 부대 임무 설정 BT 노드) (함수 지도) |
@@ -57,26 +57,26 @@
 
 | 노드 종류 | 실행 RVA | 군단 트리 노드 수 | 리프트 한 주기 실행 | 추적 기록 언급 줄 | 대도서관 이름(출처) |
 |---|---|---|---|---|---|
-| `CDistrictSetPurposeNode` | `36D00` | 4 | 13 | 2991 | 군단 목적 설정 노드 실행 (대량·추정) |
-| `CCautionTroopsListAddNode` | `28D20` | 1 | 4 | 1046 | 경계 부대 목록 추가 노드 (대량·추정) ※잘림 |
+| `CDistrictSetPurposeNode` | `36D00` | 4 | 13 | 2991 | 군단 목적 설정 노드 실행 (본문 확인 2026-12-23) |
+| `CCautionTroopsListAddNode` | `28D20` | 1 | 4 | 1046 | 경계 부대 목록 추가 노드 (본문 확인 2026-12-23) |
 | `CCautionTroopsListAddUniqueNode` | `29190` | 3 | 0 | 833 | (측정 없음) |
 | `CCautionTroopsRemoveNode` | `29990` | 1 | 0 | 911 | (측정 없음) |
 | `CCautionTroopsClearNode` | `28CC0` | 2 | 0 | 23 | (측정 없음) |
 | `CCautionTroopsUpdateStatusNode` | `29B40` | 3 | 1 | 427 | 경계군세 상태 갱신 노드 (대량·코드) |
-| `CCautionArmyAddUniqueNode` | `283F0` | 6 | 9 | 3977 | 경계 군대 기록 추가 노드 (대량·추정) |
+| `CCautionArmyAddUniqueNode` | `283F0` | 6 | 9 | 3977 | 경계 군대 기록 추가 노드 (본문 확인 2026-12-23) |
 | `CSetCautionTroopsVirtualTargetFootholdNode` | `85F70` | 1 | 0 | 1610 | (측정 없음) |
 
 ### 내정·배치
 
 | 노드 종류 | 실행 RVA | 군단 트리 노드 수 | 리프트 한 주기 실행 | 추적 기록 언급 줄 | 대도서관 이름(출처) |
 |---|---|---|---|---|---|
-| `CDomesticOfficerSetNode` | `36E80` | 6 | 137 | 189 | 무장 지역 설정 변경 노드 (대량·추정) |
-| `CDomesticPriorityDevelopmentSelectNode` | `7B0B0` | 6 | 137 | 189 | 우선 개발 항목 선택 노드 (대량·추정) |
+| `CDomesticOfficerSetNode` | `36E80` | 6 | 137 | 189 | 무장 지역 설정 변경 노드 (본문 확인 2026-12-23) |
+| `CDomesticPriorityDevelopmentSelectNode` | `7B0B0` | 6 | 137 | 189 | 우선 개발 항목 선택 노드 (본문 확인 2026-12-23) |
 | `CRecruitOfficerSetNode` | `3E750` | 6 | 10 | 181 | CRecruitOfficerSetNode Execute (등용 담당관 설정 BT 노드) (함수 지도) |
 | `CTrainingOfficerSetNode` | `3EF50` | 6 | 2 | 176 | CTrainingOfficerSetNode Execute (훈련 담당관 설정 BT 노드) (함수 지도) |
-| `CSceneryInvestSetNode` | `3E890` | 3 | 3 | 181 | 명승 투자 설정 노드 (대량·추정) |
-| `CSpyHomeOfficerSetNode` | `3EBC0` | 18 | 8 | 189 | 첩보 담당 무장 설정 노드 (대량·추정) |
-| `CSpyHomeOfficerRemoveNode` | `3EAA0` | 36 | 14 | 189 | 첩보 슬롯 비우기 노드 (대량·추정) |
+| `CSceneryInvestSetNode` | `3E890` | 3 | 3 | 181 | 명승 투자 설정 노드 (본문 확인 2026-12-23) |
+| `CSpyHomeOfficerSetNode` | `3EBC0` | 18 | 8 | 189 | 첩보 담당 무장 설정 노드 (본문 확인 2026-12-23) |
+| `CSpyHomeOfficerRemoveNode` | `3EAA0` | 36 | 14 | 189 | 첩보 슬롯 비우기 노드 (본문 확인 2026-12-23) |
 | `CForceCommandMoveNode` | `55310` | 3 | 11 | 2410 | 군단 거점 간 무장 이동 노드 (함수 지도) |
 
 ### 인사·실행 명령
@@ -84,8 +84,8 @@
 | 노드 종류 | 실행 RVA | 군단 트리 노드 수 | 리프트 한 주기 실행 | 추적 기록 언급 줄 | 대도서관 이름(출처) |
 |---|---|---|---|---|---|
 | `CCommandExecutionEmployNode` | `2D720` | 3 | 8 | 125 | CCommandExecutionEmployNode Execute (임용 명령 실행 BT 노드) (함수 지도) |
-| `CCommandExecutionHireNode` | `2DAB0` | 3 | 1 | 81 | 등용 실행 노드(컴퓨터) (대량·추정) |
-| `CCommandExecutionPrizeNode` | `2EEA0` | 3 | 8 | 174 | 포상 실행 노드 (대량·추정) |
+| `CCommandExecutionHireNode` | `2DAB0` | 3 | 1 | 81 | 등용 실행 노드(컴퓨터) (본문 확인 2026-12-23) |
+| `CCommandExecutionPrizeNode` | `2EEA0` | 3 | 8 | 174 | 포상 실행 노드 (본문 확인 2026-12-23) |
 | `CCommandExecutionSearchNode` | `54AD0` | 6 | 26 | 189 | 탐색 명령 실행 노드 (대량·코드) |
 | `CCommandExecutionSpyAwayNode` | `54BC0` | 3 | 2 | 106 | 첩보 명령 실행 노드 (대량·코드) |
 | `CCommandExecutionInspectNode` | `2DCD0` | 3 | 0 | 146 | (측정 없음) |
@@ -124,7 +124,7 @@
 | 노드 종류 | 실행 RVA | 군단 트리 노드 수 | 리프트 한 주기 실행 | 무엇을 바꾸나 | 확신도 |
 |---|---|---|---|---|---|
 | `CSetTargetForceListNode` | `58C90` | 1 | 1 | 세력 `+0x17A` u8[5] 공략 대상 세력 목록 | 코드(`ai/unresolved.md` 3절 Force 27) |
-| `CClearTargetForceListNode` | `52950` | 1 | 1 | 같은 목록 지우기 | 대량·추정 |
+| `CClearTargetForceListNode` | `52950` | 1 | 1 | 같은 목록 지우기 | 본문 확인 2026-12-23 |
 | `CCallScriptNode` | `5D760` | 12 | 72 | 스크립트 호출. 인자 7개를 블랙보드에서 읽어 `+0x38`번 스크립트를 부르고 결과를 블랙보드 정수 키 `+0x3C`에 쓴다(읽기 실패 2, 아니면 1). 스크립트는 `0000/param_s.bin`의 수식이라 수 하나를 계산해 돌려줄 뿐 다른 상태를 바꾸지 않는다(수식 목록 [formulas](formulas.md)) | 코드(노드 본문) |
 | `CSelectPersonTacticsNode` | `85BE0` | 14 | 1 | 출진 무장의 전법 3개 선택 | `ai/roles.md` 2-3-7 |
 | `CRemoveNoInterceptPersonNode` | `85810` | 3 | 1 | 요격 불가 무장을 후보 목록에서 뺌 | `ai/roles.md` 2-3-7 |
@@ -207,7 +207,7 @@
 | `185710` | 경유지 결합 길찾기(최대 5경유). 전략 917회 + 진행 510회 | 1,427 | 48.6 |
 | `44DEE0` | 날짜 진행 상태기계 | 479 | 8.5 |
 
-- `D4D70` 13회 중 12회는 `4403E0`, 1회는 위임 군단 변형 `440B30`(포함 10.3%)에서 불렸다. 그래서 `D4D70`(45.2%)이 `4403E0`(37.8%)보다 크다(실측). `440B30`은 위임 군단 재판단 변형으로 추정한다(1절).
+- `D4D70` 13회 중 12회는 `4403E0`, 1회는 위임 군단 변형 `440B30`(포함 10.3%)에서 불렸다. 그래서 `D4D70`(45.2%)이 `4403E0`(37.8%)보다 크다(실측). `440B30`은 위임 군단의 AI를 돌리는 함수다(1절).
 - `C36A0`(조건 dispatch)은 네 판단표 모두의 조건을 맡는다. 10.5%가 모두 군단 트리 몫은 아니다.
 - 한 주기 자체 비용 1위는 길찾기 `185710`(25.3%)과 A* `184D60`(7.1%)이다. 군단 트리의 이동 비용 질의가 이 길찾기를 부르는 비율은 `prof_edges.tsv`로 더 나눌 수 있다(이번에 안 함).
 
@@ -244,6 +244,6 @@
 ## 7. 판단표 노드 실행 함수의 해석 상태
 
 - 리프트에서 돈 판단표 노드 실행 함수는 모두 이름과 한 줄 역할이 있다(턴 주기 B층, `docs/orig/cycle/ai.md`).
-- 2절 표에서 「대량·추정」이고 「※잘림」인 것(`2CBC0`, `32D90`, `30EF0`, `28D20`)은 150줄까지만 읽혔다. 다만 `32D90`·`30EF0`·`2CBC0`은 `ai/roles.md` 2-3-5·2-3-6절에 손 판독이 따로 있다.
+- (해결 2026-12-23) 2절 표에서 150줄까지만 읽혔던 `2CBC0`, `32D90`, `30EF0`, `28D20`은 그 뒤 끝까지 읽었다. `32D90`·`30EF0`·`2CBC0`은 `ai/roles.md` 2-3-5·2-3-6절에 손 판독이 따로 있다.
 - 내정·배치 노드 8종과 인사 실행 노드는 대량 해석만 있다. 무엇을 어디에 쓰는지 손으로 확인하지 않았다(4절 6번).
 - 턴 주기 C층 후보 786개(`materials/cycle_tierc.tsv`)를 이어서 읽는다(사용자 2026-11-27). 위 「대량」 이름은 C층에서 손 검토된 이름으로 바뀐다.
