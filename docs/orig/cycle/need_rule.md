@@ -175,7 +175,7 @@
 | `3AB0E0` | 이벤트 명령 415 부대 주변 적 부대에 상태이상 주기 | SExecSetSoroundingArmyStats 실행 함수. 기준 부대의 1~3칸(인수로 정함) 안 적대 부대마다 2F0E50을 상태 0·1·2로 한 번씩 부른다. 세기는 인수 세 개다. | 코드 |
 | `3ABB70` | 이벤트 명령 303 지역 목록 안 부대에 상태이상 주기 | SExecSetArmyUnitStatsInAreaList 실행 함수. 결과 지역 목록 안에 있는 정한 세력 부대에 상태이상을 준다. | 코드 |
 | `3ABF00` | 이벤트 명령 266 두 세력의 동맹이 있는지 비교 | SCompareForceAllianceExist 실행 함수. | 코드 |
-| `3AD700` | 이벤트 명령 138 연합 세력끼리 우호도 더하기 | SExecAddFriendshipInCoalition 실행 함수. 연합이 있을 때(GS+0x165C)만 한다. 참가 세력(+0x12 비트 2)의 모든 짝에 인수만큼 더한다. | 코드 |
+| `3AD700` | 이벤트 명령 138 연합 세력끼리 우호도 더하기 | SExecAddFriendshipInCoalition 실행 함수. 연합이 있을 때(GS+0x165C)만 한다. 참가 세력(+0x12 비트 1, 값 2)의 모든 짝에 인수만큼 더한다. | 코드 |
 | `3ADB30` | 이벤트 명령 247 도시 확장 이벤트가 일어났는지 비교 | SCompareExtendCityEvent 실행 함수. 이벤트 비트의 정한 범위를 본다. | 코드 |
 | `3AE940` | 이벤트 명령 291 지역 목록을 지방으로 좁히기 | SExecNarrowAreaListByRegion 실행 함수. | 코드 |
 | `3AF300` | 이벤트 명령 316 세력이 칸을 가진 지역을 지역 목록에 더하기 | SExecAddAreaListByForceHex 실행 함수. 세력이 소유한 지역과, 세력 소유 칸이 하나라도 있는 지역을 더한다. | 코드 |
