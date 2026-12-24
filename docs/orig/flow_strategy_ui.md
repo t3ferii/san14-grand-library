@@ -164,7 +164,33 @@
 
 ## 10. 모르는 것
 
-- 도구가 여는 쪽을 찾지 못한 화면 28개(`screen_graph.tsv`에서 `opened_by`가 빈 줄). `CRootState`, `CConfirmSetUpState`, `CPersonSelectState`는 `ui_native.md` 4.15절에 있다. `CMoveCameraState`, `CHexFocusModeState`, `CEventViewState` 등은 모른다.
+- `screen_graph.tsv`에서 `opened_by`가 빈 28줄은 모두 풀렸다(2026-12-24, 호출자 판독). 여는 상태와 만드는 함수 사이에 띄우는 함수가 하나 끼어 도구가 놓친 것이다.
+
+| 화면 | 만드는 함수 | 띄우는 함수 |
+|---|---|---|
+| `CTreatDiplomacyState` | `804750` | `807910` 외교 교섭 창(닫힐 때까지 기다림) |
+| `CCaravanReturnState` | `8045E0` | `807740` 교역 상인 귀환 창(기다림) |
+| `CEventModalState` | `245910` | `2D4560` 이벤트 모달 창(기다림) |
+| `CSearchSceneryMovieState` | `4195D0` | `41F8C0` 명승 발견 영상(기다림) |
+| `CEncirclingOccupationMovieState` | `427240` | `42ABE0` 포위 점령 연출 |
+| `CStrategyEmployTalkState` | `689B00` | `6C6B10` 등용 대화(기다림) |
+| `CDestinyRandomBonusState` | `688500` | `6C6A70` 세력 인기 보상(기다림) |
+| `CPoemEventState` | `58B050` | `6C6CE0` 시 이벤트, `634210` 시문 도감 상세 창 |
+| `CMoveCameraState` | `466910` | `5467D0` 튜토리얼의 카메라 옮기기 |
+| `CCollectionPersonExpansionState` | `58A170` | `639340` 무장 도감의 단추 처리 |
+| `CEditBloodState`, `CEditDoctrineState`, `CEditPersonDialogState` | `4622D0`, `462450`, `462BD0` | `50C6A0` 새 무장 편집(누른 단추에 따라) |
+| `CNewItemManageState` | `466D60` | `50FB30`, `533D80` |
+| `CNewPersonManageState` | `4674C0` | `50FC50`, `530830` 세력 선택 뒤 |
+| `CPersonSelectState` | `4677A0` | `50FAB0` 타이틀, `533B70` 새 무장 관리 뒤 |
+| `CConfirmSetUpState` | `461CC0` | `50FA30` 타이틀의 시작 설정 확인 |
+| `CRootState` | `E5D30` | `159A80` 프로그램 시작 준비 |
+| `CStrategyEditDistrictSelectDistrictState` | `689990` | `740650` 군단 고치기 단계 0 |
+| `CStrategyNewDistrictSelectCityState` | `689E20` | `740480` 새 군단 단계 1, `7402B0` 군단 고치기 |
+| `CStrategyNewDistrictSetupState` | `68A2B0` | `740A80` 새 군단 단계 2, `7409F0` 군단 고치기 단계 6 |
+| `CStrategyNewDistrictSelectGovernorState` | `689F90` | `7406D0` 단계 8, `7407B0` |
+| `CStrategyNewDistrictSelectTargetState` | `68A100` | `740890` 단계 10, `740940` |
+
+- 나머지 다섯은 여는 화면이 아니다. `CEventViewState`(생성자 `834390`)와 `IGameState`는 다른 상태의 바탕 클래스다. `834390`은 시 이벤트·첫 설명 대화·포로 처우 같은 상태의 생성 때 불린다. `CInfoSummaryState`(생성자 `915CC0`)는 부대 요약 창 `CInfoSummaryArmyUnitBasicBtl`이 `91DDE0`에서 만드는 창 부품이다. `CHexFocusModeState`는 게임 시작 때 `4EA810`→`187A80`이 한 번 만드는 지도 강조 관리자(전역 `1BB6D50`, 생성자 `183EF0`) 안의 부품이다. `switchState`(`FFA710`)는 도구가 잘못 넣은 예외 만들기 함수다.
 - 할 일 번호 가운데 3절에 없는 것과 처음 키 배정(`3F6910`이 채운다).
 - 다른 화면이 카메라 `+0x2B0` 칸에 넣는 함수.
 - 이 문서의 모든 것은 실게임에서 누르며 확인하지 않았다.
