@@ -9,6 +9,7 @@
 - 캐시 생성·조회: [SETUP](../SETUP.md), [AI_WORKFLOW](../AI_WORKFLOW.md)
 - 공개하지 않은 역사 출처: [ARCHIVE_REFERENCES](../ARCHIVE_REFERENCES.md)
 - 모드 간 협력 규약: [MOD_COMPATIBILITY](../MOD_COMPATIBILITY.md)
+- 수동 추가(2026-12-26): [ui_screen_functions.md](ui_screen_functions.md) — 화면을 만드는 함수를 돌린 조건과 결과 수, 읽을 때 주의, 쌍둥이 함수 두 묶음.
 - 수동 추가(2026-12-23): [flow_title_to_strategy.md](flow_title_to_strategy.md) — 시작 화면에서 시나리오를 골라 월드맵을 거쳐 전략 턴에 들어가는 흐름(단계 표, 세계 읽기, 3D 지도 묶음, 첫 준비, 모드로 바꿀 수 있는 지점). 디컴파일과 함수 표 기준, 실게임 미확인
 - 수동 추가(2026-12-23): [flow_strategy_frame.md](flow_strategy_frame.md) — 전략맵 한 프레임(일감 그래프 27마디, 그리기 그래프 211마디, 앱 갱신 순서, 칸 색 7층이 화면에 나오는 길, INGK0000 형식). 디컴파일과 자료 파일 기준, 실게임 미확인
 - 수동 추가(2026-12-23): [flow_strategy_ui.md](flow_strategy_ui.md) — 전략맵 UI(마우스·키 자료, 컨트롤로 가는 길, 지도 클릭이 메뉴가 되는 길, 화면 217개의 여는 관계 표, 카메라 입력). 카메라 입력 C++ 11개 채점. 실게임 미확인.

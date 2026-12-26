@@ -58,7 +58,7 @@ TABLES = {
         F(0x108, 'u16x5', 'stat_caps', '능력 상한', 'SGM', C), F(0x112, 'u8', 'principle', '주의', 'SGM;EXT', C), F(0x114, 'i16x12', 'aptitude', '적성/성장 경향(-20..20)', 'SGM', '추정'),
         F(0x12C, 'u8', 'policy_level', '정책 Lv', 'SGM;EXT', C), F(0x133, 'u8', 'merit_rank', '공적 등급 0~5', 'SGM;EXT', C), F(0x134, 'u16', 'merit', '공적(100단위)', 'SGM;EXT', C)]),
     13: dict(key='treasure', ko='명품', stride=65, fields=[
-        F(0, 'u16', 'owner', '보유 무장(0=무소속)', 'SCF;EXT', C), F(4, 'u8', 'flag4', '대개 1, 옥새 0', 'SCF', '추정'), F(5, 'u8', 'flag5', '', 'SCF', '추정'),
+        F(0, 'u16', 'owner', '보유 무장(0=무소속)', 'SCF;EXT', C), F(2, 'u16', 'area', '숨은 지역(상태 2일 때)', 'MEAS', C), F(4, 'u8', 'flag4', '상태(1 무장이 가짐, 2 지역에 숨음, 3~6은 structs.md 3.19)', 'MEAS', C), F(5, 'u8', 'flag5', '', 'SCF', '추정'),
         F(6, 'w14', 'name', '', 'SCF;EXT', C), F(0x14, 'w14', 'reading', '', 'SCF', C), F(0x3A, 'u8', 'kind', '종류(fixdata 명품 +0x0E와 같은 번호)', 'SCF;EXT', C),
         F(0x3B, 'u8x5', 'attrs', '속성 5칸(+0x3F는 능력값/가치 추정)', 'SCF', '추정'), F(0x40, 'u8', 'unique_no', '고유번호(전부 다름)', 'SCF', C)]),
     19: dict(key='tab19', ko='(미명명, 15Bx31)', stride=15, fields=[]),

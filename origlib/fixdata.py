@@ -51,7 +51,7 @@ TABLES = {
         F(0x25, 'u16', 'center_cell', '중심 칸 번호(지도 칸)', 'FRM;EXT', C), F(0x27, 'u16', 'security_ref', '치안 기준(100)', 'FRM', C),
         F(0x29, 'u16', 'commerce_ref', '상업 기준(양평 290)', 'FRM', C), F(0x2B, 'u16', 'agri_ref', '농업 기준(양평 1190)', 'FRM', C),
         F(0x2D, 'u16', 'barracks_ref', '병영 기준(양평 600)', 'FRM', C), F(0x2F, 'u16x8', 'adjacent', '인접 지역', 'FRM;EXT', C),
-        F(0x3F, 'u8', 'build_cap', '건설 상한(0~11)', 'FRM;WT area_fac_cap', '추정'), F(0x40, 'u8', 'adj_flags', '인접 제한 비트(0xFF가 대부분)', 'FRM', '추정')]),
+        F(0x3F, 'u8', 'build_cap', '지역 시설 수 상한(0~27)', 'FRM; area_fac_cap 343곳 일치', C), F(0x40, 'u8', 'adj_flags', '인접 제한 비트(0xFF가 대부분)', 'FRM', '추정')]),
     7: dict(key='marker7', ko='(개수 표지 3001)', stride=0, fields=[]),
     8: dict(key='terrain', ko='지형', stride=51, fields=[
         F(0, 'w8', 'name', '', 'EXT', C), F(8, 'w18', 'reading', '', 'FRM', C), F(0x1A, 'u16', 'move_cost', '이동 비용(EXE BE120 반환)', 'EXT terrain_table', C),

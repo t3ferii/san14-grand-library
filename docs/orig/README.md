@@ -22,6 +22,7 @@
 | 프로세스 시작·전역 객체 | [시작 순서·CRT 전역 생성자·세계 객체·관전](startup.md) |
 | 함수 | [functions.md](functions.md), [functions.json](functions.json) |
 | 구조체·필드 | [structs.md](structs.md), [structs.json](structs.json) |
+| 화면을 만드는 함수 | [ui_screen_functions.md](ui_screen_functions.md) — 돌린 조건과 결과 수, 읽을 때 주의, 쌍둥이 함수 묶음 |
 | 빌드 간 주소 | [build_addresses.md](build_addresses.md) |
 | 턴 주기 함수 전수(리프트 실행 기록: 호출 수·비용) | [cycle/README.md](cycle/README.md) — 10일 턴 → 컴퓨터 전략 → 10일 진행에서 돈 함수 3,937개 전부, 해석은 분류별 쪽에 합쳐 있다 |
 | 원작 함수 55,612개 전수조사(주소, 이름, 하는 일) | [cycle/CENSUS_ALL.md](cycle/CENSUS_ALL.md) — 표 `cycle/notes_all.tsv`(43,130줄, 약 10MB). 통째로 읽지 말고 주소나 낱말로 grep 한다. `판독:`은 본문을 읽은 줄, `자동:`은 기계 분류 |
