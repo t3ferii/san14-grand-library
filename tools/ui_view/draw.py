@@ -193,6 +193,7 @@ def button(img,b,ox,oy,state=0,report=None):
     if skin in('cmn_btn_list_checkbox','cmn_btn_hanyou_s_check') and not b.get('checked'): hide|={n['id'] for n in (res.layout(skin) or dict(nodes=()))['nodes'] if n['name'].endswith('mrk_check')}
     if (skin or '').startswith('cmn_btn_radio') and state!=2: hide|={n['id'] for n in (res.layout(skin) or dict(nodes=()))['nodes'] if FRAME.search(n['name'])}   # the gold rim is the chosen one's
     if skin in('cmn_btn_clm','cmn_btn_clm_pk'): hide|={14,15,16,17}   # 859C70: word, list mark or cross; the arrows stand on the sorted column
+    if skin=='00_02_00_mein_offset_02': hide|={5,6,10,14,18,23}   # its other states (pointed at, pressed, shut), the second copy of the word and the mark of attention (732C60 leaves 5 and 23 out)
     if skin=='02_03_01_seiryoku_sel_offset_00': hide|={6,12,17,21}   # its other states
     if skin=='cmn_btn_list_set': hide|={18,37,39}|(set() if b.get('checked') else {19})   # the portrait shows only with the pointer on the row
     if skin=='cmn_btn_yesno_pk' and not b.get('pics') and b.get('id') in(0x7ffffffd,0x7ffffffe): b=dict(b,pics={16:'000_cmn_txt_decision_'+('kettei' if b['id']==0x7ffffffd else 'modoru')})   # 85EAB0 numbers of decide and back
