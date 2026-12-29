@@ -15,7 +15,7 @@ def on(i): return D[i].get('m',i) if MOD else i
 def show(st,png):
     s=D[st[-1]]; print('화면:',' > '.join(D[i]['t'] for i in st)); print('  기록',s['seen'],'번' if s['seen'] else '번 (기록과 대조 안 됨)','| 상태',s['st'] or '-','| 창',[(w['n'],w['b'],w['p']) for w in s['win']][:6])
     for h in s['h']:
-        if h['t'] or h['k'] or h['to'] or h['g']: print('  -',h['t'] or '(이름 없음)',h['b'],h['l'],'node',h['n'],'id',h['i'],{'scene':'코드 실행','record':'기록 상자','table':'조사 표','preset':'화면 자료','mod':'우리 모드','code':'원작 코드'}[h['s']],'->',[D[i]['t'] for i in h['to']] or ([D[i]['t']+' (기록과 대조 안 됨)' for i in h['g']] or ('닫기' if h['x'] else '새 화면 없음' if h['k'] else '모름')),h['f'])
+        if h['t'] or h['k'] or h['to'] or h['g'] or h.get('kd'): print('  -',h['t'] or '(이름 없음)',h['b'],h['l'],'node',h['n'],'id',h['i'],{'scene':'코드 실행','record':'기록 상자','table':'조사 표','preset':'화면 자료','mod':'우리 모드','code':'원작 코드'}[h['s']],'->',[D[i]['t'] for i in h['to']] or ([D[i]['t']+' (기록과 대조 안 됨)' for i in h['g']] or ('닫기' if h['x'] else '창을 엶(여기에서는 잇지 않음): '+h['nt'] if h.get('op') else '새 화면 없음: '+h['nt'] if h.get('nt') else '새 화면 없음' if h['k'] else '모름')),h['f'])
     if s.get('z'): print('  설명:',s['z'])
     for i,n in s['map']: print('  - 지도에서 누르기 ->',D[i]['t'],n,'번')
     for o in s['over']: print('  글자가 칸에 맞춰 가로로 눌림: %d%%'%round(100*o['width']/o['need']),o['text'][:40],o['box'])

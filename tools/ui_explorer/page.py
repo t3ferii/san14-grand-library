@@ -1,6 +1,6 @@
 """model.pkl -> data.js (for cli.py) + index.html, one file with the pictures inside: press the original's windows in a browser, no server, no game."""
-import base64,collections,json,pickle,re,sys
-sys.path.insert(0,str(__import__('pathlib').Path(__file__).resolve().parent)); import build,res
+import base64,collections,copy,json,pickle,re,sys
+sys.path.insert(0,str(__import__('pathlib').Path(__file__).resolve().parent)); import build,lists,res
 sys.modules['__main__'].Screen=build.Screen
 # our own descriptions, for windows that carry no title of their own
 NAME={'cmn_dlg_msg_yesno':'확인 창 (예·아니오)','06_01_01_unit_setup_offset_00':'출병 목표','03_81_08_tinori':'지역이점 (03_81_08_tinori)','02_02_load_pk':'불러오기','CEventEditCommandState':'이벤트 편집','CPersonSelectState':'무장 고르기','CForceShuffleState':'세력 섞기','CSetUpScenarioState':'시나리오 설정','CConfirmSetUpState':'설정 확인','CSelectGovernmentSlotState':'시정 무장 고르기','CCollectionEventPlaybackState':'대화 창','CMapInfoState':'지도 보기','CStrategyAreaDomesticState':'지역 내정','CStrategyAreaHexState':'지역 메뉴','00_90_00_calculator':'숫자 넣기 (계산기)','00_02_01_butai_command_pk':'부대 메뉴','06_01_01_10_goal_offset_07':'지도의 목표 표시','cmn_dlg_msg':'알림 창','06_11_02_20_gold':'금 넣기','CStrategyUserCityHexState':'도시 정보 작은 창','cmn_dlg_msg_jikkobusyo':'실행 무장 알림','CConfigDlgState':'시스템 메뉴','CInfoMenuState':'정보 메뉴','CHelpCommandState':'도움말 메뉴'}
@@ -56,7 +56,7 @@ def data():
         for a in getattr(s,'mapmore',()): E.setdefault(a,0)
         j=res.OUT/'img'/f'{i:03d}.json'; tx=dict(text=s.over) if ours else json.loads(j.read_text(encoding='utf-8')) if j.exists() else dict(text=[],errors=[])
         D.append(dict(key=k,**({'rows':[dict(b=g['b'],on=g['on'],f=['img/'+f for f in g['f']]) for g in rows]} if rows else {}),**({'as':s.like} if getattr(s,'like',None) else {}),**({'al':s.alone} if getattr(s,'alone',None) else {}),**({'sm':s.same} if getattr(s,'same',None) else {}),t=(lambda t,w: t if not ours or not w or t.endswith(w) else t+' · '+w)(title(s,screens,opened) if not ours or s.title else title(screens[s.base],screens,opened),getattr(s,'tab',None)),seen=s.seen,st=s.states,win=[dict(n=r['name'],f=r['fn'],p=r['moved'],b=r['objs'][0]['box']) for r in s.roots],got=s.got,need=s.need,h=H,map=[[at[a],n] for a,n in E.items()],img=s.img if ours else f'img/{i:03d}.webp',**({'mod':1,'base':at.get(getattr(s,'base',None)),'z':getattr(s,'note','')} if ours else {**({'m':at[base[k]]} if k in base else {}),**({'z':s.about} if getattr(s,'about','') else {})}),over=[q for q in tx['text'] if q['over']][:30]))
-    import notes,events; D=flow(D,presses if presses[0].get('t') is not None else events.facts(),notes.picks); land(D); chance(D); tidy(D); return D
+    import notes,events; D=flow(D,presses if presses[0].get('t') is not None else events.facts(),notes.picks); land(D); chance(D); tidy(D); import kinds; kinds.put(D); return D
 DROP={'menu_'+n for n in('임면','인재','계략','외교','군정','결재','도시 이동')}   # pull-downs: gone as soon as one of their windows opens (26 of 26 recorded returns went to the strategy screen)
 ASK='cmn_dlg_msg_yesno'
 def bare(k): return k.removeprefix('mod_').split('#tab')[0]
@@ -108,6 +108,7 @@ def flow(D,facts,more=lambda D:None):
             if h['x'] and k.startswith('list_') and h['n'] is None and h['b'][2]>1000 and rows[k]<=0: h['x']=0   # a row of a list is chosen, the window stays
             if not h['x'] and k.startswith('list_') and h['n'] is None and h['b'][2]>1000: h['w']=[at[o] for o in sorted({o for o,_ in W[k] if o}) if o in at and W[k][o,True]>W[k][o,False]]   # opened from one of these, one press on a row is the choice
             if h['x'] and h['t']!='뒤로' and v['stay']>v['close']: h['x']=0
+            if d['key'].split('#')[0] in lists.ONE and h['n'] is None and h['b'][2]>1000 and h['b'][3]==48: h.update(to=[],g=[],x=1)
             h['to'].sort(key=lambda i:-v['close' if D[i]['key']=='hud' else D[i]['key']])   # stable: the window that was then used comes first
             if h['t']=='결정' and h['to'] and v['close'] and not v[D[h['to'][0]]['key']] and D[h['to'][0]]['key'].startswith('list_'): h.update(to=[],x=1)   # drawn again under the closing list, not opened
             if (k,h['t']) in NEED: h['nd']=NEED[k,h['t']]
@@ -139,7 +140,7 @@ def flow(D,facts,more=lambda D:None):
         if '시작 화면' in d.get('t',''):
             for h in d['h']:
                 if h['t']=='환경설정' and not h['to'] and not h['g']: h.update(g=[n for n,q in enumerate(D) if q['key'].startswith('02_03_02_01_setup_system')][:1],nt='원작 함수 4A5E40이 환경설정 창(CEnvironmentState)을 엽니다.')
-    pick(D)
+    pick(D); region(D); pulls(D)
     i=at.get('title_first')
     if i is not None: D[i]['h']=[dict(t='아무 곳이나 누르기',l='02_00_title_pk_cn',s='code',i=-1,n=None,b=[0,0,1920,1080],to=[next(n for n,d in enumerate(D) if d['key'].startswith('map_cover+02_00_title'))],g=[],x=0,k=0,f='50DEC0',o='CTitleState')]; D[i]['z']='원작은 이 화면에서 아무 곳이나 누르거나 키를 누르면 메뉴를 엽니다. 60초 동안 누르지 않으면 처음 영상으로 돌아갑니다.'
     return D
@@ -160,7 +161,7 @@ def chance(D):
         for a,b in zip(DUEL,DUEL[1:]): D[at[a]]['map']=[[at[b],3]]; D[at[a]]['mw']={at[b]:'게임 기록의 일기토 3번에서 이 순서로 열렸습니다.'}
     army=at.get('own_7DEC21')
     if army is not None:   # 7DFE2C: what stands at the foot when an army of one's own was pressed, and what each does (7EE690)
-        W={18:('부대정보',ABOUT_ARMY,'고른 부대의 정보 창을 엽니다(7C52D0).'),17:('퇴각','hud','부대마다 물러날 곳을 원작이 정하고, 묻지 않고 명령을 내립니다(7C5670). 전략 화면으로 돌아갑니다.'),14:('건설','state_CStrategyConstructionState','지을 자리를 지도에서 고르게 합니다(7E25C0).')}
+        W={18:('부대정보',ABOUT_ARMY,'고른 부대의 정보 창을 엽니다(7C52D0).'),17:('퇴각','hud','부대마다 물러날 곳을 원작이 정하고, 묻지 않고 명령을 내립니다(7C5670). 전략 화면으로 돌아갑니다.'),14:('건설','list_7E25C0','지을 것의 목록을 엽니다(7E25C0). 고르면 지을 자리를 지도에서 고릅니다(7ED030).')}
         for h in D[army]['h']:
             if h['b'][1]>900 and h['i'] in W: w,to,nt=W[h['i']]; h.update(t=w,to=[],g=[at[to]] if to in at else [],x=0,nt=nt)
         menu=next((i for k,i in at.items() if k.startswith('00_02_01_butai_command')),None)
@@ -247,12 +248,43 @@ def pick(D):
             elif k=='pick_new' and h['t']=='결정': swap(h,G,'고른 성으로 만들 군단의 창이 열립니다.')
             elif k in(extra.NEWC,'pick_edit_list') and h['b'][1]>900 and (h['i']==14 or h['t'] in('결정','뒤로')): swap(h,'pick_new' if k==extra.NEWC else 'pick_edit','목록에서 고른 것을 지도에 옮깁니다(737570).' if h['t']=='결정' else LIST)
             elif k==extra.EDITM and h['t']=='군단편제': swap(h,extra.EDITC,'고른 군단의 창이 열립니다(76C170).')
-            elif k==extra.EDITM and h['t']=='군단해산': put(h,None,'원작은 군단을 해산합니다(73EC00). 탐색기는 전략 화면으로 돌아갑니다.',1)
+            elif k==extra.EDITM and h['t']=='군단해산': put(h,ASK,'원작은 먼저 물어봅니다. 「예」를 누르면 군단을 해산합니다(73EC00).')
             elif k==extra.EDITM and h['t']=='뒤로': swap(h,E,'메뉴를 닫고 다시 군단을 고릅니다(735E00).')
             elif k==extra.EDITC and h['t'] in('뒤로','다음'): swap(h,E,'원작은 %s군단을 고르는 지도로 돌아갑니다(76D000).'%('' if h['t']=='뒤로' else '바꾼 것을 적용하고 '))
             elif k==extra.EDITC and h['t']=='결정': h['nt']='원작은 바꾼 것을 적용하고 전략 화면으로 돌아갑니다(76D029, 73ED40).'
         if k==E and not any(h['l']=='(map)' for h in d['h']): d['h'].insert(0,swap_map(at[extra.EDITM]))
         if k.startswith('pick_') and not k.endswith('_list') or k in(E,extra.EDITM,'cmn_header_re+cmn_footer_re_cn','state_CStrategyGihouState') or k.startswith('state_CStrategyCampaign') and '고르기' in d['t']: d['mp']=1   # only the map lies under it: the window that asked is put away
+def region(D):
+    """city -> the list of regions -> the box of one region over it (extra.region). From the menu of a region too: the game makes the box at once but shows it when a row is pressed (677 and 1844 pressed the list where the open box has its buttons)"""
+    import extra
+    at={d['key']:i for i,d in enumerate(D)}; a,b=at.get('own_70AAB0'),at.get(extra.BOX)
+    if a is None or b is None: return
+    if D[b].get('nr')==2: del D[b]['nr']   # the first right press shut the box and left the list, which the recording calls by the same name
+    foot={h['i']:h for h in D[b]['h'] if h.get('l')=='cmn_footer_re_cn' and h['b'][3]==128}
+    for d in D:
+        for h in d['h']:
+            if b in h['to']+h['g']: h.update(to=[a],g=[])
+    foot=copy.deepcopy(foot); [h.update(to=[],g=[],x=1,nt='지역 창만 닫히고 목록으로 돌아갑니다(기록 1845).') or h.pop('p',None) for h in D[b]['h'] if h.get('l')=='cmn_footer_re_cn' and h['i']==4]
+    o=at.get('06_03_01_naisei_city_cn')   # the list of officers over the box: the button with the officer's name opens it (1620), a right press shuts it (1621)
+    if o is not None:
+        for h in D[b]['h']:
+            if h.get('l')=='cmn_dlg_officer_new': h.update(to=[],g=[o],x=0,nt='지역을 맡을 무장의 목록이 지역 창 위에 열립니다.')
+        for h in D[o]['h']:
+            if h['t'] in('결정','뒤로') and h.get('l')=='cmn_footer_re_cn': h.update(to=[],g=[],x=1); h.pop('p',None)
+    for h in D[a]['h']:
+        if h.get('l')=='cmn_footer_re_cn' and h['i'] in foot and h['b'][3]==128: h.update({k:copy.deepcopy(v) for k,v in foot[h['i']].items() if k in('to','g','x','p')})
+        elif h['b'][2]>1000 and h['b'][3]==48: h.update(to=[b],g=[],x=0,nt='고른 지역의 창이 목록 위에 열립니다(725350).')
+def pulls(D):
+    """the button under a pull-down list opens it, a row shuts it (extra.pulls)"""
+    import extra
+    at={d['key']:i for i,d in enumerate(D) if not d.get('mod')}
+    for k,i in at.items():
+        for q in [q for q in at if q.startswith('pull_') and q==extra.pulled(k,int(q.split('_')[1]))]:
+            x=int(q.split('_')[1]); d=D[at[q]]; d['of']=k; d['t']=D[i]['t']+' · 펼친 목록'; b=next((h for h in D[i]['h'] if (h.get('l') or '')=='cmn_footer_re_cn' and h['b'][2]==160 and h['b'][0]<=x<h['b'][0]+160),None)
+            d['h']=[dict(h,to=[],g=[],x=1,nt='목록의 줄을 고르면 목록이 닫힙니다. 고른 줄대로 창의 값이 바뀌지만, 탐색기의 그림은 바뀌지 않습니다.') for h in d['h'] if (h.get('l') or '').startswith('cmn_btn_pulldown')]
+            for h in d['h']: h['t']=(h['t'].split() or [''])[-1]   # not the words of the list behind the row
+            if b:
+                d['t']=D[i]['t']+' · '+b['t']; b.update(to=[],g=[at[q]],x=0); b.pop('p',None)
 def swap_map(to): return dict(t='지도에서 고르기',l='(map)',s='code',i=None,n=None,b=[0,0,1920,1080],to=[],g=[to],x=0,k=0,f='735E00',o='',p=1,nt='지도에서 누른 군단의 메뉴가 열립니다(군단편제, 군단해산).')
 ANY={'cmn_dlg_msg':'865520','cmn_dlg_msg_jikkobusyo':'865610','own_4E5180':'511A10'}   # the windows that wait for a press at any place (3F60B0) and the function that asks
 def read(D):
@@ -340,6 +372,7 @@ const f=(h.nd?h.nd+' ':'')+(h.f?'원작 함수: '+h.f+'. ':'')+(h.o?'원작 상�
  if(h.to.length)return go(h.to[0],(h.nt?h.nt+' ':'')+f+(h.k?'게임 기록에서 '+h.k+'번 눌렀습니다.':'')+(h.to.length>1?' 다른 때에는 '+h.to.slice(1).map(i=>S[i].t).join(', ')+' 화면도 열렸습니다.':''));
  if(h.g.length)return go(h.g[0],'!기록과 대조 안 됨. 원작 코드에서 찾은 연결입니다. '+(h.nt||f));
  if(h.x||(h.w||[]).some(i=>st.length>1&&tab(i)===tab(st.at(-2)))){back();if(h.q||h.r||h.talk||h.nt)say('지금 화면: '+S[st.at(-1)].t,h.nt?h.nt:h.talk?'대사가 더 있으면 원작은 다음 대사를 보여 줍니다. 여기에는 한 대사만 있습니다.':h.q?'원작은 바꾼 것이 있으면 닫기 전에 확인 창을 엽니다.':'!기록과 대조 안 됨. 다른 창의 같은 단추처럼 닫았습니다.');return}
+ if(h.op){inner=0;return say('「'+label(h)+'」 단추는 다른 창을 엽니다. 여기에서는 그 창으로 이어지지 않습니다.','!기록과 대조 안 됨. '+h.nt)}
  inner=h.e?0:1;if(h.nt)return say('「'+label(h)+'」 단추는 새 화면을 열지 않습니다.',h.nt);if(h.k)return say('「'+label(h)+'」 단추는 새 화면을 열지 않았습니다.',f+'게임 기록에서 '+h.k+'번 눌렀습니다.');
  say('「'+label(h)+'」 단추가 여는 화면을 아직 모릅니다.','!게임 기록에 이 단추를 누른 적이 없습니다. '+f)}
 // The land under the strategy screen, drawn here as ground.py draws it (ground, spot): it is dragged, and the wheel takes it one step nearer or farther, toward what the mouse points at, in half a second (17670, 16A90, 13A90)

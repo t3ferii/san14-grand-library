@@ -127,6 +127,7 @@ LYING=[(0x91D810,'도시 요약','지도의 도시를 가리킬 때',None),(0x91
  (0x4E9B30,'튜토리얼 안내','튜토리얼을 할 때',None),(0x36AEA0,'부대 연출 · 괴멸','부대가 괴멸했을 때',None),(0x36AEA1,'부대 연출 · 격파','부대가 격파되었을 때',None),(0x36AEA2,'부대 연출 · 전사','부대의 대장이 전사했을 때',None),*((0x36BDE0+i,'고유 전법 연출'+(f' · 함께 {i}명' if i else ''),'고유 전법을 쓸 때',None) for i in range(5))]
 POSE={**dict.fromkeys(range(0x36AEA0,0x36AEA3),100),**dict.fromkeys(range(0x36BDE0,0x36BDE5),200)}   # the frame of the motion these are shown at (this tool's choice: everything has come in and nothing has left)
 DETAIL=[(0x8DF5B0,'군단상세','군단일람'),(0x8DCDA0,'부대상세','부대일람'),(0x8DDC00,'부대상세 · 능력',None),(0x8E0430,'관문상세','관문일람'),(0x8E0CC0,'명품상세','명품일람'),(0x8E3A90,'명승상세','명승일람')]   # 8F4D20 (slot +238 of every information list) opens the page of the chosen row; a page stands in the same window as the recorded page of an area
+FOOT={0x8DF5B0:(0x207,0x41d,0x211,0x224),0x8DCDA0:(0x211,0x3ec),0x8DDC00:(0x211,0x3ec),0x8E0430:(0x211,),0x8E0CC0:(),0x8E3A90:()}   # the buttons at the foot, as the function that opens each window hands them over (8DFA40, 8DDA60, 8E0B80, 8E0EE0, 8E3DC0); 8E0EE0 shows its one (0xAE, the poem) for a poem's item only
 def own(screens,B):
     byf={int(x['f'],16):x['objects'] for x in B.SC}
     def tops(f): O=byf[f]; return [dict(name=O[i]['layout'],objs=B.shut(B.copy(O,i)),fn='%X'%f,count=1,moved='scene') for i,o in enumerate(O) if o['parent'] is None and not o['layout'].startswith((*B.NOISE,'cmn_tooltip'))]
@@ -174,6 +175,9 @@ def own(screens,B):
         for i,o in enumerate(w):
             if o['parent'] in at: at.add(i)
         for r in R:
+            if r['name']=='cmn_footer_re_cn':
+                b=next(o for o in r['objs'] if o['layout']=='cmn_btn_hanyou_defo'); r['objs']=[o for o in r['objs'] if o is not b]   # the last of them: nothing hangs on it
+                for i,m in enumerate(FOOT[f]): q=copy.deepcopy(b); q['id']=i; q['box'][0]+=96*i; q['texts'][16]=B.msg(m); r['objs'].append(q)
             if r['name']=='cmn_header_re': r['objs'][0]['texts'][2]=t.split(' ')[0]
             for o in r['objs'] if '·' in t else ():
                 if o['layout']=='cmn_btn_tab': o['texts'][16]=t.split('· ')[1]
@@ -229,11 +233,17 @@ def picks(screens,B):
         for r in v.roots:
             if r['name'].startswith('cmn_header'): r['objs'][0]['texts'].update({k:v.title for k,t in r['objs'][0]['texts'].items() if t})
         lists.rebuild(v,[],0,(next(q for q in lists.every() if q[0]==0x1A37F70),'code'))
-    for k,o,t,a in(('list_74CFF0','list_74B1E0',0x32e,0x1A33D80),('list_55B510','list_723BC0',0x5aa,0x1A2DE70),('list_7461F0','list_748210',0x58f,0x1A344C0),('list_7461F1','list_748210',0x58f,0x1A34510),('list_74E9E0','list_748210',0x58e,0x1A34560),('list_743DD0','list_748210',0x5af,0x1A2E740),('list_754210','list_748210',0x58d,0x1A34660),('list_754211','list_748210',0x58d,0x1A35300),('list_659570','list_65A310',0x5e2,0x1A34940)):   # these did not run to their end here (the days of the way are counted for everyone): the same window with the title and the tables their code names. 7461F0 takes the second table for the end of an alliance (+470 = 6)
+    for k,o,t,a in(('list_74CFF0','list_74B1E0',0x32e,0x1A33D80),('list_55B510','list_723BC0',0x5aa,0x1A2DE70),('list_7461F0','list_748210',0x58f,0x1A344C0),('list_7461F1','list_748210',0x58f,0x1A34510),('list_74E9E0','list_748210',0x58e,0x1A34560),('list_743DD0','list_748210',0x5af,0x1A2E740),('list_754210','list_748210',0x58d,0x1A34660),('list_754211','list_748210',0x58d,0x1A35300),('list_659570','list_65A310',0x5e2,0x1A34940),
+        ('list_512A30','list_513C30',0x5cd,0x1A34790),('list_535D90','list_4FC8A0',0x36e,0x1A3BB00),('list_44D7F0','list_44B190',0x2b0,0x1A37FD0),('list_74C090','list_748210',0x32e,0x1A353F0),('list_74B6B0','list_748210',0x32e,0x1A350C0),('list_74BB20','list_748210',0x32e,0x1A35030),('list_74C760','list_748210',0x32e,0x1A33C70),
+        ('list_745D20','list_748210',0x58f,0x1A35150),('list_7478D0','list_748210',0x58f,0x1A351E0),('list_7487A0','list_748210',0x58f,0x1A34DE0),('list_752240','list_4FC8A0',0x58d,0x1A3BE20),('list_74F610','list_4FC8A0',0x58d,0x1A3BBC0),('list_74F611','list_4FC8A0',0x58d,0x1A3BC50),('list_7529C0','list_4FC8A0',0x58d,0x1A3BCE0),
+        ('list_74A7B0','list_723BC0',0x58c,0x1A2DD50),('list_73B8C0','list_748210',0x73f,0x1A34E30),('list_7279D0','list_753370',0x273,0x1A33810),('list_7E25C0','list_8B71E0',0x262,0x1A3A160)):   # these did not run to their end here (the days of the way are counted for everyone): the same window with the title and the tables their code names. 7461F0 takes the second table for the end of an alliance (+470 = 6)
         if o not in screens: continue
         v=copy.deepcopy(screens[o]); v.key=k; v.title=B.msg(t); v.empty=[]; v.states=[]; v.seen=0; v.synthetic=True; screens[k]=v
         for r in v.roots:
             if r['name'].startswith('cmn_header'): r['objs'][0]['texts'].update({i:v.title for i,x in r['objs'][0]['texts'].items() if x})
+            if k in('list_44D7F0','list_752240','list_535D90') and r['name']=='cmn_footer_re_cn':   # these hand no 0x5D over: no way to the map here
+                for x in r['objs']: x['buttons']=[b for b in x['buttons'] if b['id']!=14]
+        if k in lists.MANY: v.roots=[copy.deepcopy(next(q for q in screens['list_74B1E0'].roots if q['name']==r['name'])) if r['name']=='cmn_footer_re_cn' else r for r in v.roots]
         lists.rebuild(v,[],0,(next(q for q in lists.every() if q[0]==a),'code'))
     L=screens['list_44B190']
     def ground(k,title,foot,words):
@@ -258,6 +268,35 @@ def picks(screens,B):
         v=copy.deepcopy(screens[a]); v.key=b; v.title=v.title.replace('군단신설','군단편제'); v.states=[]; v.seen=0; v.synthetic=True; screens[b]=v
         for r in v.roots:
             if r['name']=='cmn_header_re': r['objs'][0]['texts'][2]='군단편제'
+def words(screens,B):
+    """words the recording has not, or has on the wrong row: the menu of a region (726AE0: 0 the domestic order, 1 the sortie, 2 the persuasion, 3 the information; one's own region shows 0 and 3) and the map button of the force window (5CDB20: 0x5AD)"""
+    s=screens.get('00_02_00_kyoten_command_cn'); r=s and s.roots[0]; o=r and next((o for o in r['objs'] if o['layout']=='cmn_btn_list_checkbox'),None)
+    if o and {b['id'] for b in r['objs'][0]['buttons']}=={0,3}:
+        q=copy.deepcopy(o); q['box'][1]+=46; o['texts'][16]=B.msg(0x4B7); q['texts'][16]=B.msg(0x5E); o['click']=q['click']=None; r['objs'].append(q)   # the recording's own two buttons stay the ones to press
+    for r in screens['11_01_01_00_info_seiryoku0_cn'].roots:
+        for b in r['objs'][0]['buttons']:
+            if r['name']=='cmn_footer_re_cn' and b['id']==14 and not b.get('text'): b['text']=B.msg(0x5AD); b['texts']={16:b['text']}
+BOX='06_03_01_naisei_offset_00+06_03_01_naisei_city_cn'
+def region(screens,B):
+    """the domestic order from a city opens the list of its regions alone (70AAB0, pressed twice in the recording); a row puts the box of one region (725350) over it. The recording calls the list by the name of the intelligence window, which is made of the same layout"""
+    if BOX not in screens: return
+    v=copy.deepcopy(screens[BOX]); v.key='own_70AAB0'; v.title='지역 내정 · 목록'; v.states=[]; v.seen=0; v.synthetic=True; v.loose={}; v.empty=[]; v.roots=[r for r in v.roots if r['name']!='06_03_01_naisei_city_cn']; screens[v.key]=v
+def pulls(screens,B):
+    """a pull-down list (cmn_btn_pulldown_a the first row, _b, _c the last) stands shut in its window: one more screen for each, with the list open. The function that makes the window makes every row, with its place and word;
+    a list belongs to the button of the bottom bar that it stands over (page.pulls), as it was pressed in the recording"""
+    for k,s in list(screens.items()):
+        if any('naisei_city' in r['name'] for r in s.roots): continue   # the box of one region stands over the list: both presses of the list's button came without it
+        F={r['fn'] for r in s.roots}; c=next((c for c in B.SC if c['f'] in F and any(o['layout'].startswith('cmn_btn_pulldown') for o in c['objects'])),None)
+        if not c or '+list' in k: continue
+        rows=collections.defaultdict(list)
+        for o in c['objects']:
+            if o['layout'].startswith('cmn_btn_pulldown'): rows[o['box'][0]].append(o)
+        for x,O in rows.items():
+            v=copy.deepcopy(s); v.key=pulled(k,x); v.title=(s.title or '')+' · 펼친 목록'; v.states=[]; v.seen=0; v.synthetic=True; v.tab=None; v.loose={}; v.roots=[r for r in v.roots if not r['name'].startswith('cmn_btn_pulldown')]
+            for o in O:
+                o=copy.deepcopy(o); o.update(show=1,gone=0,pile=None,parent=None,texts={int(i):t for i,t in o['texts'].items()},colors={int(i):t for i,t in (o.get('colors') or {}).items()}); v.roots.append(dict(name=o['layout'],objs=[o],fn=c['f'],count=1,moved='scene'))
+            screens[v.key]=v
+def pulled(k,x): return 'pull_%d_'%x+k.replace('#tab','#t')
 def helps(screens,B):
     """the help window: eight tabs of rows, and the page a row opens. 84A0C0 stacks rows of 48 from 0x6C left of the list's place; 84C2A0 changes the tab (0 the hints, 1..7 the items of that sort); 84C120 hides the tabs and the list
     while a page (12_01_01_help_offset_02) is open; 849630 writes it. Table 28 has the hints and 29 the items of fixdataexce, their words are 0x9FCA and 0xA05F + 4 * number in msggame_exce, the picture is win_stl_ss_NNN (kind 0x12, 8AE440)"""

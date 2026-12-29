@@ -53,6 +53,9 @@ def tables_of(f):
         if c: out.append((a,t,*c))
     return sorted(out,key=lambda q:-len(q[1]))
 NAME='00_03_00_list_re'; PARTS=('cmn_btn_tab','cmn_btn_clm','cmn_btn_list','00_03_00_list_colum','cmn_face_type_04')
+# how a list is chosen from, as its function writes it into the settings (+18, read from the machine code): 1 one row, 2 several. 2C1C00, 2C2BA0: with 2 the bottom bar has 결정 and 뒤로, else 뒤로 alone; 2F2E70: with 1 the row closes the list (+A0 is 1 from the constructors 2528E0, 478B50, 439DF0, 479270, 595D00)
+ONE={'list_'+a for a in '74E310 74C4F0 753370 7537F0 748210 748211 74FDD0 6D51D0 6C4960 6C64C0 65A310 65AFC0 65B540 65AA40 7461F0 7461F1 743DD0 754210 754211 659570 535D90 745D20 7478D0 752240 74F610 74F611 7529C0 74A7B0'.split()}
+MANY={'list_'+a for a in '74E9E0 55B510 74C090 74B6B0 74BB20 74C760 7487A0 73B8C0 7279D0 512A30 513C30 74B1E0 74CFF0 746F10 753D80 4A8940 4A7660 50E9E0'.split()}
 @functools.lru_cache(1)
 def every(): return list({(q[0],q[2]):q for f in sorted(refs()) for q in tables_of(f)}.values())
 def word(m): return m if isinstance(m,str) else build_msg(m) if m>0 else ''

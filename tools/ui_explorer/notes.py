@@ -32,7 +32,6 @@ def picks(D):
             if not d['key'].split('#')[0].startswith(key) or d.get('mod'): continue
             for h in d['h']:
                 if h['i']!=i or not(h['l'].startswith(('cmn_dlg_officer','cmn_btn_radio_r','02_04_00_','00_02_00_mein_offset_30')) or h['l']=='06_07_07_ronkou_cn'): continue
-                if f=='74BB20' and not h['to'] and 'list_8tabs' in at: h.update(g=[at['list_8tabs']],x=0)   # the same tabs and columns as the list of 포상 (1A35030 = 1A350C0)
                 if not any(D[t]['key'].startswith('list_') for t in(*h['to'],*h['g'])): continue
                 h['ln']=words(None,m); h['li']=f'img/line_{m}.webp'; p=res.OUT/h['li']; n+=1
                 if not p.exists(): im=Image.new('RGBA',(1920,48)); o=build.plain(LINE); o.update(texts={4:h['ln']}); draw.window(im,[dict(o,box=[0,8,1920,32])],0,0,0,None,None); im.resize((1280,32),Image.LANCZOS).save(p,quality=90)

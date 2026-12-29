@@ -566,7 +566,7 @@ def main(argv):
     extra.own(screens,sys.modules[__name__]); settings.pages(screens,sys.modules[__name__]); extra.pages(screens,sys.modules[__name__]); extra.city(screens,sys.modules[__name__]); extra.unit(screens,sys.modules[__name__]); extra.first(screens,sys.modules[__name__]); extra.turn(screens)
     for s in screens.values():
         if not getattr(s,'list',None): lists.rebuild(s,[])
-    lists.sortie(screens,presses); lists.choices(screens); extra.picks(screens,sys.modules[__name__]); import info; info.pages(screens,presses,sys.modules[__name__]); extra.helps(screens,sys.modules[__name__])
+    lists.sortie(screens,presses); lists.choices(screens); extra.picks(screens,sys.modules[__name__]); import info; info.pages(screens,presses,sys.modules[__name__]); extra.helps(screens,sys.modules[__name__]); extra.words(screens,sys.modules[__name__]); extra.region(screens,sys.modules[__name__]); extra.pulls(screens,sys.modules[__name__])
     for s in screens.values():
         if s.roots and not any(r['objs'][0].get('show',1) for r in s.roots):   # made shut, all of it: the game opens it afterwards, so show it open
             for r in s.roots:
@@ -601,7 +601,7 @@ def main(argv):
         for q in s.roots:   # rows made as windows of their own belong to the window with the scroll bar beside them
             bar=next((o for o in q['objs'] if o['layout']=='cmn_scr_put' and o['parent']==0 and o['box'][3]>100),None); a=q['objs'][0]['box']
             if not bar: continue
-            row=[r for r in s.roots if r is not q and sum(p['name']==r['name'] for p in s.roots)>3 and r['objs'][0]['box'][0]+r['objs'][0]['box'][2]<=a[0]+bar['box'][0]+8]
+            row=[r for r in s.roots if r is not q and not r['name'].startswith('cmn_btn_pulldown') and sum(p['name']==r['name'] for p in s.roots)>3 and r['objs'][0]['box'][0]+r['objs'][0]['box'][2]<=a[0]+bar['box'][0]+8]
             if not any(r['objs'][0]['box'][1]+r['objs'][0]['box'][3]>a[1]+bar['box'][1]+bar['box'][3]+12 for r in row): continue
             for r in row:
                 n=len(q['objs']); r['objs'][0]['box'][0]-=a[0]; r['objs'][0]['box'][1]-=a[1]
@@ -609,7 +609,7 @@ def main(argv):
                 r['objs'][0]['node']=None; q['objs']+=r['objs']
             s.roots=[r for r in s.roots if r not in row]
         for r in s.roots:
-            if r['name'].startswith('cmn_btn_pulldown') and '06_03_01_naisei_offset_00' in have: r['off']=1   # opens only when its button is pressed
+            if r['name'].startswith('cmn_btn_pulldown') and '06_03_01_naisei_offset_00' in have and not s.key.startswith('pull_'): r['off']=1   # opens only when its button is pressed
             if r['name']=='06_01_01_unit_setup_offset_00' and r['objs'][0]['box'][:2]==[0,0]: r['objs'][0]['box'][:2]=(482,17); r['moved']='edge'; r['off']=0   # 7DDD00 alone makes it, there
         for r in s.roots:   # a list shows its rows only as far down as its scroll bar goes
             O=r['objs']; many=collections.Counter((o['parent'],o['layout']) for o in O)

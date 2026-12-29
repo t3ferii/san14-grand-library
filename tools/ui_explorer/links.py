@@ -7,6 +7,11 @@ ITEM={'CG 변경':'CEditItemCGState','종류':'CHistoryItemKindState','능력':'
 PERSON={'능력':'own_5DFA40','주의·정책':'own_5D93D0','생몰':'own_5D8240','모습변경':'own_5D99F0','전법':'list_4FCAB0','진형':'list_4FC950','친애무장':'list_4A8940','혐오무장':'list_4A7660'}   # 50C6A0, what each button of the editor opens (0 the name, 4 the person, 5, 7, 10, 11 the blood, 15 the look)
 GIVE={'#2@cmn_dlg_officer_new':'list_7461F0','#6@cmn_btn_radio_r':'list_723BC0','#7@cmn_btn_radio_r':'list_743DD0'}
 PRESS={
+ '11_01_05_00_info_area0_cn':{'#0@cmn_btn_hanyou_defo':'info_0_56'},'11_01_03_00_info_city0_pk_cn':{'!#0@cmn_btn_hanyou_defo':'list_45F2E0','!#0@cmn_footer_re_cn':'list_45F2E0','#1@cmn_btn_hanyou_defo':'info_0_56'},
+ '11_01_01_00_info_seiryoku0_cn':{'#5@cmn_btn_hanyou_defo':'06_04_01_seihu_pk',**{'!#%d@%s'%(i,l):t for l in('cmn_btn_hanyou_defo','cmn_footer_re_cn') for i,t in((0,'list_6730A0'),(1,'list_8B7AA0'),(2,'list_45F2E0'),(3,'list_7B55F0'),(4,'list_6732C0'),(7,'list_45F0C0'),(8,'list_8B7410')) if l[4]=='f' or i<5}},   # the recording names these lists by the number of their tabs; 4 asks for the title 0x36E
+    # slot +278 of each detail window: 8F6110, 8F68A0, 8F76B0
+ 'own_8DF5B0':{'#0@cmn_btn_hanyou_defo':'list_6730A0','#1@cmn_btn_hanyou_defo':'list_8B7AA0','#2@cmn_btn_hanyou_defo':'list_45F2E0','#3@cmn_btn_hanyou_defo':'list_7B55F0'},'own_8E0430':{'#0@cmn_btn_hanyou_defo':'list_45F2E0'},   # 8F6D80, 8F87D0
+ **{k:{'#0@cmn_btn_hanyou_defo':'11_01_02_00_info_busho0_cn','#1@cmn_btn_hanyou_defo':'list_45F2E0'} for k in('own_8DCDA0','own_8DDC00')},   # 8F6470: the officers of the army one after the other (419440), the captives as a list
  'CEditMenuState':{'신무장등록':'CEditState','사실무장편집':'CHistoryPersonMenuState','사실명품편집':'CHistoryItemMenuState','신명품편집':'CNewItemMenuState','신개성편집':'CEditPersonalityMenuState'},
  'CEditState':{'신무장 생성':'CNewPersonEditState'},
  'CEditPersonalityMenuState':{'신개성생성':'CEditNewPersonalityState'},
@@ -26,7 +31,7 @@ PRESS={
  **{'own_%X'%f:{'#3@cmn_dlg_officer_new':'list_748210','#4@06_12_04_keiryaku_cn':t} for f,t in((0x7322EC,'list_754210'),(0x7322ED,'pick_area'),(0x7322F4,'pick_area'),(0x7322F8,'list_754211'))},
  'CStrategyLearnState':{'#3@cmn_dlg_officer_new':'list_74C4F0','#4@06_09_06_shuutoku':'list_6EB250'},'CStrategyMediationState':{f'#{i}@06_07_05_chukai':'list_7537F0' for i in(10,21,32)},
  '02_04_00_edit_top_new+02_04_00_offset_02':{'#15@02_04_00_btn_offset_00_new':'list_513C30'},
- 'own_702FE0':{'#2@cmn_dlg_officer_new':'list_7461F0','#3@06_11_04_horyohenkan':'list_5tabs','#4@06_11_04_horyohenkan':'list_74E9E0'},   # 74F610 the force, 74E9E0 the prisoner
+ 'own_702FE0':{'#2@cmn_dlg_officer_new':'list_7461F0','#4@06_11_04_horyohenkan':'list_74E9E0'},   # 74F610 the force, 74E9E0 the prisoner
  'own_5D8C80':{f'#{i}@02_05_01_00_blood_offset_00':'list_%X'%f for i,f in enumerate((0x65A310,0x65AFC0,0x65B540,0x659570,0x659570,0x65AA40))},   # the page of the kin: father, mother, spouse, two sworn brothers, whom one gets on with
  'own_67A430':{'수지추이':'own_67A430#chart','도시내역':'list_8CFAA0'},   # 682D70, its buttons 10 and 9
  'CProposalAdoptState':{'#6@04_00_02_00_kessai_offset_02':'own_724701'},'own_724701':{'#4@cmn_footer_re_cn':'own_724702'},   # 73AA20: a card of someone in charge of something opens the list of all of those (step 2 -> 4); once it asked, what came of them is told (step 6 -> 7)
@@ -168,8 +173,25 @@ CStrategySceneryInvestSceneryState 명승투자 (명승)
 CStrategySpyInspectState 순시
 CTreatPrisonerState 포로 처우
 CVersionInfoState 버전정보""".splitlines())
+# where the recording knew a list by the number of its tabs only (and the mod had added some), what the original's own code opens. The value a button leaves at +180 or +470 of its state was read by running its handler
+for _k,_v in {
+ '02_04_00_edit_top_new+02_04_00_offset_02':{'!#%d@%s'%(i,l):t for l in('02_04_00_btn_set_offset_00_ed_pk','02_04_00_btn_offset_00_new') for i,t in((6,'list_512A30'),(24,'list_601700'))},   # 50D050: 0, 5
+ '02_04_00_offset_02+02_03_01_seiryoku_sel_pk_kr_cn':{'!#14@cmn_footer_re_cn':'list_535D90','!#18@cmn_footer_re_cn':'list_45F2E0'},   # CPersonSelectState 535D90: 0E, 12
+ '06_04_01_seihu_pk':{'!#14@cmn_footer_re_cn':'list_723A60'},'06_09_06_shugi_skill_info_cn':{'!#2@cmn_footer_re_cn':'list_7239B0'},   # 736AF0: 6; 735A80: 3
+ '06_07_06_koyou_cn':{'!#3@cmn_dlg_officer_new':'list_74C090'},'06_07_08_kousho_cn':{'!#2@cmn_dlg_officer_new':'list_74B6B0'},'CStrategyCreditRankupState':{'!#2@06_07_07_ronkou_cn':'list_74BB20'},'06_03_04_shounin_pk':{'!#2@cmn_dlg_officer_new':'list_74C760'},   # 736D50, 735790, 735830, 737430
+ '06_12_10_kouzokumeirei_cn':{'!#4@06_12_10_kouzokumeirei_cn':'list_44B190'},'06_12_05_keiryaku_cn':{'!#4@06_12_05_keiryaku_cn':'list_7529C0','!#5@06_12_05_keiryaku_cn':'list_4FC8A0'},   # 73A080: 767FB0 gives 4; 767A60 gives 5, 6
+ '06_16_01_gunjou_chouhou_cn':{'!#104@cmn_dlg_officer_new':'list_745D20'},'06_16_02_gunjou_teisatsu_cn':{'!#3@06_16_02_gunjou_teisatsu_cn':'list_752240','!#4@cmn_dlg_officer_new':'list_7478D0'},   # 739AC0, 739990
+ '06_15_koueki':{'!#2@cmn_dlg_officer_new':'list_7487A0','!#3@06_15_koueki':'list_6862E0','!#10@06_15_koueki':'list_74A7B0'},   # 73A1C0: 1, 2, 9
+ **{k:{'!#3@'+k:'list_74F610'} for k in('06_11_01_shinzen_pk','06_11_02_00_doumei_pk','06_11_03_haki','06_11_06_kougekiyousei_pk','06_11_05_koufukukankoku','06_11_07_koukan')},'own_702FE0':{'!#3@06_11_04_horyohenkan':'list_74F611'},   # 7358D0: 2; 74F610 takes another table for the return of a prisoner (+470 = 8)
+ '11_01_01_00_info_seiryoku0_cn':{'!#9@cmn_footer_re_cn':'list_2tabs'},'06_01_01_10_goal_offset_07':{'!#14@cmn_footer_re_cn':'list_7E25C0'},'list_7E25C0':{'!row':'CStrategyConstructionState'},   # 8F76B0: 0x837; 7EE690: 0E, and 7ED030 once a building is chosen
+ 'hud':{'!#68@00_02_00_mein_offset_60_pk':'list_44D7F0'},'list_44D7F0':{'!row':'06_03_04_shounin_pk'},   # CMerchantState: 44D7F0 lists the merchants, a row is 436C00
+ 'menu_임면':{'!#55@00_02_00_mein_offset_30_cn':'CStrategyPersonGroupMoveState','!#60@00_02_00_mein_offset_30_cn':'CStrategyPersonGroupEditState'},'CStrategyPersonGroupEditState':{'!row':'list_73B8C0'},'menu_인재':{'!#75@00_02_00_mein_offset_30_cn':'list_7279D0'},   # 72F2D0, 72F150 (737E20 a row), 7279D0
+ **{k:{'!#14@cmn_footer_re_cn':'list_45F2E0'} for k in('list_8B7F70','list_8B8450','list_8B8D80')},   # 8C5FD0, 8C6910, 8C64F0: those who have it
+ **{k:{'!row':''} for k in('list_8B6B50','list_8B6FB0','list_8B8680','list_8B7640')},   # these have no window about one row; the presses recorded there were on 집단편제 and on the merchants, also lists of one tab
+}.items(): PRESS[_k]={**PRESS.get(_k,{}),**_v}
 def means(h,word):   # word, word#button, #button@layout; !word or !handler: the code tells more than the record
     word=word.lstrip('!')
+    if word=='row': return h.get('part')=='row'
     if re.fullmatch('[0-9A-F]{6}',word): return (h.get('click') or ('',''))[1]==word
     w,_,i=word.partition('#'); i,_,l=i.partition('@'); t=h.get('word','')
     return h['layout']==l and h['id']==int(i) if l else (t==w or t.startswith((w+' ',w+'\n'))) and (not i or h['id']==int(i))
@@ -184,7 +206,18 @@ def graph():
 def path(a,b,seen=()):
     """a opens b, itself or by way of states that are not screens here (a list, the choice on the map); at most two between"""
     P=graph().get(b,set()); return a in P or len(seen)<2 and any(path(a,m,(*seen,b)) for m in P if m not in seen and re.search(r'Select|HexState$',m) and m!=a)
-def proof(): return [(a,b) for a,L in [*((a,list(d.values())) for a,d in PRESS.items()),*AFTER.items()] for b in L if not b.startswith(('own_','06_','list_','pick_')) and b!='CNewItemManageState' and not (path(TABLE[b][0],b) if b in TABLE and a!='menu_임면' else path('CUserStrategyState',TABLE[b][0]) if b in TABLE else path(a,b))]
+SLOT={0x8F6110:(0x14AB298,[0x8B8AE0]),0x8F68A0:(0x14AC3C8,[0x45F2E0,0x8B8AE0]),0x8F6D80:(0x14ACC18,[0x7B55F0,0x45F2E0,0x8B7AA0,0x6730A0]),0x8F6470:(0x14AB958,[0x419440,0x45F2E0]),0x8F87D0:(0x14ADAF0,[0x45F2E0])}   # the button handler of a detail window: its class table, and the lists it opens
+SLOT[0x8F76B0]=(0x14AD048,[0x6730A0,0x8B7AA0,0x45F2E0,0x7B55F0,0x460280,0x369590,0x435DA0,0x45F0C0,0x8B7410])
+SIZE={0x8F76B0:0x10EC,0x8F6110:0x360,0x8F68A0:0x4E0,0x8F6D80:0x930,0x8F6470:0x410,0x8F87D0:0x360}
+def slots():
+    """these links are no states, so proof() cannot see them: the machine code itself must have the handler in slot +278 and the calls inside it"""
+    import struct,current_image as ci
+    bad=[]
+    for f,(t,L) in SLOT.items():
+        b=ci.read(f,SIZE[f]); C={f+i+5+struct.unpack_from('<i',b,i+1)[0] for i in range(len(b)-5) if b[i]==0xE8}
+        if struct.unpack('<Q',ci.read(t+0x278,8))[0]&0xFFFFFFF!=f or not set(L)<=C: bad.append((hex(f),[hex(x) for x in L if x not in C]))
+    return bad
+def proof(): return [(a,b) for a,L in [*((a,list(d.values())) for a,d in PRESS.items()),*AFTER.items()] for b in L if b and a!='list_7E25C0' and not b.startswith(('own_','06_','list_','pick_','info_0_','11_01_')) and b!='CNewItemManageState' and not (path(TABLE[b][0],b) if b in TABLE and a!='menu_임면' else path('CUserStrategyState',TABLE[b][0]) if b in TABLE else path('CUserStrategyState' if a=='menu_임면' else a,b))]
 def join(screens):
     """puts the lines on the screens (their buttons have their words by now: page.py); gives what found no place"""
     of={}
@@ -204,7 +237,10 @@ def join(screens):
         for h in screens[k].hits: h['to']={}   # what was recorded at these places belongs to the edit menu
     for st,L in PRESS.items():
         for word,to in L.items():
-            t=at(to); H=[h for _,s in on(st) for h in s.hits if means(h,word)]
+            t=at(to) if to else ''; H=[h for _,s in on(st) for h in s.hits if means(h,word)]
+            if to=='' and H:
+                for h in H: h['to']={}; h.pop('guess',None)
+                continue
             if not t or not H: lost.append((st,word,to)); continue
             for h in H:
                 if word[0]=='!' or st=='CEditMenuState': h['to']={}   # what was recorded here belongs to the menu below that looks the same
