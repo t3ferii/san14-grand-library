@@ -115,7 +115,7 @@ def city(screens,B):
         s.title='내 도시 메뉴'; return s
 # windows the runs make that belong to no state of the table: function, title, and when the game shows them (None: links.PRESS or DETAIL says which press opens it).
 # Who makes each: the callers of its class's constructor, followed up to the state (NATIVE evidence in docs/UI_VIEWER_PROPOSAL.md)
-OWN=[(0x7322EC,'이간',None),(0x7322ED,'지역회유',None),(0x7322F4,'건물파괴',None),(0x7322F8,'비어',None),(0x5DFA40,'능력 설정',None),(0x5D8240,'생몰 설정',None),(0x5D8C80,'혈연 설정',None),(0x5DF050,'이름 설정',None),(0x5D93D0,'주의·정책 설정',None),(0x5E0190,'인물 설정',None),(0x5D99F0,'모습 변경',None),
+OWN=[(0x7DEC21,'부대의 목표 고르기',None),(0x7322EC,'이간',None),(0x7322ED,'지역회유',None),(0x7322F4,'건물파괴',None),(0x7322F8,'비어',None),(0x5DFA40,'능력 설정',None),(0x5D8240,'생몰 설정',None),(0x5D8C80,'혈연 설정',None),(0x5DF050,'이름 설정',None),(0x5D93D0,'주의·정책 설정',None),(0x5E0190,'인물 설정',None),(0x5D99F0,'모습 변경',None),
  (0x702FE0,'포로반환',None),(0x67A430,'수지보고',None),(0x8090C0,'교역대가 가져온 명품',None),(0x80F120,'사로잡은 군주의 처우','다른 세력의 군주를 사로잡았을 때'),(0x6EFFA0,'동맹기간 고르기',None),
  (0x8099F0,'일기토 시작','일기토가 벌어졌을 때'),(0x80B220,'일기토 한 판','일기토가 벌어졌을 때'),(0x80A8A0,'일기토 결과','일기토가 끝났을 때'),
  (0x80C500,'동맹 결정','사신을 맞았을 때'),(0x80C950,'친선 답신','사신을 맞았을 때'),(0x80CD40,'포로반환 결정','사신을 맞았을 때'),(0x80D440,'포로반환 답신','사신을 맞았을 때'),(0x80E450,'친선 교섭','사신을 맞았을 때'),(0x80E4E0,'포로반환 교섭','사신을 맞았을 때'),(0x80E560,'항복 답신','사신을 맞았을 때'),
@@ -133,6 +133,7 @@ def own(screens,B):
     for f,t,why in OWN:
         if not byf.get(f): continue
         R=tops(f)[:40]
+        if f==0x7DEC21: R=[r for r in R if r['objs'][0]['show'] and r['name']!='06_01_01_10_goal_offset_07']   # what is shut until a goal is pointed at (the losses to expect), the box of a transport, and the army's own mark on the map
         if f==0x80F120: R=[r for r in R if r['name']!='cmn_footer_re_cn']   # it hides the footer of the list it stands on (+158) and has a row of its own: 처단, 해방
         if f==0x67A430:   # two pages in one window: the table with the first footer and two buttons, and the chart with the second footer and four (its groups +390 and +398, changed by 682D70); the four small lines of income at the corner stay shut
             G=collections.defaultdict(list)
@@ -196,6 +197,15 @@ def unit(screens,B):
         if not what: s.roots=[r]; s.loose={}
         x.more=[hit(B,N,[748,357+46*i,123,48],t,id=n,skin=SKIN,rel=[0,0,123,48]) for i,(n,t) in enumerate(rows)]
     s.mapmore=['menu_부대 '+u for u,_ in UNIT if u]
+def turn(screens):
+    """what 진행 brings: the strategy screen without its menu of commands, and the notice of the save the game makes first (66C9E0). What comes next is up to the war: page.EVENTS"""
+    h=screens['hud']; a=next((r for k,s in screens.items() if k.startswith('02_02_03_auto_save') for r in s.roots if r['name']=='02_02_03_auto_save'),None)
+    R=[copy.deepcopy(r) for r in h.roots if r['name']=='00_02_00_mein_pk']+([copy.deepcopy(a)] if a else [])
+    for o in R[0]['objs']:
+        for i,w in list(o['texts'].items()):
+            if w and '명령을 내려' in str(w): o['texts'][i]=''   # what the adviser says while orders are given
+    for r in R[1:]: r.pop('off',None); r['objs'][0].update(show=1,gone=0,pile=None)
+    s=type(h)('turn'); s.__dict__.update({k:copy.copy(v) for k,v in h.__dict__.items() if k not in('roots','wins','hits')}); s.key='turn'; s.title='턴 진행 중'; s.roots=R; s.wins=[]; s.hits=[]; s.states=[]; s.seen=0; s.synthetic=True; s.empty=[]; s.loose={}; s.more=[]; screens['turn']=s
 def first(screens,B):
     """the page before the menu of the title: the game waits there for a press at any place"""
     s=next(s for k,s in screens.items() if k.startswith('map_cover+02_00_title')); R=copy.deepcopy(s.roots); o=next(r for r in R if r['name']=='02_00_title_pk_cn')['objs'][0]
@@ -219,7 +229,7 @@ def picks(screens,B):
         for r in v.roots:
             if r['name'].startswith('cmn_header'): r['objs'][0]['texts'].update({k:v.title for k,t in r['objs'][0]['texts'].items() if t})
         lists.rebuild(v,[],0,(next(q for q in lists.every() if q[0]==0x1A37F70),'code'))
-    for k,o,t,a in(('list_7461F0','list_748210',0x58f,0x1A344C0),('list_7461F1','list_748210',0x58f,0x1A34510),('list_74E9E0','list_748210',0x58e,0x1A34560),('list_743DD0','list_748210',0x5af,0x1A2E740),('list_754210','list_748210',0x58d,0x1A34660),('list_754211','list_748210',0x58d,0x1A35300),('list_659570','list_65A310',0x5e2,0x1A34940)):   # these did not run to their end here (the days of the way are counted for everyone): the same window with the title and the tables their code names. 7461F0 takes the second table for the end of an alliance (+470 = 6)
+    for k,o,t,a in(('list_74CFF0','list_74B1E0',0x32e,0x1A33D80),('list_55B510','list_723BC0',0x5aa,0x1A2DE70),('list_7461F0','list_748210',0x58f,0x1A344C0),('list_7461F1','list_748210',0x58f,0x1A34510),('list_74E9E0','list_748210',0x58e,0x1A34560),('list_743DD0','list_748210',0x5af,0x1A2E740),('list_754210','list_748210',0x58d,0x1A34660),('list_754211','list_748210',0x58d,0x1A35300),('list_659570','list_65A310',0x5e2,0x1A34940)):   # these did not run to their end here (the days of the way are counted for everyone): the same window with the title and the tables their code names. 7461F0 takes the second table for the end of an alliance (+470 = 6)
         if o not in screens: continue
         v=copy.deepcopy(screens[o]); v.key=k; v.title=B.msg(t); v.empty=[]; v.states=[]; v.seen=0; v.synthetic=True; screens[k]=v
         for r in v.roots:

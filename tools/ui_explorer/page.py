@@ -3,7 +3,7 @@ import base64,collections,json,pickle,re,sys
 sys.path.insert(0,str(__import__('pathlib').Path(__file__).resolve().parent)); import build,res
 sys.modules['__main__'].Screen=build.Screen
 # our own descriptions, for windows that carry no title of their own
-NAME={'cmn_dlg_msg_yesno':'확인 창 (예·아니오)','06_01_01_unit_setup_offset_00':'출병 목표','03_81_08_tinori':'지역이점 (03_81_08_tinori)','02_02_load_pk':'불러오기','CEventEditCommandState':'이벤트 편집','CPersonSelectState':'무장 고르기','CForceShuffleState':'세력 섞기','CSetUpScenarioState':'시나리오 설정','CConfirmSetUpState':'설정 확인','CSelectGovernmentSlotState':'시정 무장 고르기','CCollectionEventPlaybackState':'대화 창','CMapInfoState':'지도 보기','CStrategyAreaDomesticState':'지역 내정','CStrategyAreaHexState':'지역 메뉴','00_90_00_calculator':'숫자 넣기 (계산기)','00_02_01_butai_command_pk':'부대 메뉴','06_01_01_10_goal_offset_07':'목표 고르기','cmn_dlg_msg':'알림 창','06_11_02_20_gold':'금 넣기','CStrategyUserCityHexState':'도시 정보 작은 창','cmn_dlg_msg_jikkobusyo':'실행 무장 알림','CConfigDlgState':'시스템 메뉴','CInfoMenuState':'정보 메뉴','CHelpCommandState':'도움말 메뉴'}
+NAME={'cmn_dlg_msg_yesno':'확인 창 (예·아니오)','06_01_01_unit_setup_offset_00':'출병 목표','03_81_08_tinori':'지역이점 (03_81_08_tinori)','02_02_load_pk':'불러오기','CEventEditCommandState':'이벤트 편집','CPersonSelectState':'무장 고르기','CForceShuffleState':'세력 섞기','CSetUpScenarioState':'시나리오 설정','CConfirmSetUpState':'설정 확인','CSelectGovernmentSlotState':'시정 무장 고르기','CCollectionEventPlaybackState':'대화 창','CMapInfoState':'지도 보기','CStrategyAreaDomesticState':'지역 내정','CStrategyAreaHexState':'지역 메뉴','00_90_00_calculator':'숫자 넣기 (계산기)','00_02_01_butai_command_pk':'부대 메뉴','06_01_01_10_goal_offset_07':'지도의 목표 표시','cmn_dlg_msg':'알림 창','06_11_02_20_gold':'금 넣기','CStrategyUserCityHexState':'도시 정보 작은 창','cmn_dlg_msg_jikkobusyo':'실행 무장 알림','CConfigDlgState':'시스템 메뉴','CInfoMenuState':'정보 메뉴','CHelpCommandState':'도움말 메뉴'}
 def title(s,screens,opened):
     if getattr(s,'mod',False) and s.title: return s.title
     if s.key=='hud': return '전략 화면'
@@ -143,16 +143,35 @@ def flow(D,facts,more=lambda D:None):
     i=at.get('title_first')
     if i is not None: D[i]['h']=[dict(t='아무 곳이나 누르기',l='02_00_title_pk_cn',s='code',i=-1,n=None,b=[0,0,1920,1080],to=[next(n for n,d in enumerate(D) if d['key'].startswith('map_cover+02_00_title'))],g=[],x=0,k=0,f='50DEC0',o='CTitleState')]; D[i]['z']='원작은 이 화면에서 아무 곳이나 누르거나 키를 누르면 메뉴를 엽니다. 60초 동안 누르지 않으면 처음 영상으로 돌아갑니다.'
     return D
+ABOUT_ARMY='own_8DCDA0'
 PLACES={'CStrategyUserCityHexState':'내 도시 메뉴','CStrategyEnemyCityHexState':'적 도시 메뉴','CStrategyUserGateHexState':'아군 관문 메뉴','CStrategyEnemyGateHexState':'적 관문 메뉴','CStrategyEnemyArmyUnitHexState':'적 부대 메뉴'}
-def menus(D): return {st:next(i for i,d in enumerate(D) if not d.get('mod') and d['t']==t) for st,t in PLACES.items()}|{'CStrategyUnitTargetState':next(i for i,d in enumerate(D) if not d.get('mod') and 'CStrategyUnitTargetState' in d['st'] and d['key'].startswith('06_01_01'))}   # no menu of that name: stop here, not a castle that does nothing
-TURN='턴이 진행됩니다. 어떤 창이 뜨는지는 그동안 일어난 일이 정합니다. 기록에서 91번 눌렀는데 곧바로 창이 묶여 열린 것은 2번뿐입니다.'
+def menus(D): return {st:next(i for i,d in enumerate(D) if not d.get('mod') and d['t']==t) for st,t in PLACES.items()}|{'CStrategyUnitTargetState':next((i for i,d in enumerate(D) if d['key']=='own_7DEC21'),None) or next(i for i,d in enumerate(D) if not d.get('mod') and 'CStrategyUnitTargetState' in d['st'] and d['key'].startswith('06_01_01'))}   # no menu of that name: stop here, not a castle that does nothing
+TURN='명령 차례가 끝나고 턴이 진행됩니다. 원작은 먼저 자동 저장을 하고, 부대를 움직이고 싸우게 한 다음, 일어난 일의 창을 띄웁니다. 오른쪽 목록에서 그 창을 골라 볼 수 있습니다.'
+# what came up between 진행 and the next turn to give orders, in the game watched on 2026-12-29 (13 turns). A turn has none of them or several, in any order
+EVENTS=(('own_36AEA0',8),('own_36AEA1',1),('own_36AEA2',0),('state_CEncirclingOccupationMovieState',1),('own_8099F0',3),('09_01_02_event_talk',3))
+DUEL=('own_8099F0','own_80B220','own_80A8A0')
 def chance(D):
     """links the recording gives that are what happened to come next, not what the button does"""
-    sub=next((i for i,d in enumerate(D) if d['key']=='menu_도시 내정'),None)
+    sub=next((i for i,d in enumerate(D) if d['key']=='menu_도시 내정'),None); at={d['key']:i for i,d in enumerate(D) if not d.get('mod')}; turn=at.get('turn')
+    if turn is not None:
+        t=D[turn]; t['h']=[]; t['z']='「진행」을 누른 뒤의 화면입니다. 명령 메뉴는 닫혀 있고 자동 저장 알림이 보입니다. 아래 창은 전황에 따라 뜨거나 뜨지 않습니다. 순서는 정해져 있지 않습니다. 나머지 그림은 명령 차례의 것입니다.'; t['gr']='img/ground.webp' if (res.OUT/'img/ground.webp').exists() else None
+        if not t['gr']: del t['gr']
+        t['map']=[[at[k],n] for k,n in EVENTS if k in at]+[[at['hud'],13]]; t['mw']={at[k]:'게임 기록의 턴 13번에서 %d번 떴습니다.'%n if n else '게임 기록의 턴 13번에서는 뜨지 않았습니다. 원작 함수 36AEA0이 이 창도 만듭니다.' for k,n in EVENTS if k in at}|{at['hud']:'일어난 일이 끝나면 명령 메뉴가 다시 나옵니다. 게임 기록의 턴 13번 모두 그랬습니다.'}
+        for a,b in zip(DUEL,DUEL[1:]): D[at[a]]['map']=[[at[b],3]]; D[at[a]]['mw']={at[b]:'게임 기록의 일기토 3번에서 이 순서로 열렸습니다.'}
+    army=at.get('own_7DEC21')
+    if army is not None:   # 7DFE2C: what stands at the foot when an army of one's own was pressed, and what each does (7EE690)
+        W={18:('부대정보',ABOUT_ARMY,'고른 부대의 정보 창을 엽니다(7C52D0).'),17:('퇴각','hud','부대마다 물러날 곳을 원작이 정하고, 묻지 않고 명령을 내립니다(7C5670). 전략 화면으로 돌아갑니다.'),14:('건설','state_CStrategyConstructionState','지을 자리를 지도에서 고르게 합니다(7E25C0).')}
+        for h in D[army]['h']:
+            if h['b'][1]>900 and h['i'] in W: w,to,nt=W[h['i']]; h.update(t=w,to=[],g=[at[to]] if to in at else [],x=0,nt=nt)
+        menu=next((i for k,i in at.items() if k.startswith('00_02_01_butai_command')),None)
+        D[army]['mp']=1; D[army]['h'].insert(0,dict(t='지도에서 고르기',l='(map)',s='code',i=None,n=None,b=[0,0,1920,1080],to=[],g=[menu] if menu is not None else [],x=0,k=0,f='7EE690',o='CStrategyUnitTargetState',nt='목표로 누른 곳 옆에 부대 메뉴가 열립니다. 줄은 누른 곳에 따라 다릅니다(7C8050).'))
+    for d in D:
+        for h in d['h']:
+            if (h.get('l') or '').startswith('cmn_slider'): h['t']=h['t'] or {3:'병사 막대',5:'금 막대',7:'군량 막대'}.get(h['i'],'막대') if d['key'].endswith('06_03_08_yusou') else h['t'] or '막대'; h['nt']='막대를 누르거나 끌면 옆의 숫자가 바뀝니다. 새 창은 열리지 않습니다. 여기서는 숫자가 바뀌지 않습니다.'
     for i,d in enumerate(D):
         k=d['key'].replace('mod_','')
         for h in d['h']:
-            if k in('hud','state_CGameState') and h['i']==26: h.update(to=[],g=[],x=0,nt=TURN)
+            if k in('hud','state_CGameState') and h['i']==26: h.update(to=[] if turn is None else [turn],g=[],x=0,nt=TURN)
             if k=='hud' and h['to']==[i]: h['to']=[]   # the button of the box of messages: the strategy screen stays
             if sub is None or h['i']!=2 or h['s']=='preset': continue
             if k=='city' and d.get('mod'): h.update(i=3,to=[],g=[*(q:=next(q for q in D[sub]['h'] if q['i']==3))['to'],*q['g']][:1],x=0,nt='우리 모드가 「내정」 줄을 「지역내정」으로 바꾸어 창을 바로 엽니다.')   # native_domestic_shortcut.inl
@@ -299,7 +318,7 @@ ul{list-style:none;margin:0;padding:0}li button{width:100%;text-align:left;backg
 .d{color:var(--dim);font-size:12px;overflow-wrap:anywhere}#say{min-height:42px}.new{color:var(--new)}</style>
 <main><header><h1>원작 UI 탐색기</h1><button class="b" id="home">시작 화면</button><button class="b" id="hud">전략 화면</button><button class="b" id="close">닫기 (Esc)</button><label><input type="checkbox" id="mods"> 우리 모드</label><label><input type="checkbox" id="boxes"> 누를 수 있는 곳 보기</label><span id="path" class="d"></span></header>
 <div id="stage"></div><div id="say">그림에서 단추를 누르세요. 게임에서 열리던 화면이 열립니다.</div></main>
-<aside><div><h2 id="name"></h2><div id="info" class="d"></div></div><div id="mapbox"><h2>지도, 탭, 목록을 거쳐 열기</h2><ul id="map"></ul></div><div><h2>이 화면의 단추</h2><ul id="btns"></ul></div><div><h2>모든 화면</h2><input id="find" placeholder="화면 이름 찾기" style="width:100%"><ul id="all"></ul></div></aside>
+<aside><div><h2 id="name"></h2><div id="info" class="d"></div></div><div id="mapbox"><h2 id="maph">지도, 탭, 목록을 거쳐 열기</h2><ul id="map"></ul></div><div><h2>이 화면의 단추</h2><ul id="btns"></ul></div><div><h2>모든 화면</h2><input id="find" placeholder="화면 이름 찾기" style="width:100%"><ul id="all"></ul></div></aside>
 <script>/*DATA*/</script><script>
 const $=i=>document.getElementById(i),S=D;let st=[];const T=S.findIndex(s=>s.key==='title_first'),H=S.findIndex(s=>s.key==='hud');
 const el=(t,p={},x)=>{const e=Object.assign(document.createElement(t),p);if(x)e.textContent=x;return e};
@@ -367,7 +386,7 @@ function draw(){for(const k in sel)if(!st.some(x=>tab(x)===tab(k)))delete sel[k]
  if(L.ok){L.menu=s.mn||null;if(s.mn)g.append(L.press);L.show();if(s.mn)put(s)}if(!L.ok||!s.mn)put(s);$('path').textContent=st.map(x=>S[x].t).join(' › ');$('name').textContent=s.t;
  const est=s.win.filter(w=>w.p==='estimate').length;
  $('info').textContent=(s.mod?'우리 모드 화면. 자리와 모양은 설치된 화면 자료와 소스로 계산했습니다. 게임에서 실제로 보이는지는 여기서 알 수 없습니다. '+(s.z||'')+' ':s.z?s.z+' ':'')+(s.sm?'「'+s.sm+'」와 같은 창입니다. 전략 화면에서는 그 메뉴로 열립니다. ':'')+(s.al?'단추가 아니라 게임이 진행 중에 스스로 여는 화면입니다('+s.al+'). ':'')+(s.seen?'게임 기록에서 '+s.seen+'번 열렸습니다. ':s.mod?'':'기록과 대조 안 됨. 게임 기록에 없는 화면이고, 원작 코드로 만들었습니다. ')+(s.need?'기록된 부품 '+s.need+'개 가운데 '+s.got+'개를 코드 실행으로 다시 만들었습니다. ':'')+(est?'창 '+est+'개는 자리를 어림했습니다. ':'')+(s.st.length?'상태: '+s.st.join(', ')+'. ':'')+'창: '+s.win.map(w=>w.n+(w.f?' ('+w.f+')':'')).join(', ');
- $('mapbox').hidden=!s.map.length;$('map').replaceChildren(...s.map.map(([t,n])=>{const l=el('li');l.append(el('button',{onclick:()=>go(t,S[st.at(-1)].key.includes('event_talk')?'게임 기록에서 다음 대사로 열린 창입니다.':n?'게임 기록에서 지도를 눌러 '+n+'번 열렸습니다.':'!기록과 대조 안 됨. 원작 코드에서 찾은 길입니다. 원작은 그 사이에 목록이나 지도에서 고르게 할 수 있습니다.')},S[t].t));return l}));
+ $('mapbox').hidden=!s.map.length;$('maph').textContent=s.key==='turn'?'턴 중에 뜨는 창':s.mw?'다음에 열리는 창':'지도, 탭, 목록을 거쳐 열기';$('map').replaceChildren(...s.map.map(([t,n])=>{const l=el('li');l.append(el('button',{onclick:()=>go(t,s.mw&&s.mw[t]?s.mw[t]:S[st.at(-1)].key.includes('event_talk')?'게임 기록에서 다음 대사로 열린 창입니다.':n?'게임 기록에서 지도를 눌러 '+n+'번 열렸습니다.':'!기록과 대조 안 됨. 원작 코드에서 찾은 길입니다. 원작은 그 사이에 목록이나 지도에서 고르게 할 수 있습니다.')},S[t].t));return l}));
  const named=s.h.filter(h=>h.t||h.k||h.to.length||h.g.length);$('btns').replaceChildren(...named.map(h=>{const l=el('li'),b=el('button',{onclick:()=>press(h)},label(h));if(h.g.length&&!h.to.length)b.append(el('span',{className:'d new'},'  기록과 대조 안 됨'));l.append(b);return l}))}
 function list(){const q=$('find').value.trim();$('all').replaceChildren(...S.map((s,i)=>[s,i]).filter(([s])=>(!s.mod||on()&&s.base==null)&&(!q||(s.t+s.key+s.st).toLowerCase().includes(q.toLowerCase()))).map(([s,i])=>{const l=el('li'),b=el('button',{onclick:()=>{st=[R(H)];go(i)}},s.t);if(!s.seen)b.append(el('span',{className:'d new'},s.mod?'  우리 모드':'  기록 없음'));l.append(b);return l}))}
 $('mods').onchange=()=>{st=on()?st.map(R):st.map(i=>S[i].mod?S[i].base:i).filter(i=>i!=null);if(!st.length)st=[T];list();draw();say(on()?'우리 모드의 단추와 창을 함께 보여 줍니다. 「누를 수 있는 곳 보기」를 켜면 우리 단추에 파란 테두리가 생깁니다.':'원작 화면만 보여 줍니다.')};

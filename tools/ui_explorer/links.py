@@ -18,7 +18,9 @@ PRESS={
  '06_11_07_koukan':GIVE,'06_11_05_koufukukankoku':{'#2@cmn_dlg_officer_new':'list_7461F0'},'06_11_03_haki':{'#2@cmn_dlg_officer_new':'list_7461F1'},   # press 1 is who goes (7461F0), 5 a treasure (749D40), 6 an area (743DD0)
  # the other pages of commands, press = button less one: 735F60, 736FB0, 739070, 73A080, 73A340, 737050, 7372D0
  '06_07_02_toyo_kouzokumeirei_cn':{'!7A9B30':'list_746F10','!7AAC60':'list_74FDD0'},'06_07_03_item_cn':{'#2@cmn_dlg_officer_new':'list_753370','#7@cmn_btn_hanyou_defo':'list_723BC0'},'06_03_09_houshou':{'#6@06_03_09_houshou':'list_753D80'},
- '06_12_04_keiryaku_cn':{'#3@cmn_dlg_officer_new':'list_748211'},'06_12_10_kouzokumeirei_cn':{'#3@cmn_dlg_officer_new':'list_748210'},'06_03_08_yusou':{'#2@cmn_dlg_officer_new':'list_74E310'},
+ '06_12_04_keiryaku_cn':{'#3@cmn_dlg_officer_new':'list_748211'},'06_12_10_kouzokumeirei_cn':{'#3@cmn_dlg_officer_new':'list_748210'},'06_03_08_yusou':{'#2@cmn_dlg_officer_new':'list_74E310'},'06_03_07_yobiyose':{'!#2@cmn_dlg_officer_new':'list_74B1E0'},'06_03_06_ido':{'!#2@cmn_dlg_officer_new':'list_74CFF0'},   # the record names a list by the number of its tabs, and these have as many as another
+ '11_01_11_info_menu_option_new+11_01_11_info_menu_option_pk':{'!#4@11_01_11_info_menu_option_new':'list_55B510'},   # 60C9F0 case 4: CHistoryItemSelectState with 3, 50B5B0 -> 55B510
+
  '06_04_01_seihu_pk':{'!군사':'list_6D51D0'},'CStrategyCityDomesticState':{'!7A9FB0':'list_6C4960','!7AA2E0':'list_6C64C0'},   # 736AF0: 3 the adviser, 4 the others; 7724C0 and 775CA0 put the window of the page up
  'menu_계략':{'!이간':'own_7322EC','!지역회유':'own_7322ED','!건물파괴':'own_7322F4','!비어':'own_7322F8'},   # these share the resource of 매복지독, so the record cannot tell them apart. Their slot +230 (767DF0, 767C30, 767890) hands on 1 for the button 3 and 3 or 2 for the button 4
  **{'own_%X'%f:{'#3@cmn_dlg_officer_new':'list_748210','#4@06_12_04_keiryaku_cn':t} for f,t in((0x7322EC,'list_754210'),(0x7322ED,'pick_area'),(0x7322F4,'pick_area'),(0x7322F8,'list_754211'))},

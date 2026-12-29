@@ -107,7 +107,7 @@ def copy(objs,i):
     ids=under(objs,i); at={k:n for n,k in enumerate(ids)}; out=[]
     for k in ids:
         o=json.loads(json.dumps(objs[k])); o['parent']=at.get(o['parent']) if k!=i else None; o['texts'],o['pics'],o['pcolors']=[{int(a):b for a,b in o.get(z,{}).items()} for z in('texts','pics','pcolors')]; o['texts']={a:sane(b) for a,b in o['texts'].items()}; o['colors']={int(a):b for a,b in o.get('colors',{}).items()}
-        for b in o['buttons']: b['pics'],b['texts'],b['pcolors']=[{int(x):y for x,y in b.get(z,{}).items()} for z in('pics','texts','pcolors')]; b['colors']={int(x):y for x,y in (b.get('colors') or {}).items()}; b['text']=b.get('text') or o['texts'].get(b['node'])   # 9332B0 puts the word of a tab or button on the node it stands on
+        for b in o['buttons']: b['pics'],b['texts'],b['pcolors']=[{int(x):y for x,y in b.get(z,{}).items()} for z in('pics','texts','pcolors')]; b['colors']={int(x):y for x,y in (b.get('colors') or {}).items()}; b['text']=b.get('text') or b['texts'].get(16) and o['layout']=='06_03_08_yusou' and b['texts'][16] or o['texts'].get(b['node'])   # 9332B0 puts the word of a tab or button on the node it stands on
         out.append(o)
     return out
 BARE={'838C40':'83C320'}   # makes the page of events without its rows; the second one calls it and fills them in
@@ -453,6 +453,7 @@ def rects(s):
 def hits_of(objs,i,ox,oy,H,d=0):
     o=objs[i]; x,y=ox+o['box'][0],oy+o['box'][1]
     for b in o['buttons']: H.append(dict(layout=o['layout'],obj=i,node=b['node'],id=b['id'],text=b.get('text') or '',box=[x+b['box'][0],y+b['box'][1],b['box'][2],b['box'][3]],rel=list(b.get('rel') or b['box']),part=b.get('part'),skin=b.get('skin') if b.get('part') else None,click=b.get('click'),src=b.get('src','scene'),cond=not b.get('show',1),oid=o.get('id')))
+    if o['layout'].startswith('cmn_slider') and o.get('show') and not o.get('click') and o['box'][2]>0: H.append(dict(layout=o['layout'],obj=i,node=None,id=o.get('id'),text='',box=[x,y,o['box'][2],o['box'][3]],rel=list(o.get('rel') or o['box']),click=None,src='scene',cond=False,oid=o.get('id')))
     if o.get('click') and o['box'][2]*o['box'][3]>0: H.append(dict(layout=o['layout'],obj=i,node=None,id=o['id'],text=o.get('text') or '',box=[x,y,o['box'][2],o['box'][3]],rel=list(o.get('rel') or o['box']),click=o['click'],src='scene',cond=not o.get('show',1),oid=o['id']))
     if d<8:
         for k in draw.subtree(objs,i):
@@ -562,7 +563,7 @@ def main(argv):
     for s in screens.values():
         if not s.states or s.wins: compose(s,presses) if s.wins else None
         pass
-    extra.own(screens,sys.modules[__name__]); settings.pages(screens,sys.modules[__name__]); extra.pages(screens,sys.modules[__name__]); extra.city(screens,sys.modules[__name__]); extra.unit(screens,sys.modules[__name__]); extra.first(screens,sys.modules[__name__])
+    extra.own(screens,sys.modules[__name__]); settings.pages(screens,sys.modules[__name__]); extra.pages(screens,sys.modules[__name__]); extra.city(screens,sys.modules[__name__]); extra.unit(screens,sys.modules[__name__]); extra.first(screens,sys.modules[__name__]); extra.turn(screens)
     for s in screens.values():
         if not getattr(s,'list',None): lists.rebuild(s,[])
     lists.sortie(screens,presses); lists.choices(screens); extra.picks(screens,sys.modules[__name__]); import info; info.pages(screens,presses,sys.modules[__name__]); extra.helps(screens,sys.modules[__name__])
